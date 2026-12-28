@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+<title>Veri Tabanı ve Yönetimi – Sınav Çalışması</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-course="vtys" class="mode-sifir">
+<div id="readProgress" aria-hidden="true"></div>
+<header class="top">
+  <nav aria-label="Sayfalar">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="vtys.html" class="active">Veri Tabanı</a>
+    <a href="sistem.html">Sistem Analizi</a>
+  </nav>
+  <span class="spacer"></span>
+  <div class="header-actions">
+    <div class="mode-seg" role="group" aria-label="Anlatım düzeyi">
+      <button type="button" data-mode-btn="sifir" aria-pressed="true">Sıfırdan</button>
+      <button type="button" data-mode-btn="tekrar" aria-pressed="false">Hızlı Tekrar</button>
+    </div>
+    <button type="button" id="themeToggle" class="icon-btn" aria-label="Temayı değiştir" title="Temayı değiştir">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc" id="toc"></aside>
+<main>
+
+<!-- ===================================================== SIFIRDAN MODU ===================================================== -->
+<div class="only-sifir">
+<div class="mode-banner"><b>Sıfırdan Modu</b> Hiç bilmediğini varsayarak anlatıyorum. Sırayla oku, şemaları incele, her bölüm sonundaki kontrol sorusunu cevapla ve soldan işaretle. Ortalama bilgin varsa sağ üstten <b>Hızlı Tekrar</b>'a geç.</div>
+
+<section class="topic" id="s-temel" data-title="1. Temel Kavramlar">
+<h2>1. Temel Kavramlar: Veri, Bilgi, Veritabanı, VTYS</h2>
+<p class="lead">Her şeyin başlangıcı. Sınavda genelde tanım sorusu olarak gelir.</p>
+<div class="grid2">
+  <div class="mini"><h4>Veri (Ham veri – raw data)</h4>Çeşitli kaynaklardan gelen, <b>işlenmemiş</b> metin, rakam ve nesneler. Tek başına anlam taşımaz.<br>Örnek: <code>30</code>, <code>-7</code>, <code>kg</code>, <code>Ali</code></div>
+  <div class="mini"><h4>Bilgi (Information)</h4>Ham verinin <b>işlenip anlam kazanmış</b> hâli. Karar vermeye yarar.<br>Örnek: "Yaş: 30", "Hava -7 derece", "Ankara–İstanbul 500 km"<br><i>"İyi kararlar, ham verilerden elde edilen iyi bilgilere dayanır."</i></div>
+</div>
+<h3>Veritabanı (Database)</h3>
+<p>Belirli bir amaç için, <b>birbiriyle ilişkili verilerin</b> belirli kurallar çerçevesinde bir araya getirildiği koleksiyon. Benzetme: <b>çok iyi düzenlenmiş elektronik bir dosya dolabı</b>.</p>
+<h3>VTYS (Veritabanı Yönetim Sistemi – DBMS)</h3>
+<p>Veritabanını oluşturan, yöneten yazılım (PostgreSQL, MySQL, MSSQL, Oracle...). Kullanıcıya verinin <b>bütünleşik bir görüntüsünü</b> sunar, karmaşık istekleri veritabanı işlemlerine çevirir ve <b>veritabanının karmaşıklığını kullanıcıdan ve uygulamalardan gizler</b>.</p>
+<p>Veritabanları uzun yıllar kullanılacağından <b>değişim (changeability)</b> ve <b>gelişim (evolvability)</b> isteklerine cevap verecek şekilde tasarlanmalıdır.</p>
+<h3>Veri birimleri</h3>
+<p>Byte → KB → MB → GB → TB → PB → EB → ZB → YB (her biri bir öncekinin <b>1024</b> katı).</p>
+<h3>Kullanım alanları</h3>
+<p>Bankacılık (havale, EFT), e-ticaret (Amazon, Netflix, Hepsiburada), sosyal medya (YouTube, Twitter), havayolu (rezervasyon), üniversite (öğrenci notları), e-devlet, NASA, WHO, AFAD...</p>
+<div class="box exam"><b>Sınavda nasıl çıkar?</b>"Aşağıdakilerden hangisi bilgidir?" → anlam kazanmış ifadeyi seç ("Ali vizeden 50 aldı"). Sadece sayı/kelime olan seçenek veridir.</div>
+<details class="check"><summary>Mini soru: "-7" veri mi bilgi mi?</summary><div class="ans">Veri. "Ankara'da hava -7 derece" dersen bilgi olur.</div></details>
+</section>
+
+<section class="topic" id="s-model" data-title="2. Veri Modelleri">
+<h2>2. Veri Modelleri (Hafta 2)</h2>
+<p class="lead"><b>Veri modeli</b>: verileri, veri ilişkilerini, veri anlamlarını ve tutarlılık kısıtlamalarını tanımlamak için kullanılan kavramsal araçlar koleksiyonu. Veritabanının yapısının temelinde veri modeli yatar.</p>
+<table>
+<tr><th>Model</th><th>Dönem</th><th>Ana fikir</th><th>Akılda kalsın</th></tr>
+<tr><td><b>Hiyerarşik</b></td><td>1960–70 (ilk model)</td><td>Kayıtlar <b>ağaç</b> yapısında, <b>ebeveyn–çocuk</b> ilişkisi</td><td>Aynı varlık birden fazla ilişkide kullanılacaksa tekrar oluşturulur → <b>veri tekrarı</b>. Kayıt silinirse altındaki dallar da silinir.</td></tr>
+<tr><td><b>Ağ (Network)</b></td><td>1970–80</td><td>Bir veri <b>birden fazla</b> veriyle ilişki kurabilir</td><td>Hiyerarşiğin geliştirilmiş hâli (ortak bilgi alanları ile)</td></tr>
+<tr><td><b>İlişkisel</b></td><td>Edgar <b>Codd, 1970</b>; 90'lardan beri her yerde</td><td>Veriler <b>tablolar</b> hâlinde; her sütunun adı var, her satır bir bilgi parçası</td><td>Codd bu çalışmayla <b>Turing Ödülü</b> aldı. Basit ve uygulama ayrıntılarını gizliyor.</td></tr>
+<tr><td><b>Nesne tabanlı</b></td><td>–</td><td>Veriler <b>nesne</b> olarak; <b>sınıf ve miras</b> var</td><td>Büyük tablolarda yüksek performans; OOP dilleriyle kolay entegre. Örnek: ObjectStore, Db4o</td></tr>
+</table>
+<h3>NoSQL</h3>
+<ul>
+<li>Terimi ilk <b>Carlo Strozzi (1998)</b> kullandı; sonra <b>Eric Evans</b> dağıtık veri depoları için tekrar kullandı.</li>
+<li>Anlamı: <b>"Not only SQL" – Sadece SQL değil</b>. Esnek şema.</li>
+<li>Google <b>BigTable</b> ve Amazon <b>Dynamo</b> ile tanındı.</li>
+<li>Amaç: RDBMS kısıtlarını kaldırmak, büyük hacimli farklı veri tiplerini yönetmek, <b>yarı yapılandırılmış ve yapılandırılmamış</b> veriyi esnek şemayla saklamak.</li>
+</ul>
+<h3>Tarihçe (kısa)</h3>
+<ul><li>1960–64: ilk genel amaçlı VT <b>IDS</b></li><li>1966: ilk ticari VT <b>IMS – IBM</b></li><li>1980: IBM için <b>SQL</b> dili</li><li>1980–90: DB2, Oracle, Informix</li><li>İnternetle birlikte web tarayıcıdan VTYS erişimi</li></ul>
+<h3>PostgreSQL limitleri (neden PostgreSQL?)</h3>
+<p>VT boyutu: sınırsız · ilişki (tablo) boyutu: 32 TB · tablo başına indeks: sınırsız · alan boyutu: 1 GB · tablo başına sütun: 1600.</p>
+<details class="check"><summary>Mini soru: Kayıt silinince altındaki tüm kayıtların da silindiği model hangisi?</summary><div class="ans">Hiyerarşik model (ağaç yapısı).</div></details>
+</section>
+
+<section class="topic" id="s-mimari" data-title="3. Üç Düzeyli Mimari, Kullanıcılar, Tasarım">
+<h2>3. Kuramsal Seviyeler, VT Kullanıcıları ve Tasarım Adımları (Hafta 3)</h2>
+<h3>Üç düzeyli mimari (ANSI/SPARC)</h3>
+<p>Amaç: <b>veri bağımsızlığını sağlamak ve sistem karmaşıklığını yönetmek</b>. Yukarıdan aşağıya:</p>
+<table>
+<tr><th>Seviye</th><th>Ne yapar?</th></tr>
+<tr><td><b>Harici (External) şema</b> – en üst</td><td>Farklı <b>kullanıcı görünümlerini</b> tanımlar. Her kullanıcı grubu sadece ihtiyacı olanı görür, <b>kısıtlama</b> yapılabilir.</td></tr>
+<tr><td><b>Kavramsal (Conceptual) şema</b> – orta</td><td>Tüm veritabanının yapısını, <b>varlıkları ve ilişkileri</b>, kısıtlamaları tanımlar.</td></tr>
+<tr><td><b>Fiziksel / İç (Physical/Internal) şema</b> – en alt</td><td>Verinin <b>diskte nasıl saklanacağı</b>, indeksler. Buradaki kararlar erişim hızını birinci derecede etkiler.</td></tr>
+</table>
+<h3>Veri bağımsızlığı</h3>
+<ul>
+<li><b>Mantıksal veri bağımsızlığı</b>: Kavramsal şema değişince <b>dış şemalar ve uygulama programları değişmez</b>.</li>
+<li><b>Fiziksel veri bağımsızlığı</b>: İç (fiziksel) şema değişince <b>kavramsal şema değişmez</b>, SQL sorguları etkilenmez.</li>
+</ul>
+<div class="box tip"><b>Kolay hatırla</b>Bağımsızlığın adı, <b>değişen</b> katmanın adıdır: Fiziksel katman değişti ama üstü etkilenmedi → fiziksel bağımsızlık.</div>
+<h3>VT kullanıcıları</h3>
+<table>
+<tr><th>Rol</th><th>Görevi</th></tr>
+<tr><td><b>DBA</b> (Veritabanı Yöneticisi)</td><td>Erişimi <b>yetkilendirir</b>, kullanımı koordine eder/izler, yazılım-donanım kaynaklarını yönetir; <b>güvenlik ihlalleri ve yavaş yanıt süresinden</b> sorumludur.</td></tr>
+<tr><td><b>VT Tasarımcısı</b></td><td>Saklanacak veriyi belirler, uygun yapıları seçer; <b>kavramsal ve fiziksel şema</b> tasarımı yapar.</td></tr>
+<tr><td><b>Son kullanıcı</b></td><td>Sorgulama, güncelleme, rapor oluşturma için VT'ye erişir.</td></tr>
+<tr><td><b>Uygulama programcısı</b></td><td>Sorgu dilini kullanarak uygulamalar (rapor, istatistik) geliştirir.</td></tr>
+<tr><td><b>Sistem yöneticisi</b></td><td><b>Donanım</b> ve altyapı yönetimi, güncellemeler.</td></tr>
+</table>
+<h3>Veritabanı tasarım adımları (6 adım – sırası önemli!)</h3>
+<ol>
+<li><b>Gereksinim analizi</b> – mevcut sistem, ihtiyaçlar, maliyet</li>
+<li><b>Kavramsal tasarım</b> – varlıklar, nitelikler, ilişkiler → <b>ER modeli</b></li>
+<li><b>Mantıksal tasarım</b> – ER'den <b>tablolar, satır/sütun, anahtarlar</b></li>
+<li><b>Şema yenilenmesi</b> – 3. adımdaki şemanın problemleri düzeltilir</li>
+<li><b>Fiziksel tasarım</b> – indeks tabloları, performans kontrolü</li>
+<li><b>Uygulama ve güvenlik tasarımı</b> – UML ile işlem aşamaları, erişim sınırları</li>
+</ol>
+<div class="box exam"><b>Sınavda</b>"ER diyagramı hangi aşamada çıkarılır?" → Kavramsal tasarım. "Tablolar hangi aşamada?" → Mantıksal tasarım. "İndeks?" → Fiziksel.</div>
+<figure class="diagram">
+<svg viewBox="0 0 700 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Üç düzeyli ANSI/SPARC mimarisi ve veri bağımsızlığı">
+  <defs><marker id="v-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="currentColor"/></marker></defs>
+  <rect x="40" y="16" width="146" height="44" rx="3" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="113" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Harici Şema 1</text>
+  <rect x="206" y="16" width="146" height="44" rx="3" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="279" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Harici Şema 2</text>
+  <rect x="372" y="16" width="146" height="44" rx="3" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="445" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Harici Şema n</text>
+  <line x1="113" y1="60" x2="202" y2="96" stroke="currentColor" stroke-width="1.2" marker-end="url(#v-arr)"/>
+  <line x1="279" y1="60" x2="279" y2="96" stroke="currentColor" stroke-width="1.2" marker-end="url(#v-arr)"/>
+  <line x1="445" y1="60" x2="356" y2="96" stroke="currentColor" stroke-width="1.2" marker-end="url(#v-arr)"/>
+  <rect x="78" y="96" width="402" height="46" rx="3" fill="var(--surface-alt)" stroke="var(--text)" stroke-width="1.2"/>
+  <text x="279" y="123" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Kavramsal Şema (Varlıklar, ilişkiler, kısıtlar)</text>
+  <line x1="279" y1="142" x2="279" y2="174" stroke="currentColor" stroke-width="1.2" marker-end="url(#v-arr)"/>
+  <rect x="78" y="174" width="402" height="44" rx="3" fill="var(--bg-elev)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <text x="279" y="200" text-anchor="middle" font-size="13.5" font-weight="600" fill="currentColor">Fiziksel / İç Şema (Disk depolama, indeksler)</text>
+  <line x1="546" y1="38" x2="546" y2="112" stroke="var(--acc)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="558" y="72" font-size="11.5" font-weight="700" fill="var(--acc)">Mantıksal</text>
+  <text x="558" y="87" font-size="11" fill="var(--muted)">veri bağımsızlığı</text>
+  <line x1="546" y1="126" x2="546" y2="196" stroke="var(--ok)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="558" y="158" font-size="11.5" font-weight="700" fill="var(--ok)">Fiziksel</text>
+  <text x="558" y="173" font-size="11" fill="var(--muted)">veri bağımsızlığı</text>
+</svg>
+<figcaption>Şekil 1: Üç düzeyli mimari. Alt katmandaki değişiklik üst katmanı etkilemediğinde veri bağımsızlığı sağlanır.</figcaption>
+</figure>
+<details class="check"><summary>Kendini dene: Disk depolama yapısı değiştiğinde SQL sorgularının bozulmaması hangi bağımsızlıktır?</summary><div class="ans"><b>Fiziksel veri bağımsızlığı.</b> Değişen katman fiziksel/iç şemadır; kavramsal şema ve SQL sorguları etkilenmez.</div></details>
+</section>
+
+<section class="topic" id="s-er" data-title="4. ER (Varlık-İlişki) Modeli">
+<h2>4. ER (Varlık–İlişki) Modeli (Hafta 3–4)</h2>
+<p class="lead">ER modeli, veritabanını tablolara dökmeden önce <b>kâğıt üzerinde çizdiğimiz kavramsal resimdir</b>. 3 temel kavram: <b>varlık seti, ilişki kümesi, nitelikler</b>.</p>
+<h3>Kavramlar</h3>
+<ul>
+<li><b>Varlık (entity)</b>: Gerçek dünyada diğerlerinden ayırt edilebilen "şey". Örn: üniversitedeki her kişi.</li>
+<li><b>Varlık seti</b>: Aynı niteliklere sahip varlıkların kümesi (tüm öğrenciler = Öğrenci varlık seti). Varlık setleri ayrık olmak zorunda değil (bir kişi hem öğrenci hem öğretim üyesi olabilir).</li>
+<li><b>Nitelik (attribute)</b>: Varlığın özellikleri (isim, TC No, adres...).</li>
+<li><b>İlişki (relationship)</b>: Varlıklar arasındaki bağlantı (Öğrenci <i>alır</i> Ders). <b>İlişki seti</b>: aynı türden ilişkilerin kümesi.</li>
+<li><b>Zayıf varlık</b>: Kendi anahtarı yoktur; ancak bağlı olduğu <b>güçlü varlığın birincil anahtarıyla</b> tanımlanabilir. Güçlüyle <b>bire-çok</b> ve <b>tanımlayıcı ilişki</b> içindedir. Örn: Çalışanın sigortasında bakmakla yükümlü olduğu kişiler.</li>
+<li><b>Tanımlayıcı nitelik</b> (ilişkinin niteliği): İlişkinin kendisine ait nitelik. Örn: Personel–<i>Çalışır</i>–Departman ilişkisindeki <b>'den_beri</b> tarihi.</li>
+</ul>
+<h3>Nitelik türleri</h3>
+<table>
+<tr><th>Tür</th><th>Anlamı</th><th>Örnek</th><th>Sembol</th></tr>
+<tr><td>Basit</td><td>Bölünemez</td><td>Yaş</td><td>Oval</td></tr>
+<tr><td>Birleşik (bileşik)</td><td>Alt parçalara ayrılabilir</td><td>Adres = cadde + sokak + apartman; İsim = ad + soyad</td><td>Ovale bağlı ovaller</td></tr>
+<tr><td>Tek değerli</td><td>Tek değer alır</td><td>Doğum tarihi</td><td>Oval</td></tr>
+<tr><td>Çok değerli</td><td>Birden fazla değer alabilir</td><td>Telefon numaraları</td><td><b>Çift oval</b></td></tr>
+<tr><td>Türetilmiş</td><td>Başka nitelikten hesaplanır</td><td>Yaş (doğum tarihinden), Ev yaşı</td><td><b>Kesikli oval</b></td></tr>
+<tr><td>Anahtar</td><td>Varlığı benzersiz tanımlar</td><td>ÖğrenciNo</td><td><b>Altı çizili</b></td></tr>
+</table>
+<h3>ER sembolleri</h3>
+<table>
+<tr><th>Şekil</th><th>Anlamı</th></tr>
+<tr><td>Dikdörtgen ▭</td><td>Varlık seti</td></tr>
+<tr><td>Çift dikdörtgen</td><td>Zayıf varlık</td></tr>
+<tr><td>Oval ◯</td><td>Nitelik</td></tr>
+<tr><td>Baklava (eşkenar dörtgen) ◇</td><td>İlişki</td></tr>
+<tr><td>Çift baklava</td><td>Tanımlayıcı ilişki (zayıf varlık için)</td></tr>
+<tr><td>Çift/kalın çizgi</td><td><b>Tam (toplam) katılım</b></td></tr>
+</table>
+<h3>Kardinalite (eşleme sayısı)</h3>
+<table>
+<tr><th>Tür</th><th>Anlam</th><th>Örnek</th></tr>
+<tr><td><b>1–1</b></td><td>Her varlık diğer tarafta en çok bir varlıkla</td><td>Bir ülkenin bir başkenti vardır</td></tr>
+<tr><td><b>1–N</b> (bire çok)</td><td>Bir varlık birden çok varlıkla</td><td>Bir öğrenci birden fazla ders alır</td></tr>
+<tr><td><b>N–1</b> (çoktan bire)</td><td>Çok varlık tek varlıkla</td><td>Birden fazla çalışan bir şubede çalışır</td></tr>
+<tr><td><b>N–N</b> (çoktan çoğa)</td><td>Her iki taraf da çok</td><td>Birçok müşteri birçok ürün satın alır</td></tr>
+</table>
+<p><b>Karga ayağı (Crow's foot)</b> gösterimi: üç uçlu çizgi = <b>çok</b>, düz çizgi | = <b>tam olarak bir</b>, daire O = <b>sıfır/isteğe bağlı</b>.</p>
+<p><b>Katılım kısıtı</b>: <b>Tam</b> katılım (her varlık ilişkiye katılmak zorunda – çift/kalın çizgi; ör. tüm akademik personel bir bölümde çalışır) veya <b>kısmi</b> katılım.</p>
+<h3>Anahtarlar</h3>
+<ul>
+<li><b>Aday anahtar</b>: Her varlığı benzersiz tanımlayabilen nitelik(ler). Personel_No ve TC_No adaydır; Personel_Adı aday <b>olamaz</b> (aynı ad tekrarlanabilir).</li>
+<li><b>Bileşik anahtar</b>: İki veya daha fazla nitelikten oluşan anahtar (Personel_No + Ünvan_Adı).</li>
+<li><b>Birincil anahtar (PK)</b>: Aday anahtarlar arasından <b>seçilen</b> anahtar.</li>
+<li><b>Yabancı anahtar (FK)</b>: Başka bir tablonun birincil anahtarına başvuran nitelik.</li>
+</ul>
+<h3>Üçlü ilişki (ternary)</h3>
+<p>Üç varlık aynı ilişkide: Doktor – <i>Reçete Yazar</i> – Hasta – İlaç. Kayıtta hangi doktor, hangi hastaya, hangi ilacı, hangi tarihte yazdı bilgisi tutulur. Tabloya dönüşünce üç tablonun PK'larını FK olarak içeren bir ilişki tablosu olur: <code>Recete(DoktorNo, HastaNo, IlacKodu, Tarih)</code>.</p>
+<h3>Çözümlü örnek (Hocanın Uygulama 2 – Otomobil firması)</h3>
+<pre><code>Müşteri (dikdörtgen)
+  ├─ <u>cno</u>  (altı çizili – anahtar)
+  ├─ isim  (birleşik) ─ ad, soyad
+  ├─ adres (birleşik) ─ cadde, sokak, apartman
+  └─ telefon  (ÇİFT oval – çok değerli)
+
+Otomobil (dikdörtgen)
+  ├─ <u>şaseNo</u>, model, marka, yıl, renk, motorHacmi
+
+Müşteri ──1──◇ SatınAlır ◇──N── Otomobil
+                 └─ sTarih (ilişkinin niteliği)
+(bir müşteri çok otomobil alabilir, her otomobil tek müşteriye satılır → 1:N)</code></pre>
+<div class="box exam"><b>ER sorusu çözme reçetesi</b>1) Metindeki <b>isimleri</b> bul → varlık adayları. 2) Her varlığın özelliklerini yaz → nitelik, benzersiz olanın altını çiz. 3) <b>Fiilleri</b> bul → ilişki (baklava). 4) "bir ... birden fazla ..." cümlelerinden kardinaliteyi yaz. 5) "birden fazla telefon" → çift oval, "ad ve soyaddan oluşur" → birleşik, "üretilmiş/hesaplanan" → kesikli oval. 6) "her kiracı mutlaka bir ev kiralamıştır" → tam katılım (çift çizgi).</div>
+<figure class="diagram">
+<svg viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ER diyagramı temel sembolleri">
+  <rect x="20" y="20" width="110" height="44" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="75" y="46" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Varlık</text>
+  <rect x="160" y="20" width="120" height="44" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/>
+  <rect x="165" y="25" width="110" height="34" fill="none" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="220" y="46" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Zayıf Varlık</text>
+  <polygon points="360,12 418,42 360,72 302,42" fill="var(--surface-alt)" stroke="var(--text)" stroke-width="1.2"/>
+  <text x="360" y="46" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">İlişki</text>
+  <line x1="445" y1="38" x2="545" y2="38" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="445" y1="45" x2="545" y2="45" stroke="currentColor" stroke-width="1.2"/>
+  <text x="495" y="64" text-anchor="middle" font-size="11.5" fill="var(--muted)">Tam katılım (çift çizgi)</text>
+  <text x="615" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">1 : N</text>
+  <text x="615" y="55" text-anchor="middle" font-size="11" fill="var(--muted)">Kardinalite</text>
+  <ellipse cx="95" cy="138" rx="68" ry="26" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.4"/>
+  <text x="95" y="142" text-anchor="middle" font-size="12" font-weight="600" text-decoration="underline" fill="currentColor">OgrNo (PK)</text>
+  <ellipse cx="265" cy="138" rx="68" ry="26" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.4"/>
+  <ellipse cx="265" cy="138" rx="62" ry="20" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="265" y="142" text-anchor="middle" font-size="12" fill="currentColor">Telefon (çoklu)</text>
+  <ellipse cx="435" cy="138" rx="68" ry="26" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 3"/>
+  <text x="435" y="142" text-anchor="middle" font-size="12" fill="currentColor">Yaş (türetilmiş)</text>
+  <ellipse cx="600" cy="138" rx="58" ry="26" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.4"/>
+  <text x="600" y="142" text-anchor="middle" font-size="12" fill="currentColor">Adres (birleşik)</text>
+</svg>
+<figcaption>Şekil 2: Sınavda ER çizimi ve okuma sorularında en sık kullanılan semboller.</figcaption>
+</figure>
+<details class="check"><summary>Mini soru: "Bir evin birden fazla sahibi, bir sahibin birden fazla evi olabilir." Kardinalite?</summary><div class="ans">N–N (çoktan çoğa).</div></details>
+</section>
+
+<section class="topic" id="s-uml" data-title="5. UML">
+<h2>5. UML (Birleşik Modelleme Dili) (Hafta 4)</h2>
+<p><b>UML</b>: Yazılım sisteminin bileşenlerini tanımlamak, görselleştirmek, dokümante etmek için <b>OMG (Object Management Group)</b> himayesinde geliştirilmiş <b>standart</b> dil.</p>
+<p><b>Neden?</b> Karmaşık sistemleri basitleştirir · iletişimi geliştirir (geliştirici, tasarımcı, iş paydaşı aynı dili konuşur) · planlamayı destekler · dokümantasyona yardım eder.</p>
+<div class="grid2">
+<div class="mini"><h4>Yapısal (Structural) diyagramlar</h4>Sistemin <b>statik</b> özellikleri. En yaygını: <b>Sınıf (Class) diyagramı</b>.</div>
+<div class="mini"><h4>Davranışsal (Behavioral) diyagramlar</h4>Sistemin <b>dinamik</b> etkileşimi. Örnek: <b>Kullanım senaryosu (use case)</b>, etkinlik diyagramı.</div>
+</div>
+<h3>Sınıf diyagramı</h3>
+<p>ER'ye benzer. Kutu 3 bölüm: <b>1) Sınıf adı, 2) Özellikler, 3) Metotlar</b>. Metot yazımı: <code>erişim metotAdı(parametre): dönüşTipi</code></p>
+<p>Erişim belirleyiciler: <b>+ public</b>, <b>– private</b>, <b># protected</b>.</p>
+<h3>Kullanım senaryosu (use case) diyagramı</h3>
+<p>Kullanıcılar (aktörler) ile sistem arasındaki etkileşim.</p>
+<ul><li><b>&lt;&lt;include&gt;&gt;</b>: Bir use case'in <b>her zaman</b> çalıştırdığı başka use case.</li>
+<li><b>&lt;&lt;extend&gt;&gt;</b>: Kullanıcının <b>seçimine bağlı</b> olarak (bazen) çalışan use case.</li></ul>
+<p><b>Etkinlik diyagramı</b>: bileşenler arası görev akışı. <b>Uygulama diyagramı</b>: yazılım/donanım bileşenleri ve bağlantıları.</p>
+<h3>Kümeleme (Aggregation) vs Kompozisyon (Composition)</h3>
+<table>
+<tr><th></th><th>Kümeleme (Aggregation)</th><th>Kompozisyon (Composition)</th></tr>
+<tr><td>İlişki gücü</td><td>Zayıf "sahip olma" (has-a)</td><td><b>Güçlü</b> sahiplik</td></tr>
+<tr><td>Parça bağımsız mı?</td><td><b>Evet</b>, bütün yok olsa da parça yaşar</td><td><b>Hayır</b>, bütün yok olursa parça da yok olur</td></tr>
+<tr><td>Örnek</td><td>Araba – <b>Sürücü</b></td><td>Araba – <b>Tekerlek</b></td></tr>
+<tr><td>Sembol</td><td>İçi <b>boş</b> elmas ◇</td><td>İçi <b>dolu</b> elmas ◆</td></tr>
+</table>
+<p><b>UML kullanım alanları</b>: kavramsal veri modeli (ER oluşturma), fiziksel veri modeli, donanım tasarımı, proje planlaması, iş süreçleri, nesne tabanlı programlama.</p>
+<details class="check"><summary>Kendini dene: "Biri silindiğinde diğeri de yok olur" ilişkisi hangisidir? Sembolü nedir?</summary><div class="ans"><b>Kompozisyon (Composition)</b> — içi dolu elmas (◆). Örnek: Araba ve Tekerlek.</div></details>
+</section>
+
+<section class="topic" id="s-iliskisel" data-title="6. İlişkisel Veri Modeli">
+<h2>6. İlişkisel Veri Modeli (Hafta 4)</h2>
+<p>Veriler <b>tablolarda</b> saklanır ve tablolar arasında ilişkiler kurulur. ER'deki her varlık seti → bir tablo.</p>
+<h3>Terimler – resmi / resmi olmayan (çok sorulur!)</h3>
+<table>
+<tr><th>Resmi terim</th><th>Günlük karşılığı</th><th>Açıklama</th></tr>
+<tr><td><b>İlişki (relation)</b></td><td>Tablo</td><td>Satır ve sütunlardan oluşan tablo</td></tr>
+<tr><td><b>Öznitelik (attribute)</b></td><td>Sütun</td><td>İlişkinin adlı sütunu</td></tr>
+<tr><td><b>Demet (tuple)</b></td><td>Satır</td><td>İlişkideki satırlar</td></tr>
+<tr><td><b>Alan (domain)</b></td><td>Sütundaki değer aralığı</td><td>Bir öznitelik için olası değerler</td></tr>
+<tr><td><b>Derece (degree)</b></td><td>Sütun sayısı</td><td>Öznitelik sayısı</td></tr>
+<tr><td><b>Kardinalite</b></td><td>Satır sayısı</td><td>Demet sayısı</td></tr>
+<tr><td><b>İlişkisel şema</b></td><td>Tablo tanımı</td><td>Tablo adı + sütunlar + tipler</td></tr>
+</table>
+<div class="box warn"><b>Tuzak</b>Derece = <b>sütun</b> sayısı, kardinalite = <b>satır</b> sayısı. 4 satır 3 sütunlu tablonun derecesi 3'tür. 4 değerli bir satıra "4-demet" denir.</div>
+<h3>İlişkinin özellikleri</h3>
+<ul><li>Her ilişkinin kendine özgü adı var; her niteliğin kendine özgü adı var.</li>
+<li>Nitelik değerleri <b>atomik (bölünemez)</b>.</li><li>Her demet (satır) <b>benzersizdir</b>.</li>
+<li>Nitelikler ve demetler <b>sıralı kabul edilmez</b>.</li></ul>
+<p>Avantajları: yapı kolay anlaşılır, sorgulama kolaylaşır, tablolar arası ilişki kurulur, kısıtlarla <b>tutarlılık</b> korunur. Ağ ve hiyerarşik modele göre kullanımı daha kolay.</p>
+<h3>Bütünlük kısıtlamaları</h3>
+<ul>
+<li><b>NOT NULL</b>: boş bırakılamaz. <b>NULL</b>: boş olabilir.</li>
+<li><b>PRIMARY KEY</b>: her satırı benzersiz tanımlar. Tabloda <b>sadece bir</b> PK olur (birden çok sütundan oluşabilir).</li>
+<li><b>UNIQUE</b>: tekrar edemez. <b>DEFAULT</b>: varsayılan değer (ör. birim = 'ADET'). <b>CHECK</b>: koşul (ör. <code>stok &gt;= 0</code>).</li>
+<li><b>FOREIGN KEY</b>: başka tablonun PK'sına referans.</li>
+</ul>
+<h3>Birincil anahtar (PK) özellikleri</h3>
+<p>NULL içermemeli · kayıttan sonra değişmemeli · boyutu mümkün olduğunca küçük olmalı · şifrelenmiş değer içermemeli.</p>
+<h3>Yabancı anahtar (FK)</h3>
+<ul><li>Tabloda <b>birden fazla FK</b> olabilir; FK sütununda <b>aynı değer tekrar edebilir</b>.</li>
+<li>Referans verilen tabloda olmayan bir değeri ekleyemezsin (Dersler'de olmayan dersi öğrenciye ekleyemezsin).</li>
+<li>Başka tabloda kullanılan bir kaydı silemezsin (öğrencinin aldığı dersi Dersler'den silemezsin).</li></ul>
+<h3>ER → Tablo dönüşüm kuralları</h3>
+<ol>
+<li>Her varlık → tablo; nitelikler → sütun; anahtar → PK.</li>
+<li><b>Birleşik nitelik</b> → parçaları ayrı sütun olur (adres yerine cadde, şehir).</li>
+<li><b>İlişkinin niteliği varsa</b> → ilişki de tabloya dönüşür. Örn: <code>Calisir(S_no, D_no, den_beri)</code></li>
+<li><b>Çok değerli nitelik</b> → ayrı tablo olur, bağlı olduğu varlığın anahtarı bu tabloya FK olarak eklenir. Örn: <code>Telefon(cno, telefon)</code></li>
+<li><b>Türetilmiş nitelik</b> → genellikle tabloda <b>yer almaz</b> (hesaplanır).</li>
+<li>N–N ilişki → iki tarafın PK'larını içeren ara tablo. 1–N → "N" tarafına "1" tarafının PK'sı FK olarak eklenir.</li>
+</ol>
+<details class="check"><summary>Kendini dene: 7 satır ve 5 sütundan oluşan bir tablonun derecesi ve kardinalitesi kaçtır?</summary><div class="ans"><b>Derece = 5</b> (sütun sayısı), <b>Kardinalite = 7</b> (satır sayısı).</div></details>
+</section>
+
+<section class="topic" id="s-cebir" data-title="7. İlişkisel Cebir">
+<h2>7. İlişkisel Cebir (Hafta 5)</h2>
+<p class="lead">SQL'in matematiksel hâli. Tablolar üzerinde sembollerle sorgu yazarız. Biçimsel bir sorgulama dilidir; yorumlayıcı/derleyici gerektirmez. Sınavda genelde "ifadeyi yaz" veya "sonuç tablosunu oluştur" diye gelir.</p>
+<table>
+<tr><th>Sembol</th><th>Adı</th><th>Ne yapar?</th><th>SQL karşılığı</th></tr>
+<tr><td class="n"><b>σ</b></td><td>Seçme (selection)</td><td><b>Satır</b> süzer (koşula uyan satırlar)</td><td><code>WHERE</code></td></tr>
+<tr><td class="n"><b>π</b></td><td>Atma / izdüşüm / yansıtma (projection)</td><td><b>Sütun</b> seçer (istenmeyen sütunları gizler, tekrarsız)</td><td><code>SELECT sütunlar</code> (DISTINCT)</td></tr>
+<tr><td class="n"><b>×</b></td><td>Kartezyen çarpım</td><td>Tüm satır çiftleri</td><td><code>CROSS JOIN</code></td></tr>
+<tr><td class="n"><b>ρ</b></td><td>Yeniden adlandırma (rho)</td><td>Tablo/sütun adını değiştirir</td><td><code>AS</code></td></tr>
+<tr><td class="n"><b>∪</b></td><td>Birleşim (union)</td><td>İki tablodaki tüm satırlar, tekrarlar bir kez</td><td><code>UNION</code></td></tr>
+<tr><td class="n"><b>−</b></td><td>Fark</td><td>Birincide olup ikincide olmayanlar</td><td><code>EXCEPT</code></td></tr>
+<tr><td class="n"><b>∩</b></td><td>Kesişim</td><td>Her ikisinde de olanlar</td><td><code>INTERSECT</code></td></tr>
+<tr><td class="n"><b>÷</b> veya /</td><td>Bölme</td><td>İkinci tablonun <b>tüm</b> elemanlarını kapsayanlar ("hepsini alan")</td><td>–</td></tr>
+<tr><td class="n"><b>⋈<sub>şart</sub></b></td><td>Şartlı birleştirme (θ-join)</td><td>Şartı sağlayan çiftler (kartezyenden az satır)</td><td><code>JOIN ... ON şart</code></td></tr>
+<tr><td class="n"><b>⋈<sub>e</sub></b></td><td>Eşit birleştirme (equijoin)</td><td>Şart eşitlik (=) ise</td><td><code>JOIN ... ON a.x = b.x</code></td></tr>
+<tr><td class="n"><b>⋈</b></td><td>Doğal birleştirme (natural)</td><td>Aynı adlı sütunlar üzerinden otomatik, ortak sütun tek kez</td><td><code>NATURAL JOIN</code></td></tr>
+</table>
+<div class="box warn"><b>Kural</b>∪, −, ∩ için iki tablonun <b>sütun sayısı aynı</b> ve karşılıklı sütunların <b>tipleri aynı</b> olmalı (birleşim uyumlu). Mantıksal VE için <b>^</b> kullanılır. Önce <b>parantez içi</b> çalışır.</div>
+<div class="box tip"><b>σ ile π'yi karıştırma!</b>σ = <b>S</b>atır (<b>S</b>eçme), π = <b>P</b>arça sütun (<b>P</b>rojection). Kartezyen sonucu satır sayısı = satır1 × satır2.</div>
+<h3>Örnek tablolar</h3>
+<div class="grid3">
+<div><b>Ogrenci</b><table><tr><th>OgrNo</th><th>Ad</th><th>Bolum</th><th>Yas</th></tr><tr><td>1</td><td>Ali</td><td>Bilgisayar</td><td>20</td></tr><tr><td>2</td><td>Ayşe</td><td>Elektrik</td><td>21</td></tr><tr><td>3</td><td>Mehmet</td><td>Bilgisayar</td><td>22</td></tr><tr><td>4</td><td>Zeynep</td><td>Makine</td><td>19</td></tr></table></div>
+<div><b>Ders</b><table><tr><th>DersNo</th><th>DersAdi</th><th>Kredi</th></tr><tr><td>D1</td><td>Veritabanı</td><td>4</td></tr><tr><td>D2</td><td>Matematik</td><td>3</td></tr><tr><td>D3</td><td>Fizik</td><td>3</td></tr></table></div>
+<div><b>Kayit</b><table><tr><th>OgrNo</th><th>DersNo</th><th>Not</th></tr><tr><td>1</td><td>D1</td><td>85</td></tr><tr><td>1</td><td>D2</td><td>70</td></tr><tr><td>2</td><td>D2</td><td>90</td></tr><tr><td>3</td><td>D1</td><td>60</td></tr></table></div>
+</div>
+<table>
+<tr><th>Soru</th><th>İfade</th><th>Sonuç</th></tr>
+<tr><td>Bilgisayar bölümündeki öğrenciler</td><td><code>σ Bolum='Bilgisayar' (Ogrenci)</code></td><td>Ali, Mehmet (tüm sütunlarla)</td></tr>
+<tr><td>Hangi bölümler var (tekrarsız)?</td><td><code>π Bolum (Ogrenci)</code></td><td>Bilgisayar, Elektrik, Makine</td></tr>
+<tr><td>Yaşı 20'den büyüklerin adları</td><td><code>π Ad (σ Yas&gt;20 (Ogrenci))</code></td><td>Ayşe, Mehmet</td></tr>
+<tr><td>Her öğrencinin adı ve aldığı dersler</td><td><code>π Ad, DersNo (Ogrenci ⋈ Kayit)</code></td><td>Ali-D1, Ali-D2, Ayşe-D2, Mehmet-D1</td></tr>
+<tr><td>Veritabanı dersini alanların adları</td><td><code>π Ad (σ DersAdi='Veritabanı' (Ogrenci ⋈ Kayit ⋈ Ders))</code></td><td>Ali, Mehmet</td></tr>
+<tr><td>Hiç derse kayıtlı olmayanlar</td><td><code>π Ad (Ogrenci) − π Ad (Ogrenci ⋈ Kayit)</code></td><td>Zeynep</td></tr>
+<tr><td>Bilgisayar bölümünde ve yaşı 20'den büyük olanların adı</td><td><code>π Ad (σ Bolum='Bilgisayar' ^ Yas&gt;20 (Ogrenci))</code></td><td>Mehmet</td></tr>
+</table>
+<h3>Küme işlemleri örneği</h3>
+<div class="grid2">
+<div><b>Ürün1</b><table><tr><th>Ürün_adı</th><th>fiyat</th></tr><tr><td>Tablet</td><td>1000</td></tr><tr><td>Telefon</td><td>250</td></tr><tr><td>Bilgisayar</td><td>3000</td></tr></table></div>
+<div><b>Ürün2</b><table><tr><th>Ürün_adı</th><th>fiyat</th></tr><tr><td>Tablet</td><td>1000</td></tr><tr><td>Televizyon</td><td>1500</td></tr></table></div>
+</div>
+<ul>
+<li><b>Ürün1 ∪ Ürün2</b> = Tablet, Telefon, Bilgisayar, Televizyon (Tablet bir kez)</li>
+<li><b>Ürün1 − Ürün2</b> = Telefon, Bilgisayar</li>
+<li><b>Ürün1 ∩ Ürün2</b> = Tablet</li>
+<li><code>π Ürün_adı(σ fiyat&gt;=1500 (Ürün1)) ∪ π Ürün_adı(σ fiyat&gt;=1250 (Ürün2))</code> = Bilgisayar, Televizyon</li>
+</ul>
+<h3>Bölme örneği ("tüm ürünleri alan cari")</h3>
+<p>Satışlar(cari, ürün): Cari1–Ürün1, Cari2–Ürün2, Cari1–Ürün3, Cari2–Ürün1, Cari1–Ürün2. Ürünler: Ürün1, Ürün2, Ürün3.</p>
+<p><code>π cari, ürün (Satışlar) ÷ π ürün (Ürünler)</code> → <b>Cari1</b> (çünkü 3 ürünün hepsini sadece Cari1 almış; Cari2 Ürün3'ü almamış).</p>
+<h3>Kartezyen çarpım</h3>
+<p>Öğrenci (3 satır) × Ders (2 satır) = <b>6 satır</b>; her öğrenci her dersle eşleşir. Sütun sayısı = iki tablonun sütunlarının toplamı.</p>
+<h3>Yeniden adlandırma</h3>
+<p><code>ρ ( C(1→kitapid1, 2→yayınevid1, 3→kitapadı1, 4→reyting1), kitap × kitap2 )</code>: kartezyen sonucunun sütunlarını yeniden adlandırıp C adını verir.</p>
+<h3>Birleştirme (join) türleri</h3>
+<ul>
+<li><code>kitap ⋈ <sub>kitap.reyting &gt; kitap2.reyting</sub> kitap2</code> → şartlı birleştirme</li>
+<li><code>kitap ⋈ <sub>kitap.kitapadı = kitap2.kitapadı</sub> kitap2</code> → eşit birleştirme (equijoin), ortak sütunlar iki kez görünür</li>
+<li><code>kitap ⋈ kitap2</code> → doğal birleştirme, şart yazılmaz, satır/sütun tekrarı olmaz</li>
+</ul>
+<details class="check"><summary>Kendini dene: "σ" ve "π" operatörlerinin SQL karşılıklarını sırayla yaz.</summary><div class="ans"><b>σ (seçme)</b> → <code>WHERE</code> (satır süzer). <b>π (projeksiyon)</b> → <code>SELECT sütunlar</code> (sütun seçer, tekrarsız).</div></details>
+</section>
+
+<section class="topic" id="s-sql" data-title="8. SQL'e Giriş (DDL/DML)">
+<h2>8. SQL'e Giriş (Hafta 5–6)</h2>
+<p><b>SQL (Structured Query Language)</b>: ilişkisel veritabanlarıyla konuşma dili. 1974–80 arası <b>IBM</b> geliştirdi; 1986–87'de <b>ANSI ve ISO</b> standardı oldu. <b>CRUD</b> işlemleri (Create, Read, Update, Delete) SQL ile yapılır.</p>
+<h3>SQL bileşenleri (çok sık sorulur!)</h3>
+<table>
+<tr><th>Grup</th><th>Açılımı</th><th>Komutlar</th><th>Ne için?</th></tr>
+<tr><td><b>DDL</b></td><td>Data Definition Language – Veri Tanımlama</td><td><code>CREATE, ALTER, DROP, TRUNCATE</code></td><td>Tablo/nesne <b>yapısı</b> (verinin tipi ile ilgilenir)</td></tr>
+<tr><td><b>DML</b></td><td>Data Manipulation Language – Veri İşleme</td><td><code>INSERT, UPDATE, DELETE</code></td><td>Tablodaki <b>veriyi</b> değiştirme</td></tr>
+<tr><td><b>DQL</b></td><td>Data Query Language – Veri Sorgulama</td><td><code>SELECT</code></td><td>Sorgulama</td></tr>
+<tr><td><b>DCL</b></td><td>Data Control Language – Veri Kontrol</td><td><code>GRANT, REVOKE</code></td><td><b>Yetki</b>/güvenlik</td></tr>
+<tr><td><b>TCL</b></td><td>Transaction Control Language – Hareket Kontrol</td><td><code>COMMIT, ROLLBACK, SAVEPOINT</code></td><td>Transaction yönetimi</td></tr>
+</table>
+<div class="box tip"><b>Ezber cümlesi</b><b>DDL</b> = Dolap yap (CREATE/ALTER/DROP), <b>DML</b> = Dolaba eşya koy/değiştir/çıkar (INSERT/UPDATE/DELETE), <b>DCL</b> = anahtar ver/al (GRANT/REVOKE), <b>TCL</b> = kaydet/geri al (COMMIT/ROLLBACK).</div>
+<h3>Yazım kuralları</h3>
+<ul><li>Boşluk, tab, yeni satır önemsizdir. <code>--</code> yorum satırıdır.</li><li>SQL <b>büyük/küçük harf duyarlı değildir</b>: SELECT = Select = select. (Ama tırnak içindeki <b>veri</b> duyarlıdır: 'Ali' ≠ 'ali'.)</li><li>Metinler <b>tek tırnak</b> içinde yazılır: <code>'Ankara'</code>.</li></ul>
+<h3>PostgreSQL veri tipleri</h3>
+<p>Boolean · Karakter (<code>char(n)</code> sabit uzunluk, <code>varchar(n)</code> değişken, <code>text</code>) · Sayısal (<code>integer</code>, <code>float</code>, <code>numeric(10,2)</code>/<code>decimal</code>) · Array, JSON, UUID · Zaman: <code>date</code> (yyyy-mm-dd), <code>time</code> (HH:MM:SS), <code>timestamp</code>, <code>interval</code>.</p>
+<p>Otomatik artan: <code>SMALLSERIAL</code> (2 byte), <code>SERIAL</code> (4 byte, 1–2.147.483.647), <code>BIGSERIAL</code> (8 byte).</p>
+<h3>CREATE TABLE</h3>
+<pre><code>CREATE TABLE urunler (
+  urun_kod  VARCHAR(10) PRIMARY KEY,
+  urun_adi  VARCHAR(30) NOT NULL,
+  marka     VARCHAR(20),
+  fiyat     NUMERIC(10,2) CHECK (fiyat &gt;= 0),
+  birimi    VARCHAR(5) DEFAULT 'ADET'
+);
+
+CREATE TABLE satis (
+  satno    SERIAL PRIMARY KEY,                 <span class="c">-- 1'den başlar, birer artar</span>
+  mno      INT REFERENCES musteri(mno),        <span class="c">-- FOREIGN KEY</span>
+  aracno   INT,
+  sat_tarih DATE DEFAULT '1900-01-01',
+  sfiyat   NUMERIC NOT NULL,
+  FOREIGN KEY (aracno) REFERENCES arac(aracno) <span class="c">-- tablo düzeyinde FK</span>
+);</code></pre>
+<h3>DROP / INSERT</h3>
+<pre><code>DROP TABLE urunler;                                  <span class="c">-- tabloyu (yapısıyla) tamamen siler</span>
+
+INSERT INTO urunler VALUES ('U001','Urun1','ABC',350); <span class="c">-- tüm sütunlar, sırayla</span>
+INSERT INTO urunler (urun_kod, urun_adi, marka, fiyat)
+VALUES ('U002','Urun2','XYZ',750);
+
+INSERT INTO urunler (urun_kod, urun_adi, marka, fiyat) VALUES   <span class="c">-- çoklu ekleme</span>
+  ('U003','Urun1','XYZ',900),
+  ('U004','Urun3','ABC',250);
+
+INSERT INTO ogrenciler(ad) VALUES ('Mehmet');        <span class="c">-- SERIAL sütuna değer girilmez</span>
+INSERT INTO sirket (id, ad) VALUES (DEFAULT, 'Veli'); <span class="c">-- DEFAULT = sıradaki numara</span></code></pre>
+<div class="box warn"><b>SERIAL tuzağı</b>id'si 2 olan satır silinip yeni kayıt eklenirse yeni id <b>3</b> olur. Otomatik artan sayaç <b>silinen değerleri tekrar kullanmaz</b>.</div>
+<h3>SELECT – WHERE – ORDER BY – DISTINCT</h3>
+<table><tr><th>Urun_kod</th><th>Urun_adi</th><th>Marka</th><th>Fiyat</th></tr><tr><td>U001</td><td>Urun1</td><td>ABC</td><td>350</td></tr><tr><td>U002</td><td>Urun2</td><td>XYZ</td><td>750</td></tr><tr><td>U003</td><td>Urun1</td><td>XYZ</td><td>900</td></tr><tr><td>U004</td><td>Urun3</td><td>ABC</td><td>250</td></tr></table>
+<pre><code>SELECT * FROM urunler;                          <span class="c">-- tüm satır, tüm sütun</span>
+SELECT urun_adi, fiyat FROM urunler;            <span class="c">-- 4 satır, 2 sütun</span>
+SELECT urun_adi, fiyat FROM urunler WHERE fiyat = 900;   <span class="c">-- Urun1, 900</span>
+SELECT * FROM urunler ORDER BY fiyat DESC;      <span class="c">-- büyükten küçüğe (ASC = küçükten büyüğe, varsayılan)</span>
+SELECT DISTINCT marka FROM urunler;             <span class="c">-- ABC, XYZ (tekrarsız)</span></code></pre>
+<h3>UPDATE / DELETE</h3>
+<pre><code>UPDATE urunler SET fiyat = 850 WHERE urun_adi = 'Urun3';
+DELETE FROM urunler WHERE fiyat = 850;</code></pre>
+<div class="box warn"><b>En büyük tuzak</b>UPDATE veya DELETE'te <b>WHERE yazmazsan TÜM satırlar</b> güncellenir/silinir. <code>DELETE FROM t;</code> → tablo boş kalır ama yapısı durur. <code>DROP TABLE t;</code> → tablo tamamen yok olur.</div>
+<h3>Birden fazla tablo (WHERE ile birleştirme ve basit alt sorgu)</h3>
+<pre><code>SELECT * FROM dersler, ogrenci WHERE ogrenci.ogrencino = dersler.ogrencino;
+
+<span class="c">-- 'ahmet_y' kullanıcısının aldığı dersler</span>
+SELECT * FROM dersler d
+WHERE d.ogrencino = (SELECT ogrencino FROM ogrenci o WHERE o.kullaniciadi = 'ahmet_y');
+
+<span class="c">-- kredisi 3 olan dersleri alan öğrenciler (birden fazla değer dönebilir → IN)</span>
+SELECT * FROM ogrenci
+WHERE ogrencino IN (SELECT ogrencino FROM dersler WHERE derskredi = 3);</code></pre>
+<details class="check"><summary>Kendini dene: GRANT/REVOKE ve COMMIT/ROLLBACK komutları hangi SQL alt dillerindedir?</summary><div class="ans"><code>GRANT / REVOKE</code> → <b>DCL</b> (yetki kontrolü). <code>COMMIT / ROLLBACK</code> → <b>TCL</b> (hareket kontrolü).</div></details>
+</section>
+
+<section class="topic" id="s-op" data-title="9. Operatörler ve Fonksiyonlar">
+<h2>9. Operatörler ve Kümeleme Fonksiyonları (Hafta 6, 9–10)</h2>
+<h3>Aritmetik operatörler: <code>* / + -</code></h3>
+<p>Öncelik matematiktekiyle aynı: önce parantez, sonra çarpma/bölme, sonra toplama/çıkarma. Sütunlar sayısal olmalı.</p>
+<pre><code><span class="c">-- %25 zamlı maaş</span>
+SELECT ad, soyad, maas, (maas * 25) / 100 + maas AS yeniMaas FROM personel;
+<span class="c">-- 1200 → 1500, 1400 → 1750, 2500 → 3125</span>
+
+SELECT ad, soyad, unvan, maas, maas / 2 AS GuncelMaas
+FROM personel WHERE baslama_tarihi &lt;= '2000-04-05';</code></pre>
+<h3>Kümeleme (aggregate) fonksiyonları – birden çok satırdan TEK değer üretir</h3>
+<table>
+<tr><th>Fonksiyon</th><th>İş</th><th>Örnek (fiyatlar 350, 750, 900, 250)</th></tr>
+<tr><td><code>SUM()</code></td><td>Toplam</td><td><code>SELECT SUM(fiyat) FROM urunler;</code> → 2250</td></tr>
+<tr><td><code>AVG()</code></td><td>Ortalama</td><td>→ 562.5</td></tr>
+<tr><td><code>MAX()</code></td><td>En büyük</td><td>→ 900</td></tr>
+<tr><td><code>MIN()</code></td><td>En küçük</td><td>→ 250</td></tr>
+<tr><td><code>COUNT()</code></td><td>Satır sayısı (NULL olmayan)</td><td><code>COUNT(marka)</code> → 4</td></tr>
+<tr><td><code>COUNT(DISTINCT x)</code></td><td>Tekrarsız sayı</td><td><code>COUNT(DISTINCT marka)</code> → 2</td></tr>
+</table>
+<pre><code><span class="c">-- En erken tarihli alım kaydını sil (alt sorgu ile)</span>
+DELETE FROM alim WHERE alim_tarih = (SELECT MIN(alim_tarih) FROM alim);
+<span class="c">-- En düşük fiyatlı kaydın fiyatını 10000 artır</span>
+UPDATE alim SET alim_fiyat = alim_fiyat + 10000
+WHERE alim_fiyat = (SELECT MIN(alim_fiyat) FROM alim);</code></pre>
+<div class="box warn"><b>Tuzak</b><code>WHERE fiyat = MAX(fiyat)</code> <b>YANLIŞ</b>tır. Kümeleme fonksiyonu WHERE içinde doğrudan kullanılamaz → alt sorgu kullan: <code>WHERE fiyat = (SELECT MAX(fiyat) FROM t)</code>.</div>
+<h3>Mantıksal operatörler: AND, OR, NOT</h3>
+<table><tr><th>K1</th><th>K2</th><th>AND</th><th>OR</th></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></table>
+<pre><code>SELECT * FROM personel WHERE maas &lt; 3000 AND gorevi = 'Mühendis';
+SELECT * FROM personel WHERE adi = 'Ayşe' AND maas &lt; 1500 ORDER BY maas ASC;
+SELECT * FROM ogrenci WHERE (yas &gt; 18 AND yas &lt; 24) OR (ortalama = 4);
+SELECT * FROM ogrenci WHERE (yas &gt; 18 AND yas &lt; 24) AND NOT (isim = 'Eymen');</code></pre>
+<h3>LIKE (desen arama)</h3>
+<ul><li><code>%</code> = <b>herhangi sayıda</b> karakter (0 veya daha fazla)</li><li><code>_</code> = <b>tam bir</b> karakter</li><li>Joker kullanılan koşulda <code>=</code> değil <code>LIKE</code> yazılır. Sayısal sütunlarda joker kullanılmaz. LIKE <b>büyük/küçük harfe duyarlıdır</b>.</li></ul>
+<table>
+<tr><th>Desen</th><th>Anlamı</th></tr>
+<tr><td><code>'F%'</code></td><td>F ile başlayan (Fiat, Ford)</td></tr>
+<tr><td><code>'%a'</code></td><td>a ile biten</td></tr>
+<tr><td><code>'%y%'</code></td><td>içinde y geçen</td></tr>
+<tr><td><code>'A__'</code></td><td>A ile başlayan <b>tam 3</b> harfli (Ali)</td></tr>
+<tr><td><code>'_e%'</code></td><td>ikinci harfi e olan</td></tr>
+</table>
+<pre><code>SELECT model, marka, fiyat FROM arac WHERE marka LIKE 'F%';
+SELECT * FROM musteri WHERE madi LIKE '%y%' AND madres LIKE 'Turhal%';</code></pre>
+<h3>AS, LIMIT, OFFSET, BETWEEN, IN</h3>
+<pre><code>SELECT aracno AS "Arac_numarasi", marka FROM arac;  <span class="c">-- geçici isim, tablo değişmez</span>
+SELECT * FROM arac LIMIT 2;                         <span class="c">-- ilk 2 satır</span>
+SELECT * FROM arac LIMIT 2 OFFSET 3;                <span class="c">-- ilk 3'ü atla, sonraki 2 (4. ve 5. satır)</span>
+SELECT * FROM arac WHERE fiyat BETWEEN 160000 AND 390000; <span class="c">-- UÇLAR DAHİL</span>
+SELECT adi, bolum FROM ogrenci WHERE bolum IN ('Bilgisayar','Elektrik','Gıda');
+SELECT * FROM arac WHERE model BETWEEN 2000 AND 2009;
+SELECT aracno, model, plaka, fiyat FROM arac
+WHERE (marka LIKE 'Fiat%' OR marka LIKE 'Opel%') AND model &gt; 2000;</code></pre>
+<div class="box warn"><b>Tuzaklar</b>BETWEEN <b>başlangıç ve bitişi dahil eder</b> (160.000 ve 390.000 de gelir). <code>IN (...)</code> = birden çok OR'un kısası. AND, OR'dan önce işlenir; karışıksa parantez kullan.</div>
+<details class="check"><summary>Kendini dene: <code>WHERE ad LIKE '_e%'</code> hangi isimleri getirir?</summary><div class="ans"><b>İkinci harfi "e"</b> olan tüm isimleri (ör. Mehmet, Kemal, Zeynep). <code>_</code> tek karakter, <code>%</code> sıfır veya daha fazla karakterdir.</div></details>
+</section>
+
+<section class="topic" id="s-group" data-title="10. GROUP BY ve HAVING">
+<h2>10. GROUP BY ve HAVING (Hafta 9–10)</h2>
+<p><b>GROUP BY</b>: sonuçları bir sütuna göre gruplar; her grup için kümeleme fonksiyonu (COUNT, SUM, AVG, MAX, MIN) hesaplanır.</p>
+<p>Örnek tablo – <b>personel</b>:</p>
+<table><tr><th>ad</th><th>bolum</th><th>gorev</th><th>maas</th></tr>
+<tr><td>Ali</td><td>Üretim</td><td>Teknisyen</td><td>1200</td></tr><tr><td>Mustafa</td><td>Üretim</td><td>Teknisyen</td><td>1400</td></tr><tr><td>Ayşe</td><td>İdari</td><td>Hizmetli</td><td>900</td></tr><tr><td>Fuat</td><td>Üretim</td><td>Mühendis</td><td>2100</td></tr><tr><td>Dursun</td><td>Ar-Ge</td><td>Mühendis</td><td>1000</td></tr><tr><td>Mete</td><td>İdari</td><td>Hizmetli</td><td>800</td></tr></table>
+<pre><code>SELECT gorev, COUNT(*) AS toplam_kisi FROM personel GROUP BY gorev ORDER BY gorev;
+<span class="c">-- Hizmetli 2, Mühendis 2, Teknisyen 2</span>
+
+SELECT gorev, AVG(maas) AS ortalama_maas FROM personel GROUP BY gorev;
+<span class="c">-- Hizmetli 850, Mühendis 1550, Teknisyen 1300</span>
+
+SELECT gorev, MAX(maas) AS En_Yuksek, MIN(maas) AS En_Dusuk FROM personel GROUP BY gorev;
+
+<span class="c">-- Birden çok sütuna göre: önce bölüm, sonra bölüm içinde görev</span>
+SELECT bolum, gorev, MAX(maas), MIN(maas) FROM personel
+GROUP BY bolum, gorev ORDER BY bolum;</code></pre>
+<h3>HAVING = grupların WHERE'i</h3>
+<p>Bir <b>kümeleme fonksiyonunun sonucuna göre</b> koşul yazılacaksa WHERE hata verir, <b>HAVING kullanmak zorunludur</b>.</p>
+<pre><code><span class="c">-- Bakiyesi (borç - alacak) 1000'den büyük müşteriler</span>
+SELECT musteri, SUM(borc) - SUM(alacak) AS bakiye
+FROM musteri
+GROUP BY musteri
+HAVING SUM(borc) - SUM(alacak) &gt; 1000;
+<span class="c">-- Ali Murat 2000, Mustafa Kuş 1400, Ayşe Demir 1050</span></code></pre>
+<table>
+<tr><th>WHERE</th><th>HAVING</th></tr>
+<tr><td>Gruplamadan <b>önce</b>, tek tek <b>satırları</b> süzer</td><td>Gruplamadan <b>sonra</b>, <b>grupları</b> süzer</td></tr>
+<tr><td>Kümeleme fonksiyonu içeremez</td><td>Kümeleme fonksiyonu içerebilir (<code>HAVING COUNT(*) &gt; 1</code>)</td></tr>
+</table>
+<div class="box exam"><b>Yazım sırası (ezberle!)</b><code>SELECT → FROM → (JOIN) → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT/OFFSET</code><br>HAVING, GROUP BY'dan <b>sonra</b>, ORDER BY'dan <b>önce</b> yazılır. SELECT'teki kümeleme dışı her sütun GROUP BY'da olmalı.</div>
+<details class="check"><summary>Kendini dene: <code>SELECT bolum, COUNT(*) FROM ogrenci WHERE COUNT(*) &gt; 5 GROUP BY bolum;</code> sorgusu neden hatalıdır?</summary><div class="ans"><code>COUNT(*)</code> bir kümeleme fonksiyonudur ve <b>WHERE</b> içinde kullanılamaz. Koşul <code>GROUP BY bolum HAVING COUNT(*) &gt; 5</code> şeklinde yazılmalıdır.</div></details>
+</section>
+
+<section class="topic" id="s-join" data-title="11. JOIN İşlemleri">
+<h2>11. JOIN – Tablo Birleştirme (Hafta 11)</h2>
+<p>JOIN, iki veya daha fazla tablonun sütunlarını ortak bir alan üzerinden birleştirir. Bu örnek tablolar üzerinden <b>her JOIN türünün sonucunu</b> görelim:</p>
+<div class="grid2">
+<div><b>Ogrenci</b><table><tr><th>ogr_no</th><th>adsoyad</th><th>bolum_id</th></tr><tr><td>09001</td><td>Ahmet Demir</td><td>1</td></tr><tr><td>09002</td><td>Büşra Uçar</td><td>1</td></tr><tr><td>09003</td><td>Fuat Cebe</td><td>3</td></tr></table></div>
+<div><b>Bolumler</b><table><tr><th>bolum_id</th><th>bolum_adi</th></tr><tr><td>1</td><td>Bilgisayar</td></tr><tr><td>2</td><td>Elektrik</td></tr><tr><td>3</td><td>Tesisat</td></tr></table></div>
+</div>
+<table>
+<tr><th>JOIN</th><th>Ne getirir?</th><th>Bu örnekte sonuç</th></tr>
+<tr><td><b>INNER JOIN</b> (veya sadece JOIN)</td><td>Sadece <b>iki tabloda da eşleşen</b> satırlar</td><td>Ahmet-Bilgisayar, Büşra-Bilgisayar, Fuat-Tesisat (3 satır; Elektrik yok)</td></tr>
+<tr><td><b>LEFT (OUTER) JOIN</b></td><td><b>Soldaki tablonun tamamı</b> + sağdan eşleşenler; eşleşmeyen yere NULL</td><td><code>Bolumler LEFT JOIN Ogrenci</code> → 3 eşleşme + <b>Elektrik – NULL</b> (4 satır)</td></tr>
+<tr><td><b>RIGHT (OUTER) JOIN</b></td><td><b>Sağdaki tablonun tamamı</b> + soldan eşleşenler</td><td><code>Ogrenci RIGHT JOIN Bolumler</code> → 3 eşleşme + <b>NULL – Elektrik</b></td></tr>
+<tr><td><b>FULL OUTER JOIN</b></td><td>LEFT ∪ RIGHT: iki tablonun <b>tüm</b> satırları, eşleşmeyenlere NULL</td><td>4 satır (Elektrik NULL ile)</td></tr>
+<tr><td><b>CROSS JOIN</b></td><td>Kartezyen çarpım; <b>ortak sütun gerekmez</b>, ON yok</td><td>3 × 3 = <b>9 satır</b></td></tr>
+<tr><td><b>NATURAL JOIN</b></td><td><b>Aynı adlı</b> sütunlardan otomatik birleştirir, ON yazılmaz; ortak sütun <b>bir kez</b> görünür</td><td>INNER ile aynı 3 satır; bolum_id tek sütun</td></tr>
+</table>
+<pre><code>SELECT * FROM Bolumler blm INNER JOIN Ogrenci ogr ON blm.bolum_id = ogr.bolum_id;
+SELECT adsoyad, bolum_adi FROM Ogrenci INNER JOIN Bolumler ON Ogrenci.bolum_id = Bolumler.bolum_id;
+SELECT * FROM Bolumler blm LEFT OUTER JOIN Ogrenci ogr ON ogr.bolum_id = blm.bolum_id;
+SELECT ogr.adsoyad, blm.bolum_adi FROM Ogrenci ogr RIGHT OUTER JOIN Bolumler blm ON ogr.bolum_id = blm.bolum_id;
+SELECT * FROM Bolumler blm FULL OUTER JOIN Ogrenci ogr ON blm.bolum_id = ogr.bolum_id;
+SELECT ogr.adsoyad, blm.bolum_adi FROM Ogrenci ogr CROSS JOIN Bolumler blm;
+SELECT * FROM Ogrenci NATURAL JOIN Bolumler;</code></pre>
+<div class="box tip"><b>Satır sayısı hesaplama (hocanın 2. örneği)</b>ögrenci 8 satır, dersler 9 satır, 3 öğrenci hiç ders almamış, her dersin bir öğrencisi var:<br>CROSS = 8×9 = <b>72</b> · INNER = <b>9</b> · LEFT (ögrenci solda) = 9 + 3 = <b>12</b> · RIGHT = <b>9</b> · FULL = <b>12</b> · NATURAL = <b>9</b></div>
+<figure class="diagram">
+<svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="6 SQL JOIN türünün küme gösterimi">
+  <g transform="translate(10,12)">
+    <circle cx="38" cy="48" r="28" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="68" cy="48" r="28" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M53,24.4 A28,28 0 0,1 53,71.6 A28,28 0 0,1 53,24.4 Z" fill="var(--acc)" opacity="0.82"/>
+    <text x="53" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">INNER JOIN</text>
+    <text x="53" y="112" text-anchor="middle" font-size="10.5" fill="var(--muted)">Sadece ortaklar</text>
+  </g>
+  <g transform="translate(122,12)">
+    <circle cx="38" cy="48" r="28" fill="var(--acc)" opacity="0.72" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="68" cy="48" r="28" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <text x="53" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">LEFT JOIN</text>
+    <text x="53" y="112" text-anchor="middle" font-size="10.5" fill="var(--muted)">Solun tamamı</text>
+  </g>
+  <g transform="translate(234,12)">
+    <circle cx="38" cy="48" r="28" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="68" cy="48" r="28" fill="var(--acc)" opacity="0.72" stroke="currentColor" stroke-width="1.4"/>
+    <text x="53" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">RIGHT JOIN</text>
+    <text x="53" y="112" text-anchor="middle" font-size="10.5" fill="var(--muted)">Sağın tamamı</text>
+  </g>
+  <g transform="translate(346,12)">
+    <circle cx="38" cy="48" r="28" fill="var(--acc)" opacity="0.72" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="68" cy="48" r="28" fill="var(--acc)" opacity="0.72" stroke="currentColor" stroke-width="1.4"/>
+    <text x="53" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">FULL OUTER</text>
+    <text x="53" y="112" text-anchor="middle" font-size="10.5" fill="var(--muted)">İki tarafın tamamı</text>
+  </g>
+  <g transform="translate(458,12)">
+    <rect x="20" y="24" width="24" height="48" fill="var(--acc)" opacity="0.3" stroke="currentColor" stroke-width="1.3"/>
+    <text x="53" y="53" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">×</text>
+    <rect x="62" y="24" width="24" height="48" fill="var(--acc)" opacity="0.3" stroke="currentColor" stroke-width="1.3"/>
+    <text x="53" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">CROSS JOIN</text>
+    <text x="53" y="112" text-anchor="middle" font-size="10.5" fill="var(--muted)">m × n satır</text>
+  </g>
+  <g transform="translate(570,12)">
+    <circle cx="38" cy="48" r="28" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <circle cx="68" cy="48" r="28" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M53,24.4 A28,28 0 0,1 53,71.6 A28,28 0 0,1 53,24.4 Z" fill="var(--acc)" opacity="0.82"/>
+    <text x="53" y="96" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">NATURAL</text>
+    <text x="53" y="112" text-anchor="middle" font-size="10.5" fill="var(--muted)">Otomatik tek sütun</text>
+  </g>
+</svg>
+<figcaption>Şekil 3: SQL JOIN türlerinin küme mantığıyla karşılaştırması.</figcaption>
+</figure>
+<div class="box warn"><b>Tuzak</b>LEFT JOIN'de "sol" = <code>FROM</code>'dan sonra yazılan tablo. Tabloların yerini değiştirirsen sonuç değişir. <code>LEFT JOIN = LEFT OUTER JOIN</code>.</div>
+<details class="check"><summary>Kendini dene: A'da 4, B'de 6 satır varsa CROSS JOIN kaç satır üretir?</summary><div class="ans"><b>4 × 6 = 24 satır.</b> Ortak sütun veya ON şartı gerekmez.</div></details>
+</section>
+
+<section class="topic" id="s-alt" data-title="12. Alt Sorgular">
+<h2>12. Alt Sorgular (Subquery) (Hafta 11)</h2>
+<p>Bir sorgunun içinde, <b>parantez içinde</b> yazılan başka bir sorgu. İçteki önce çalışır, sonucu dıştakinin koşulu olur. Çoğunlukla <b>WHERE</b> ve <b>HAVING</b> içinde kullanılır; SELECT, INSERT, UPDATE, DELETE ile birlikte kullanılabilir.</p>
+<h3>Kurallar (hocanın listesi)</h3>
+<ul>
+<li>Alt sorgu <b>parantez</b> içinde olmalı.</li>
+<li>WHERE içinde kullanılan alt sorguda listelenen sütun sayısı <b>bir</b> olmalı: <code>(SELECT ad, soyad FROM t)</code> ✗ – <code>(SELECT ad FROM t)</code> ✓</li>
+<li>Alt sorgu <b>ORDER BY içeremez</b>; ORDER BY veya GROUP BY içinde alt sorgu kullanılamaz.</li>
+<li>Text/image tipleri alt sorguda kullanılamaz.</li>
+<li><b>=, &lt;, &gt;</b> gibi karşılaştırma kullanılıyorsa alt sorgu <b>tek değer</b> döndürmeli. Birden fazla değer dönüyorsa <b>IN / NOT IN</b> kullanılmalı.</li>
+</ul>
+<h3>Örnekler</h3>
+<pre><code><span class="c">-- 1) Elif Taş ile aynı bölümdekiler (tek değer → =)</span>
+SELECT adsoyad, bolum_id FROM ogrenci
+WHERE bolum_id = (SELECT bolum_id FROM ogrenci WHERE adsoyad = 'Elif Taş');
+
+<span class="c">-- 2) Sayfa sayısı ortalamadan fazla olan kitaplar</span>
+SELECT * FROM kitaplar WHERE s_sayisi &gt; (SELECT AVG(s_sayisi) FROM kitaplar);
+
+<span class="c">-- 3) Bilgisayar veya Tesisat bölümündeki öğrenciler (çok değer → IN)</span>
+SELECT ogr_no, adsoyad FROM ogrenci
+WHERE bolum_id IN (SELECT bolum_id FROM bolum WHERE bolum_adi IN ('Bilgisayar','Tesisat'));
+
+<span class="c">-- 4) Bu bölümlerde OLMAYANLAR → NOT IN</span>
+SELECT ogr_no, adsoyad FROM ogrenci
+WHERE bolum_id NOT IN (SELECT bolum_id FROM bolum WHERE bolum_adi IN ('Bilgisayar','Tesisat'));
+
+<span class="c">-- 5) Hiç ders almamış öğrenciler</span>
+SELECT isim FROM ogrenci WHERE ogrencino NOT IN (SELECT ogrencino FROM dersler);
+
+<span class="c">-- 6) En yüksek notu alan öğrenci (iç içe 2 alt sorgu)</span>
+SELECT isim FROM ogrenci
+WHERE ogrencino = (SELECT ogrencino FROM dersler
+                   WHERE dersnotu = (SELECT MAX(dersnotu) FROM dersler));
+
+<span class="c">-- 7) Cemil ile aynı yaştaki DİĞER öğrenciler</span>
+SELECT isim FROM ogrenci
+WHERE yas = (SELECT yas FROM ogrenci WHERE isim = 'Cemil') AND isim &lt;&gt; 'Cemil';
+
+<span class="c">-- 8) Bilgisayar konulu en ucuz kitaptan pahalı kitaplar (alt sorguda GROUP BY + HAVING)</span>
+SELECT * FROM kitaplar WHERE fiyat &gt; (
+  SELECT MIN(fiyat) FROM kitaplar GROUP BY konu HAVING konu = 'Bilgisayar');
+
+<span class="c">-- 9) Birden fazla ders alan öğrenciler (IN + GROUP BY + HAVING)</span>
+SELECT isim FROM ogrenci WHERE ogrencino IN
+  (SELECT ogrencino FROM dersler GROUP BY ogrencino HAVING COUNT(*) &gt; 1);
+
+<span class="c">-- 10) Not ortalaması genel ortalamadan yüksek öğrenciler (HAVING içinde alt sorgu)</span>
+SELECT ogrencino, AVG(dersnotu) FROM dersler GROUP BY ogrencino
+HAVING AVG(dersnotu) &gt; (SELECT AVG(dersnotu) FROM dersler);</code></pre>
+<h3>SELECT ve FROM içinde alt sorgu</h3>
+<pre><code><span class="c">-- SELECT içinde (sütun gibi): her öğrencinin bölüm adı</span>
+SELECT ogr_no, adsoyad,
+       (SELECT bolum_adi FROM bolum b WHERE b.bolum_id = o.bolum_id) AS bolum_adi
+FROM ogrenci o;
+
+<span class="c">-- FROM içinde (geçici tablo gibi): görev ortalamasından fazla maaş alanlar</span>
+SELECT p.gorev, p.ad, p.maas AS maas_p, y.maas_o
+FROM personel p,
+     (SELECT gorev, AVG(maas) AS maas_o FROM personel GROUP BY gorev) y
+WHERE p.gorev = y.gorev AND p.maas &gt; y.maas_o;
+<span class="c">-- Teknisyen Mustafa 1400 &gt; 1300 · Hizmetli Ayşe 900 &gt; 850 · Mühendis Fuat 2100 &gt; 1550</span></code></pre>
+<details class="check"><summary>Kendini dene: Alt sorgu 3 satır döndürüyorsa dış sorguda <code>=</code> yerine hangi operatör kullanılmalıdır?</summary><div class="ans"><b><code>IN</code></b> (veya olumsuzsa <b><code>NOT IN</code></b>). <code>=</code>, <code>&lt;</code>, <code>&gt;</code> yalnızca tek değer döndüren alt sorgularla çalışır.</div></details>
+</section>
+
+<section class="topic" id="s-view" data-title="13. View ve Trigger">
+<h2>13. Görünümler (View) ve Tetikleyiciler (Trigger) (Hafta 12)</h2>
+<h3>VIEW nedir?</h3>
+<ul>
+<li>Veritabanında <b>kayıtlı bir sorgu</b> nesnesidir; "isimlendirilmiş sorgu" / <b>sanal tablo</b> gibi düşün.</li>
+<li>Veriyi farklı bir görünüşle sunar; <b>sürekli kullanılan karmaşık sorgular</b> için oluşturulur.</li>
+<li><b>Güvenlik</b>: Ana tabloları görme yetkisi olmayan kullanıcıya verinin sadece bir kısmı gösterilir (ör. <b>maaş sütunu olmayan</b> personel view'i).</li>
+<li>İsmi diğer tablo/view isimlerinden farklı olmalı. Sütun adları kaynak tabloyla aynıdır, <code>AS</code> ile değiştirilebilir. Hesaplanan sütunlara isim vermek gerekebilir. View üzerinden yeni view oluşturulabilir.</li>
+</ul>
+<pre><code>CREATE VIEW primler (ad, soyad, prim) AS
+SELECT personel.ad, personel.soyad, (personel.prim * satis.fiat / 100) * satis.miktar
+FROM personel, satis
+WHERE personel.per_id = satis.per_id;
+
+SELECT * FROM primler;                 <span class="c">-- tablo gibi kullanılır</span>
+
+ALTER VIEW ...  <span class="c">(MSSQL)</span> / CREATE OR REPLACE VIEW ... <span class="c">(PostgreSQL)</span>  <span class="c">-- değiştirmek</span>
+DROP VIEW primler;                     <span class="c">-- silmek; ona ait izinler de kalkar</span></code></pre>
+<h3>TRIGGER (tetikleyici) nedir?</h3>
+<ul>
+<li>Bir tabloda <b>INSERT, UPDATE, DELETE (ve TRUNCATE)</b> olduğunda <b>otomatik çalışan</b> fonksiyon. Elle çağrılmaz!</li>
+<li><b>BEFORE</b> (işlemden önce) veya <b>AFTER</b> (işlemden sonra) çalışabilir.</li>
+<li><b>Row trigger (FOR EACH ROW)</b>: etkilenen <b>her satır için</b> bir kez çalışır. <b>Statement trigger (FOR EACH STATEMENT)</b>: SQL komutu başına <b>1 defa</b> çalışır.</li>
+<li><code>NEW</code> = yeni satır değeri, <code>OLD</code> = eski satır değeri.</li>
+<li><b>PostgreSQL'de 2 adım</b>: önce <b>trigger fonksiyonu</b> oluşturulur (<code>RETURNS TRIGGER</code>), sonra <b>trigger</b> oluşturulup tabloya bağlanır.</li>
+</ul>
+<pre><code><span class="c">-- Örnek: users tablosunda güncelleme olunca updated_at otomatik dolsun</span>
+CREATE OR REPLACE FUNCTION update_timestamp()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.updated_at := CURRENT_TIMESTAMP;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER update_timestamp
+BEFORE UPDATE ON users
+FOR EACH ROW
+EXECUTE FUNCTION update_timestamp();
+
+UPDATE users SET email = 'kl_1@example.com' WHERE id = 1;  <span class="c">-- updated_at kendiliğinden dolar</span></code></pre>
+<pre><code><span class="c">-- Örnek: kullanici tablosuna kayıt eklenince log tablosuna yaz (AFTER INSERT)</span>
+CREATE OR REPLACE FUNCTION trg_AfterEkle()
+RETURNS TRIGGER AS $$
+BEGIN
+  INSERT INTO otomatik_log(durum, durumTarihi)
+  VALUES ('Yeni bir kullanıcı eklendi', CURRENT_TIMESTAMP);
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_AfterEkle
+AFTER INSERT ON kullanici
+FOR EACH ROW
+EXECUTE FUNCTION trg_AfterEkle();</code></pre>
+<div class="grid2">
+<div class="mini"><h4>MSSQL trigger</h4><code>CREATE TRIGGER ad ON tablo AFTER UPDATE AS BEGIN ... END;</code><br>Yeni satırlar <code>inserted</code> sanal tablosundan okunur.</div>
+<div class="mini"><h4>MySQL trigger</h4><code>DELIMITER //</code> ... <code>BEFORE UPDATE ON users FOR EACH ROW BEGIN SET NEW.updated_at = CURRENT_TIMESTAMP; END //</code><br><b>DELIMITER</b> SQL komutu değildir; trigger içindeki <code>;</code>'lerin komutu erken bitirmemesi için kullanılır.</div>
+</div>
+<details class="check"><summary>Kendini dene: View (Görünüm) veriyi diskte ikinci kez saklar mı? Silinince ne olur?</summary><div class="ans"><b>Hayır</b>, view kayıtlı bir sorgudur (sanal tablo). <code>DROP VIEW</code> yapıldığında sadece görünüm ve ona ait izinler silinir; ana tablolar etkilenmez.</div></details>
+</section>
+
+<section class="topic" id="s-tx" data-title="14. Transaction, ACID, Saklı Yordam">
+<h2>14. Hareket Yönetimi (Transaction), ACID ve Saklı Yordamlar (Hafta 13)</h2>
+<h3>Transaction (hareket) nedir?</h3>
+<p>Bir uygulamanın veritabanında yaptığı <b>birden fazla CRUD işleminin tek bir iş olarak</b> ele alınması. Ya <b>hepsi tamamlanır (COMMIT)</b> ya da <b>hepsi geri alınır (ROLLBACK)</b>.</p>
+<p>Örnekler: müşterinin ürün satın alması, öğrencinin derse kaydı, <b>hesaptan hesaba para transferi</b> (A'dan düş + B'ye ekle: biri olup diğeri olmamalı!).</p>
+<h3>Transaction durumları</h3>
+<table>
+<tr><th>Durum</th><th>Anlamı</th></tr>
+<tr><td><b>Aktif</b></td><td>Çalışıyor; okuma/yazma burada yapılır</td></tr>
+<tr><td><b>Kısmen onaylanmış</b></td><td>Son işlem yürütüldü ama değişiklik henüz kalıcı yazılmadı</td></tr>
+<tr><td><b>Onaylanmış (committed)</b></td><td>Tüm işlemler başarılı, değişiklikler kalıcı</td></tr>
+<tr><td><b>Başarısız</b></td><td>Hata oluştu (aktif veya kısmen onaylıyken)</td></tr>
+<tr><td><b>İptal edilmiş (aborted)</b></td><td>Rollback yapıldı, VT işlem öncesi tutarlı hâline döndü</td></tr>
+</table>
+<p>Transaction <b>Onaylanmış</b> veya <b>İptal edilmiş</b> durumuna ulaşınca sona erer.</p>
+<figure class="diagram">
+<svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Transaction 5 durum geçiş diyagramı">
+  <defs><marker id="tx-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="currentColor"/></marker></defs>
+  <rect x="20" y="34" width="110" height="42" rx="3" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="75" y="59" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Aktif</text>
+  <line x1="130" y1="55" x2="188" y2="55" stroke="currentColor" stroke-width="1.3" marker-end="url(#tx-arr)"/>
+  <text x="159" y="47" text-anchor="middle" font-size="10" fill="var(--muted)">son işlem</text>
+  <rect x="190" y="34" width="160" height="42" rx="3" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.2"/>
+  <text x="270" y="59" text-anchor="middle" font-size="12.5" font-weight="600" fill="currentColor">Kısmen Onaylanmış</text>
+  <line x1="350" y1="55" x2="430" y2="55" stroke="var(--ok)" stroke-width="1.2" marker-end="url(#tx-arr)"/>
+  <text x="390" y="47" text-anchor="middle" font-size="10" fill="var(--ok)">COMMIT</text>
+  <rect x="432" y="34" width="150" height="42" rx="3" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.2"/>
+  <text x="507" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ok)">Onaylanmış</text>
+  <line x1="75" y1="76" x2="165" y2="118" stroke="var(--bad)" stroke-width="1.3" marker-end="url(#tx-arr)"/>
+  <line x1="270" y1="76" x2="215" y2="118" stroke="var(--bad)" stroke-width="1.3" marker-end="url(#tx-arr)"/>
+  <rect x="92" y="92" width="38" height="16" rx="2" fill="var(--surface)"/>
+  <text x="111" y="104" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--bad)">hata</text>
+  <rect x="234" y="92" width="38" height="16" rx="2" fill="var(--surface)"/>
+  <text x="253" y="104" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--bad)">hata</text>
+  <rect x="135" y="118" width="125" height="40" rx="3" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/>
+  <text x="197" y="142" text-anchor="middle" font-size="13" font-weight="600" fill="var(--bad)">Başarısız</text>
+  <line x1="260" y1="138" x2="365" y2="138" stroke="var(--bad)" stroke-width="1.4" marker-end="url(#tx-arr)"/>
+  <text x="312" y="130" text-anchor="middle" font-size="10" fill="var(--bad)">ROLLBACK</text>
+  <rect x="367" y="118" width="150" height="40" rx="3" fill="var(--bg-elev)" stroke="currentColor" stroke-width="1.2"/>
+  <text x="442" y="142" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">İptal Edilmiş</text>
+  <text x="625" y="59" text-anchor="middle" font-size="11" fill="var(--muted)">(son)</text>
+  <text x="558" y="142" text-anchor="middle" font-size="11" fill="var(--muted)">(son)</text>
+</svg>
+<figcaption>Şekil 4: Hareket (Transaction) yaşam döngüsü. İşlem yalnızca Onaylanmış veya İptal Edilmiş durumunda sonlanır.</figcaption>
+</figure>
+<h3>ACID (çok önemli!)</h3>
+<table>
+<tr><th>Harf</th><th>İngilizce</th><th>Türkçe</th><th>Anlamı</th><th>Banka örneği</th></tr>
+<tr><td><b>A</b></td><td>Atomicity</td><td>Bölünemezlik</td><td><b>Ya hepsi ya hiçbiri</b>; yarım kalmış işlem olamaz</td><td>A'dan düşüp B'ye eklenmeme durumu olamaz</td></tr>
+<tr><td><b>C</b></td><td>Consistency</td><td>Tutarlılık</td><td>İşlemden önce tutarlıysa sonra da <b>tutarlı</b> kalmalı</td><td>Toplam para değişmez</td></tr>
+<tr><td><b>I</b></td><td>Isolation</td><td>Yalıtım / İzolasyon</td><td>Aynı anda çalışan işlemler <b>birbirini etkilemez</b>, her biri sistemde tekmiş gibi</td><td>İki kişi aynı anda para çekince karışmaz</td></tr>
+<tr><td><b>D</b></td><td>Durability</td><td>Dayanıklılık</td><td>COMMIT edilen veri <b>sistem çökse bile kaybolmaz</b></td><td>Elektrik kesilse de transfer kayıtlı</td></tr>
+</table>
+<h3>COMMIT, ROLLBACK, SAVEPOINT</h3>
+<pre><code>BEGIN;
+UPDATE accounts SET balance = balance - 100 WHERE name = 'Alice';
+SAVEPOINT my_savepoint;
+UPDATE accounts SET balance = balance + 100 WHERE name = 'Bob';
+<span class="c">-- yanlış hesaba gönderildi!</span>
+ROLLBACK TO my_savepoint;      <span class="c">-- sadece savepoint sonrası geri alınır (Alice'den düşme duruyor)</span>
+UPDATE accounts SET balance = balance + 100 WHERE name = 'Wally';
+COMMIT;                        <span class="c">-- kalıcı yap</span></code></pre>
+<h3>Saklı Yordam (Stored Procedure)</h3>
+<p>Veritabanı içinde <b>kaydedilip saklanan SQL deyimleri koleksiyonu</b>. Bir kez yazılır, defalarca <b>CALL</b> ile çağrılır.</p>
+<p><b>Faydaları</b>: 1) <b>Kodun yeniden kullanılabilirliği</b> 2) <b>Performans</b> (önceden derlenir, sunucuda saklanır, ağ trafiği azalır) 3) <b>Güvenlik</b> (kullanıcıya tabloya doğrudan erişim vermeden yordamı çalıştırma izni verilir).</p>
+<div class="box"><b>Fonksiyon mu, yordam mı?</b>PostgreSQL'de kullanıcı tanımlı <b>fonksiyonlar transaction (COMMIT/ROLLBACK) yapamaz</b>. Transaction başlatıp commit/rollback için <b>stored procedure</b> kullanılır. Yordam değer döndürmez, işi yapar.</div>
+<pre><code><span class="c">-- Genel kalıp (PostgreSQL)</span>
+CREATE [OR REPLACE] PROCEDURE yordam_adi(parametreler)
+LANGUAGE plpgsql
+AS $$
+DECLARE
+  -- değişkenler
+BEGIN
+  -- SQL komutları
+END; $$;
+
+<span class="c">-- Para transferi</span>
+CREATE OR REPLACE PROCEDURE para_transferi(gonderici INT, alici INT, miktar DEC)
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  UPDATE accounts SET balance = balance - miktar WHERE id = gonderici;
+  UPDATE accounts SET balance = balance + miktar WHERE id = alici;
+  COMMIT;
+END;
+$$;
+
+CALL para_transferi(1, 2, 1000);     <span class="c">-- çalıştırma</span>
+DROP PROCEDURE para_transferi;       <span class="c">-- silme</span></code></pre>
+<h3>Uygulama soruları tarzı (hocanın 9 soruluk setinden)</h3>
+<pre><code><span class="c">-- Stok artırma (WHERE'i unutma!)</span>
+CREATE OR REPLACE PROCEDURE stok_ekle(p_kod VARCHAR, p_miktar INT)
+LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE urun SET stok = stok + p_miktar WHERE urun_kod = p_kod;
+END; $$;
+CALL stok_ekle('KLM-01', 20);
+
+<span class="c">-- Toplu %zam: fiyat × (1 + oran/100)</span>
+CREATE OR REPLACE PROCEDURE zam_yap(p_oran NUMERIC)
+LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE urun SET fiyat = ROUND(fiyat * (1 + p_oran / 100), 2);
+END; $$;
+
+<span class="c">-- Tahsilat: UPDATE + INSERT (CALL tek hareket gibi çalışır)</span>
+CREATE OR REPLACE PROCEDURE tahsilat_yap(p_hareket INT, p_musteri INT, p_tutar NUMERIC)
+LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE musteri SET bakiye = bakiye - p_tutar WHERE musteri_no = p_musteri;
+  INSERT INTO hesap_hareket VALUES (p_hareket, CURRENT_DATE, p_musteri, 'odeme', p_tutar);
+END; $$;
+
+<span class="c">-- Fatura oluştur: ÖNCE üst tablo (fatura), SONRA alt tablo (fatura_satir) – FK sırası!</span>
+<span class="c">-- Satış iptali: ÖNCE alt tablodan (fatura_satir) sil, SONRA üst tablodan (fatura)</span></code></pre>
+<table>
+<tr><th>Konu</th><th>PostgreSQL</th><th>SQL Server (MSSQL)</th></tr>
+<tr><td>Oluşturma</td><td><code>CREATE OR REPLACE PROCEDURE</code></td><td><code>CREATE (OR ALTER) PROCEDURE</code></td></tr>
+<tr><td>Parametre</td><td><code>p_ad TEXT</code></td><td><code>@ad NVARCHAR(50)</code></td></tr>
+<tr><td>Gövde</td><td><code>LANGUAGE plpgsql AS $$ BEGIN … END; $$;</code></td><td><code>AS BEGIN … END; GO</code></td></tr>
+<tr><td>Çağırma</td><td><code>CALL musteri_ekle(3,'Elif');</code></td><td><code>EXEC musteri_ekle 3, N'Elif';</code></td></tr>
+<tr><td>Bugünün tarihi</td><td><code>CURRENT_DATE</code></td><td><code>CAST(GETDATE() AS DATE)</code></td></tr>
+<tr><td>Silme</td><td><code>DROP PROCEDURE ad;</code></td><td><code>DROP PROCEDURE ad;</code></td></tr>
+</table>
+<details class="check"><summary>Kendini dene: <code>fatura</code> ve <code>fatura_satir</code> kayıtlarını silerken yabancı anahtar (FK) hatası almamak için hangisi önce silinir?</summary><div class="ans"><b>Önce alt tablo (<code>fatura_satir</code>), sonra üst tablo (<code>fatura</code>)</b> silinir. Eklemede ise tersi geçerlidir: önce üst tablo, sonra alt tablo.</div></details>
+</section>
+</div><!-- /only-sifir -->
+
+<!-- ===================================================== HIZLI TEKRAR MODU ===================================================== -->
+<div class="only-tekrar">
+<div class="mode-banner"><b>Hızlı Tekrar Modu</b> Temel kavramları zaten biliyorsan özet tablolar, sözdizimi kalıpları ve en sık puan kaybettiren tuzaklar burada. Detaylı anlatım ve şemalar için sağ üstten <b>Sıfırdan</b> moduna geç.</div>
+
+<section class="topic" id="t-temel" data-title="1. Özet: Modeller, Mimari, Tasarım">
+<h2>1. Özet: Modeller, Mimari ve Tasarım</h2>
+<table>
+<tr><th>Kavram</th><th>Kısa Tanım / Sınav İpucu</th></tr>
+<tr><td><b>Veri vs Bilgi</b></td><td>Veri = ham gerçek (<code>30</code>, <code>-7</code>, <code>Ali</code>). Bilgi = işlenmiş/anlamlı ("Yaş: 30", "Hava -7°C").</td></tr>
+<tr><td><b>VTYS (DBMS)</b></td><td>Bütünleşik görünüm sunar, karmaşıklığı gizler. Uzun ömür için <b>değişim</b> ve <b>gelişim</b> desteği şart.</td></tr>
+<tr><td><b>Veri Birimleri</b></td><td>B → KB → MB → GB → TB → PB → EB → ZB → YB (her adım <b>1024</b> katı).</td></tr>
+</table>
+<h3>4 Veri Modeli + NoSQL</h3>
+<table>
+<tr><th>Model</th><th>Dönem</th><th>Öne Çıkan Özellik / Tuzak</th></tr>
+<tr><td><b>Hiyerarşik</b></td><td>1960–70</td><td>Ağaç, ebeveyn–çocuk. Veri tekrarı yüksek; <b>üst kayıt silinirse alt dallar da silinir</b>.</td></tr>
+<tr><td><b>Ağ (Network)</b></td><td>1970–80</td><td>Bir veri birden fazla veriyle ilişkili (ortak alanlarla).</td></tr>
+<tr><td><b>İlişkisel</b></td><td>Codd, 1970</td><td>Tablolar (satır/sütun). Turing Ödülü. 90'lardan beri standart.</td></tr>
+<tr><td><b>Nesne Tabanlı</b></td><td>–</td><td>Sınıf/miras; OOP uyumlu, büyük tabloda yüksek performans (ObjectStore, Db4o).</td></tr>
+<tr><td><b>NoSQL</b></td><td>1998+</td><td>"Not only SQL" (Carlo Strozzi → Eric Evans). Esnek şema; BigTable, Dynamo; yarı/yapılandırılmamış veri.</td></tr>
+</table>
+<h3>3 Düzeyli Mimari &amp; Veri Bağımsızlığı</h3>
+<table>
+<tr><th>Seviye</th><th>İçerik</th><th>Bağımsızlık Kuralı</th></tr>
+<tr><td><b>Harici (External)</b></td><td>Kullanıcı görünümleri, kısıtlamalar</td><td rowspan="2"><b>Mantıksal bağımsızlık:</b> Kavramsal değişir → dış şema &amp; uygulamalar etkilenmez.</td></tr>
+<tr><td><b>Kavramsal (Conceptual)</b></td><td>Varlıklar, ilişkiler, kısıtlar (bütün VT yapısı)</td></tr>
+<tr><td><b>Fiziksel / İç</b></td><td>Disk depolama, indeksler (erişim hızı)</td><td><b>Fiziksel bağımsızlık:</b> İç şema değişir → kavramsal şema &amp; SQL etkilenmez.</td></tr>
+</table>
+<h3>5 VT Kullanıcısı &amp; 6 Tasarım Adımı</h3>
+<p><b>Roller:</b> <b>DBA</b> (yetki, güvenlik, yanıt süresi) · <b>Tasarımcı</b> (kavramsal/fiziksel şema) · <b>Son kullanıcı</b> (sorgu/güncelleme/rapor) · <b>Programcı</b> (uygulama geliştirme) · <b>Sistem yöneticisi</b> (donanım/altyapı).</p>
+<p><b>Tasarım Sırası:</b> 1) Gereksinim analizi → 2) Kavramsal (<b>ER</b>) → 3) Mantıksal (<b>Tablolar, PK/FK</b>) → 4) Şema yenilenmesi → 5) Fiziksel (<b>İndeks, performans</b>) → 6) Uygulama &amp; güvenlik (<b>UML, erişim</b>).</p>
+</section>
+
+<section class="topic" id="t-er-uml" data-title="2. Özet: ER, UML, İlişkisel Model">
+<h2>2. Özet: ER, UML ve İlişkisel Model</h2>
+<h3>ER Sembolleri, Nitelikler, Anahtarlar</h3>
+<table>
+<tr><th>Öğe</th><th>Sembol / Kural</th></tr>
+<tr><td>Varlık / Zayıf varlık</td><td>Dikdörtgen / <b>Çift dikdörtgen</b> (kendi PK'sı yok; güçlü varlıkla 1:N, tanımlayıcı ilişki)</td></tr>
+<tr><td>İlişki / Tanımlayıcı ilişki</td><td>Baklava / <b>Çift baklava</b> · İlişki niteliği örn: <code>den_beri</code></td></tr>
+<tr><td>Tam katılım</td><td><b>Çift / kalın çizgi</b> (her varlık katılmak zorunda)</td></tr>
+<tr><td>Nitelik türleri</td><td>Basit (oval) · Birleşik (alt ovaller) · Tek değerli · <b>Çok değerli (çift oval)</b> · <b>Türetilmiş (kesikli oval)</b> · <b>Anahtar (altı çizili)</b></td></tr>
+<tr><td>Karga Ayağı</td><td>Üç uç = <b>çok</b> · <code>|</code> = <b>tam 1</b> · <code>O</code> = <b>0 / isteğe bağlı</b></td></tr>
+<tr><td>Anahtarlar</td><td><b>Aday</b> (benzersiz tanımlayan) → <b>PK</b> (seçilen) · <b>Bileşik</b> (çok sütunlu) · <b>FK</b> (başka tablonun PK'sına referans)</td></tr>
+</table>
+<p><b>ER → Tablo:</b> Varlık → tablo · Birleşik nitelik → alt sütunlar · İlişkide nitelik varsa → ayrı tablo · Çok değerli nitelik → ayrı tablo (FK ile) · Türetilmiş → genelde tabloda <b>tutulmaz</b> · 1:N → N tarafına FK · N:N veya üçlü (ternary) → ara tablo.</p>
+<h3>UML Hızlı Bakış (OMG)</h3>
+<ul>
+<li><b>Yapısal (statik):</b> Sınıf diyagramı (3 bölüm: Ad, Özellik, Metot). Erişim: <code>+</code> public · <code>-</code> private · <code>#</code> protected.</li>
+<li><b>Davranışsal (dinamik):</b> Use case (<code>&lt;&lt;include&gt;&gt;</code> = her zaman · <code>&lt;&lt;extend&gt;&gt;</code> = seçime bağlı), etkinlik, uygulama diyagramı.</li>
+<li><b>Aggregation (◇ boş elmas):</b> Zayıf sahiplik, parça bağımsız yaşar (Araba–Sürücü). <b>Composition (◆ dolu elmas):</b> Güçlü sahiplik, bütün ölünce parça da ölür (Araba–Tekerlek).</li>
+</ul>
+<h3>İlişkisel Model Terimleri &amp; Kısıtlar</h3>
+<p><b>Resmi ↔ Günlük:</b> İlişki = Tablo · Öznitelik = Sütun · Demet = Satır · Alan (domain) = Değer aralığı · <b>Derece = Sütun sayısı</b> · <b>Kardinalite = Satır sayısı</b>.</p>
+<p><b>Özellikler:</b> Benzersiz ad/demet, <b>atomik</b> değer, satır ve sütunlar <b>sırasız</b>. <b>Kısıtlar:</b> <code>NOT NULL, UNIQUE, PRIMARY KEY</code> (tabloda 1 tane), <code>FOREIGN KEY</code> (birden çok olabilir, tekrar edebilir), <code>DEFAULT, CHECK</code>.</p>
+</section>
+
+<section class="topic" id="t-cebir" data-title="3. Özet: İlişkisel Cebir">
+<h2>3. Özet: İlişkisel Cebir</h2>
+<table>
+<tr><th>Op.</th><th>İşlev</th><th>SQL</th><th>Op.</th><th>İşlev</th><th>SQL</th></tr>
+<tr><td class="n"><b>σ</b></td><td>Satır seçme</td><td><code>WHERE</code></td><td class="n"><b>∩</b></td><td>Kesişim (ortak)</td><td><code>INTERSECT</code></td></tr>
+<tr><td class="n"><b>π</b></td><td>Sütun seçme (tekrarsız)</td><td><code>SELECT DISTINCT</code></td><td class="n"><b>÷ / /</b></td><td>Bölme ("hepsini alan")</td><td>–</td></tr>
+<tr><td class="n"><b>×</b></td><td>Kartezyen (m×n satır)</td><td><code>CROSS JOIN</code></td><td class="n"><b>⋈<sub>şart</sub></b></td><td>Şartlı join (θ)</td><td><code>JOIN ... ON</code></td></tr>
+<tr><td class="n"><b>ρ</b></td><td>Yeniden adlandırma</td><td><code>AS</code></td><td class="n"><b>⋈<sub>e</sub></b></td><td>Eşit join (=)</td><td><code>ON a.x=b.x</code></td></tr>
+<tr><td class="n"><b>∪</b></td><td>Birleşim (tekrarsız)</td><td><code>UNION</code></td><td class="n"><b>⋈</b></td><td>Doğal join (tek ortak sütun)</td><td><code>NATURAL JOIN</code></td></tr>
+<tr><td class="n"><b>−</b></td><td>Fark (1'de var, 2'de yok)</td><td><code>EXCEPT</code></td><td class="n"><b>^</b></td><td>Mantıksal VE</td><td><code>AND</code></td></tr>
+</table>
+<div class="box warn"><b>Kurallar</b><code>∪, −, ∩</code> için sütun sayısı ve tipleri aynı olmalı (birleşim uyumlu). Önce <b>parantez içi</b> çalışır.</div>
+<h3>5 Hazır Kalıp</h3>
+<ol>
+<li><b>Filtre + Sütun:</b> <code>π Ad (σ Yas&gt;20 (Ogrenci))</code></li>
+<li><b>3 Tablo Join:</b> <code>π Ad (σ DersAdi='Veritabanı' (Ogrenci ⋈ Kayit ⋈ Ders))</code></li>
+<li><b>Hiç almayanlar (Fark):</b> <code>π Ad (Ogrenci) − π Ad (Ogrenci ⋈ Kayit)</code></li>
+<li><b>Hepsini alanlar (Bölme):</b> <code>π cari,urun (Satis) ÷ π urun (Urunler)</code></li>
+<li><b>Kartezyen satır sayısı:</b> <code>|A × B| = |A| × |B|</code> (sütun sayısı = toplamı).</li>
+</ol>
+</section>
+
+<section class="topic" id="t-sql" data-title="4. Özet: SQL, Operatörler, JOIN, Alt Sorgu">
+<h2>4. Özet: SQL, Operatörler, JOIN ve Alt Sorgular</h2>
+<table>
+<tr><th>Grup</th><th>Açılım</th><th>Komutlar</th></tr>
+<tr><td><b>DDL</b></td><td>Veri Tanımlama (yapı)</td><td><code>CREATE, ALTER, DROP, TRUNCATE</code></td></tr>
+<tr><td><b>DML</b></td><td>Veri İşleme (satır)</td><td><code>INSERT, UPDATE, DELETE</code></td></tr>
+<tr><td><b>DQL</b></td><td>Veri Sorgulama</td><td><code>SELECT</code></td></tr>
+<tr><td><b>DCL</b></td><td>Veri Kontrol (yetki)</td><td><code>GRANT, REVOKE</code></td></tr>
+<tr><td><b>TCL</b></td><td>Hareket Kontrol</td><td><code>COMMIT, ROLLBACK, SAVEPOINT</code></td></tr>
+</table>
+<div class="box exam"><b>Yazım Sırası</b><code>SELECT → FROM → (JOIN) → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT/OFFSET</code></div>
+<ul>
+<li><b>Tuzaklar:</b> <code>SERIAL</code> silinen ID'yi <b>tekrar kullanmaz</b> · <code>WHERE</code>'siz <code>UPDATE/DELETE</code> tüm tabloyu etkiler · <code>DELETE</code> yapıyı korur, <code>DROP</code> tabloyu yok eder · SQL büyük/küçük harfe duyarsız ama <code>'Ali'</code> (veri) ve <code>LIKE</code> duyarlıdır.</li>
+<li><b>Operatörler:</b> <code>LIKE</code> (<code>%</code> çok karakter, <code>_</code> tek karakter) · <code>BETWEEN a AND b</code> (<b>uçlar dahil</b>) · <code>IN (...)</code> · <code>LIMIT n OFFSET m</code> (ilk m'yi atla, n al).</li>
+<li><b>Aggregate &amp; HAVING:</b> <code>SUM, AVG, MAX, MIN, COUNT, COUNT(DISTINCT x)</code>. <b>WHERE</b> satır süzer (aggregate yasak); <b>HAVING</b> grup süzer (GROUP BY sonrası).</li>
+</ul>
+<h3>6 JOIN Türü + 8×9 Satır Sayısı</h3>
+<p>Örnek: <code>ogrenci</code> 8 satır (3'ü ders almamış), <code>dersler</code> 9 satır (her dersin öğrencisi var):</p>
+<table>
+<tr><th>JOIN</th><th>Kural</th><th>8×9 Sonucu</th></tr>
+<tr><td><b>INNER</b></td><td>Yalnızca eşleşenler</td><td><b>9</b> satır</td></tr>
+<tr><td><b>LEFT (OUTER)</b></td><td>Solun tamamı + sağdan eşleşen (yoksa NULL)</td><td><b>12</b> (9 + 3)</td></tr>
+<tr><td><b>RIGHT (OUTER)</b></td><td>Sağın tamamı + soldan eşleşen (yoksa NULL)</td><td><b>9</b> satır</td></tr>
+<tr><td><b>FULL OUTER</b></td><td>İki tarafın tamamı (eşleşmeyen NULL)</td><td><b>12</b> satır</td></tr>
+<tr><td><b>CROSS</b></td><td>Kartezyen (ON yok)</td><td>8×9 = <b>72</b></td></tr>
+<tr><td><b>NATURAL</b></td><td>Aynı adlı sütundan otomatik (tek sütun kalır)</td><td><b>9</b> satır</td></tr>
+</table>
+<p><b>Alt Sorgu Kuralları:</b> Parantez şart · WHERE'de <b>tek sütun</b> döndürmeli · <code>=, &lt;, &gt;</code> için <b>tek satır</b>, çok satır için <b><code>IN / NOT IN</code></b> · Alt sorguda <b><code>ORDER BY</code> yasak</b> · ORDER BY / GROUP BY içinde alt sorgu yasak · Text/image kullanılamaz · <code>SELECT</code> ve <code>FROM</code> içinde de kullanılabilir.</p>
+</section>
+
+<section class="topic" id="t-ileri" data-title="5. Özet: View, Trigger, ACID, Saklı Yordam">
+<h2>5. Özet: View, Trigger, ACID ve Saklı Yordam</h2>
+<ul>
+<li><b>VIEW:</b> Kayıtlı/isimlendirilmiş sanal tablo. Karmaşık sorguyu kısaltır + <b>güvenlik</b> (ör. maaş sütununu gizler). Komutlar: <code>CREATE VIEW</code> · <code>ALTER VIEW</code> (MSSQL) / <code>CREATE OR REPLACE VIEW</code> (PG) · <code>DROP VIEW</code> (izinler de kalkar).</li>
+<li><b>TRIGGER:</b> <code>INSERT/UPDATE/DELETE(/TRUNCATE)</code> olunca <b>otomatik</b> çalışır. <code>BEFORE/AFTER</code> · <code>FOR EACH ROW</code> (her satırda) vs <code>FOR EACH STATEMENT</code> (komut başına 1 kez). <code>NEW</code>/<code>OLD</code>. <b>PG:</b> 2 adım (<code>RETURNS TRIGGER</code> fonksiyon + <code>CREATE TRIGGER</code>). <b>MSSQL:</b> <code>inserted</code> sanal tablosu. <b>MySQL:</b> <code>DELIMITER //</code> (SQL komutu değil, istemci ayarı).</li>
+<li><b>Transaction 5 Durumu:</b> Aktif → Kısmen Onaylanmış → <b>Onaylanmış (commit)</b> · Hata → Başarısız → <b>İptal Edilmiş (rollback)</b>.</li>
+<li><b>ACID:</b> <b>A</b>tomicity (ya hepsi ya hiçbiri) · <b>C</b>onsistency (tutarlılık korunur) · <b>I</b>solation (eşzamanlı işlemler birbirini etkilemez) · <b>D</b>urability (commit sonrası çökse de kaybolmaz). <code>SAVEPOINT</code> → <code>ROLLBACK TO</code> kısmi geri alma sağlar.</li>
+<li><b>Saklı Yordam:</b> Faydaları: yeniden kullanım, performans (önceden derlenir), güvenlik. PG'de <b>fonksiyonlar COMMIT/ROLLBACK yapamaz</b>; transaction için procedure kullanılır. <b>FK sırası:</b> Eklemede <b>üst → alt</b> (<code>fatura → fatura_satir</code>), silmede <b>alt → üst</b> (<code>fatura_satir → fatura</code>).</li>
+</ul>
+<table>
+<tr><th>Özellik</th><th>PostgreSQL</th><th>SQL Server (MSSQL)</th></tr>
+<tr><td>Oluşturma</td><td><code>CREATE OR REPLACE PROCEDURE</code></td><td><code>CREATE (OR ALTER) PROCEDURE</code></td></tr>
+<tr><td>Parametre</td><td><code>p_ad TEXT</code></td><td><code>@ad NVARCHAR(50)</code></td></tr>
+<tr><td>Gövde</td><td><code>LANGUAGE plpgsql AS $$ BEGIN ... END; $$;</code></td><td><code>AS BEGIN ... END; GO</code></td></tr>
+<tr><td>Çağırma / Silme</td><td><code>CALL ad(...);</code> / <code>DROP PROCEDURE ad;</code></td><td><code>EXEC ad ...;</code> / <code>DROP PROCEDURE ad;</code></td></tr>
+<tr><td>Tarih / Metin</td><td><code>CURRENT_DATE</code> / <code>'Ayşe'</code></td><td><code>CAST(GETDATE() AS DATE)</code> / <code>N'Ayşe'</code></td></tr>
+</table>
+</section>
+
+<section class="topic" id="t-tuzaklar" data-title="6. Sınavda 12 Tuzak">
+<h2>6. Sınavda En Çok Puan Kaybettiren 12 Tuzak</h2>
+<p class="lead">Ortalama bilgiye sahip öğrencilerin bile dikkatsizlikten puan kaybettiği noktalar.</p>
+<table>
+<tr><th>Konu</th><th>Sık Yapılan Hata (Yanlış)</th><th>Doğrusu</th></tr>
+<tr><td><b>Derece vs Kardinalite</b></td><td>Dereceyi satır sayısı sanmak</td><td><b>Derece = sütun</b>, <b>Kardinalite = satır</b></td></tr>
+<tr><td><b>SERIAL sayaç</b></td><td>id=2 silinince yeni kayıt tekrar 2 alır</td><td>Silinen id <b>tekrar kullanılmaz</b>, 3 atanır</td></tr>
+<tr><td><b>WHERE vs HAVING</b></td><td><code>WHERE AVG(maas) &gt; 1000</code></td><td>Kümeleme koşulu <b>HAVING</b> ile GROUP BY sonrası</td></tr>
+<tr><td><b>BETWEEN</b></td><td>Uç değerler hariç sanmak</td><td><b>Başlangıç ve bitiş dahildir</b></td></tr>
+<tr><td><b>Alt sorguda = / IN</b></td><td>Çok satır dönen alt sorguda <code>=</code></td><td>Tek değer: <code>= &lt; &gt;</code> · Çok değer: <b><code>IN / NOT IN</code></b></td></tr>
+<tr><td><b>LEFT JOIN yönü</b></td><td>Tablo sırasının önemsiz olması</td><td>Sol = <code>FROM</code>'dan sonraki tablo; yer değişirse sonuç değişir</td></tr>
+<tr><td><b>Trigger sıklığı</b></td><td>5 satır güncellenince her zaman 1 kez çalışır</td><td><code>FOR EACH ROW</code> → 5 kez · <b><code>FOR EACH STATEMENT</code></b> → 1 kez</td></tr>
+<tr><td><b>PG Transaction</b></td><td>Fonksiyon içinde <code>COMMIT</code> yazmak</td><td>PostgreSQL'de transaction için <b><code>PROCEDURE</code></b> gerekir</td></tr>
+<tr><td><b>FK sırası</b></td><td>Önce <code>fatura</code> silip sonra <code>fatura_satir</code></td><td>Ekleme: <b>üst → alt</b> · Silme: <b>alt → üst</b></td></tr>
+<tr><td><b>Aggregation / Composition</b></td><td>İçi boş elması güçlü sahiplik sanmak</td><td>◇ Boş = zayıf (bağımsız) · ◆ Dolu = <b>güçlü sahiplik</b></td></tr>
+<tr><td><b>σ vs π</b></td><td>İkisini ters yazmak</td><td><b>σ = satır</b> (WHERE) · <b>π = sütun</b> (SELECT)</td></tr>
+<tr><td><b>DELETE vs DROP</b></td><td><code>DELETE</code> tabloyu tamamen kaldırır</td><td><code>DELETE</code> satırları siler (yapı kalır) · <b><code>DROP</code></b> tabloyu yok eder</td></tr>
+</table>
+</section>
+</div><!-- /only-tekrar -->
+
+<!-- ===================================================== KLASİK / YAZMA SORULARI ===================================================== -->
+<section class="topic" id="ornek-klasik" data-title="Klasik / Yazma Soruları">
+<h2>Klasik ve Yazma Soruları (12 Çözümlü Soru)</h2>
+<p class="lead">Sınavda açık uçlu / SQL yazma / sembollü çözüm gelirse diye hocanın uygulamalarından seçilmiş 12 soru. Önce kendin çözmeye çalış, sonra cevabı aç.</p>
+
+<details><summary>1. Oto Galeri: Tablo oluşturma (PK, FK, SERIAL, CHECK, NOT NULL, DEFAULT)</summary><div class="ans">
+<p><code>arac(aracno, model, marka, plaka, fiyat)</code>, <code>musteri(mno, madi, msoyadi, madres, mtelefon)</code>, <code>satis(satno, mno, aracno, sat_tarih, sfiyat)</code> tablolarını oluşturun: PK'lar 1'den başlayıp birer artsın, <code>model</code> 1900–9999 arası olsun, <code>sfiyat</code> boş geçilemesin, <code>sat_tarih</code> varsayılanı <code>'1900-01-01'</code> olsun.</p>
+<pre><code>CREATE TABLE arac (
+  aracno SERIAL PRIMARY KEY,
+  model  INT CHECK (model BETWEEN 1900 AND 9999),
+  marka  VARCHAR(40),
+  plaka  VARCHAR(15),
+  fiyat  NUMERIC(12,2)
+);
+
+CREATE TABLE musteri (
+  mno      SERIAL PRIMARY KEY,
+  madi     VARCHAR(30),
+  msoyadi  VARCHAR(30),
+  madres   VARCHAR(100),
+  mtelefon VARCHAR(15)
+);
+
+CREATE TABLE satis (
+  satno     SERIAL PRIMARY KEY,
+  mno       INT REFERENCES musteri(mno),
+  aracno    INT REFERENCES arac(aracno),
+  sat_tarih DATE DEFAULT '1900-01-01',
+  sfiyat    NUMERIC(12,2) NOT NULL
+);</code></pre>
+</div></details>
+
+<details><summary>2. ER → İlişkisel tablo dönüşümü</summary><div class="ans">
+<p>Müşteri(<u>cno</u>, isim(ad, soyad), adres(cadde, sokak, şehir), {telefon}, dogumTarihi, /yas/) varlığını ve Personel–<i>Çalışır</i>(den_beri)–Departman N:M ilişkisini tablolara dönüştürün.</p>
+<ul>
+<li>Birleşik nitelikler (<code>isim</code>, <code>adres</code>) alt sütunlara ayrılır.</li>
+<li>Türetilmiş nitelik (<code>yas</code>) tabloda <b>yer almaz</b> (hesaplanır).</li>
+<li>Çok değerli nitelik (<code>telefon</code>) <b>ayrı tabloya</b> dönüşür ve PK'yı FK olarak alır.</li>
+<li>N:M ve nitelikli ilişki (<code>Çalışır</code>) <b>ara tablo</b> olur.</li>
+</ul>
+<pre><code>Musteri(<u>cno</u>, ad, soyad, cadde, sokak, sehir, dogumTarihi)
+Musteri_Telefon(<u>cno</u> FK, <u>telefon</u>)
+Calisir(<u>personel_no</u> FK, <u>departman_no</u> FK, den_beri)</code></pre>
+</div></details>
+
+<details><summary>3. İlişkisel Cebir: "Veritabanı dersini alanlar" ve "Hiç ders almayanlar"</summary><div class="ans">
+<p>Şema: <code>Ogrenci(OgrNo, Ad, Bolum, Yas)</code>, <code>Ders(DersNo, DersAdi, Kredi)</code>, <code>Kayit(OgrNo, DersNo, Not)</code>.</p>
+<p><b>a) Veritabanı dersini alan öğrencilerin adları:</b><br>
+<code>π Ad (σ DersAdi='Veritabanı' (Ogrenci ⋈ Kayit ⋈ Ders))</code> → Ali, Mehmet</p>
+<p><b>b) Hiç derse kayıtlı olmayan öğrencilerin adları:</b><br>
+<code>π Ad (Ogrenci) − π Ad (Ogrenci ⋈ Kayit)</code> → Zeynep</p>
+</div></details>
+
+<details><summary>4. İlişkisel Cebir Bölme: "Tüm ürünleri alan cariler"</summary><div class="ans">
+<p><code>Satislar(s_no, cari, urun)</code> ve <code>Urunler(s_no, urun, fiyat, depo)</code> tablolarından tüm ürünleri satın almış olan carileri bulunuz.</p>
+<p><b>İfade:</b> <code>π cari, urun (Satislar) ÷ π urun (Urunler)</code></p>
+<p><b>Mantık:</b> Bölme operatörü, birinci ilişkide ikinci ilişkinin <b>tüm</b> değerleriyle eşleşenleri döndürür. Cari1 üç ürünün tamamını (Ürün1, Ürün2, Ürün3) aldıysa sonuç <b>Cari1</b> olur; bir ürün bile eksik alan cari elenir.</p>
+</div></details>
+
+<details><summary>5. SQL Operatörleri: LIKE, OR/AND, LIMIT–OFFSET</summary><div class="ans">
+<p><b>a) Adında 'y' harfi geçen ve adresi 'Turhal' ile başlayan müşteriler:</b></p>
+<pre><code>SELECT * FROM musteri WHERE madi LIKE '%y%' AND madres LIKE 'Turhal%';</code></pre>
+<p><b>b) Fiat veya Opel marka ve modeli 2000'den büyük araçlar (aracno, model, plaka, fiyat):</b></p>
+<pre><code>SELECT aracno, model, plaka, fiyat FROM arac
+WHERE (marka LIKE 'Fiat%' OR marka LIKE 'Opel%') AND model &gt; 2000;</code></pre>
+<p><b>c) Araç tablosunda ilk 3 kaydı atlayıp sonraki 2 kaydı getirin:</b></p>
+<pre><code>SELECT * FROM arac LIMIT 2 OFFSET 3;</code></pre>
+<p><i>Not: (b) şıkkında parantez çok önemlidir; AND, OR'dan önce çalışır.</i></p>
+</div></details>
+
+<details><summary>6. GROUP BY + HAVING: Bakiye hesabı</summary><div class="ans">
+<p><code>musteri(musteri, borc, alacak)</code> tablosunda bakiyesi (<code>borc - alacak</code>) 1000'den büyük olan müşterileri ve bakiyelerini listeleyin.</p>
+<pre><code>SELECT musteri, SUM(borc) - SUM(alacak) AS bakiye
+FROM musteri
+GROUP BY musteri
+HAVING SUM(borc) - SUM(alacak) &gt; 1000;</code></pre>
+<p><i>Neden WHERE değil?</i> Çünkü koşul <code>SUM(...)</code> kümeleme fonksiyonunun sonucuna bağlıdır; grup koşulu <b>HAVING</b> ile yazılır.</p>
+</div></details>
+
+<details><summary>7. 6 JOIN Türünün Satır Sayısı ve LEFT JOIN Sorgusu</summary><div class="ans">
+<p><code>ogrenci</code> tablosunda 8 kayıt (3'ü hiç ders almamış), <code>dersler</code> tablosunda 9 kayıt (her dersin bir öğrencisi var) bulunuyor. Her JOIN kaç satır döndürür?</p>
+<ul>
+<li><b>INNER JOIN:</b> 9 satır (dersi olmayan 3 öğrenci gelmez)</li>
+<li><b>LEFT JOIN</b> (<code>ogrenci</code> solda): 9 + 3 = <b>12 satır</b> (3 öğrencinin ders sütunları NULL)</li>
+<li><b>RIGHT JOIN</b> (<code>dersler</code> sağda): <b>9 satır</b> (sahipsiz ders yok)</li>
+<li><b>FULL OUTER JOIN:</b> <b>12 satır</b></li>
+<li><b>CROSS JOIN:</b> 8 × 9 = <b>72 satır</b></li>
+<li><b>NATURAL JOIN:</b> <b>9 satır</b> (ortak <code>ogrencino</code> tek sütun olur)</li>
+</ul>
+<pre><code>SELECT o.isim, d.derskodu, d.dersnotu
+FROM ogrenci o
+LEFT JOIN dersler d ON o.ogrencino = d.ogrencino;</code></pre>
+</div></details>
+
+<details><summary>8. İç İçe Alt Sorgu: En yüksek not &amp; birden fazla ders alanlar</summary><div class="ans">
+<p><b>a) En yüksek ders notunu alan öğrencinin ismi:</b></p>
+<pre><code>SELECT isim FROM ogrenci
+WHERE ogrencino = (
+  SELECT ogrencino FROM dersler
+  WHERE dersnotu = (SELECT MAX(dersnotu) FROM dersler)
+);</code></pre>
+<p><b>b) Birden fazla ders alan öğrencilerin isimleri (IN + GROUP BY + HAVING):</b></p>
+<pre><code>SELECT isim FROM ogrenci
+WHERE ogrencino IN (
+  SELECT ogrencino FROM dersler
+  GROUP BY ogrencino
+  HAVING COUNT(*) &gt; 1
+);</code></pre>
+</div></details>
+
+<details><summary>9. PostgreSQL AFTER INSERT Trigger</summary><div class="ans">
+<p><code>kullanici</code> tablosuna yeni kayıt eklendiğinde <code>otomatik_log(durum, durumTarihi)</code> tablosuna tarih ve açıklama ekleyen PostgreSQL trigger fonksiyonunu ve trigger'ını yazın.</p>
+<pre><code>CREATE OR REPLACE FUNCTION trg_AfterEkle()
+RETURNS TRIGGER AS $$
+BEGIN
+  INSERT INTO otomatik_log (durum, durumTarihi)
+  VALUES ('Yeni bir kullanıcı eklendi', CURRENT_TIMESTAMP);
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_AfterEkle
+AFTER INSERT ON kullanici
+FOR EACH ROW
+EXECUTE FUNCTION trg_AfterEkle();</code></pre>
+</div></details>
+
+<details><summary>10. PostgreSQL Saklı Yordam (Cevapsız 3 Uygulama Sorusu)</summary><div class="ans">
+<p><b>1) <code>urun_sil(kod)</code> – verilen kodlu ürünü sil:</b></p>
+<pre><code>CREATE OR REPLACE PROCEDURE urun_sil(p_kod VARCHAR)
+LANGUAGE plpgsql AS $$
+BEGIN
+  DELETE FROM urun WHERE urun_kod = p_kod;
+END; $$;
+CALL urun_sil('CNT-01');</code></pre>
+<p><b>2) <code>toplu_stok_artir(miktar)</code> – tüm ürünlerin stoğunu artır (WHERE yok):</b></p>
+<pre><code>CREATE OR REPLACE PROCEDURE toplu_stok_artir(p_miktar INT)
+LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE urun SET stok = stok + p_miktar;
+END; $$;
+CALL toplu_stok_artir(5);</code></pre>
+<p><b>3) <code>iade_al(hareket, musteri, urun, adet, tutar)</code> – stok artır, bakiye düşür, 'iade' hareketi ekle:</b></p>
+<pre><code>CREATE OR REPLACE PROCEDURE iade_al(
+  p_hareket INT, p_musteri INT, p_urun VARCHAR, p_adet INT, p_tutar NUMERIC)
+LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE urun SET stok = stok + p_adet WHERE urun_kod = p_urun;
+  UPDATE musteri SET bakiye = bakiye - p_tutar WHERE musteri_no = p_musteri;
+  INSERT INTO hesap_hareket VALUES (p_hareket, CURRENT_DATE, p_musteri, 'iade', p_tutar);
+END; $$;
+CALL iade_al(3, 2, 'DFT-01', 1, 60.00);</code></pre>
+<p><i>Not: <code>CALL</code> içindeki 3 işlem tek bir hareket (transaction) gibi çalışır; biri hata verirse hepsi geri alınır.</i></p>
+</div></details>
+
+<details><summary>11. ER Uygulama 4 (Ev Kiralama): Varlıklar, özel nitelikler ve katılım kısıtları</summary><div class="ans">
+<p><i>Senaryo:</i> Ev(evNo, evTipi, odaSayisi, kiraUcreti, <b>evYaşı</b>, yapılışTarihi — evYaşı türetilmiş). Ev Sahibi(kimlikNo, isim[ad,soyad], {telefonlar}, cinsiyet). Bir evin 1+ sahibi, bir sahibin 1+ evi (<b>N:M</b>). Kiracı(kimlikNo, ad, soyad, telefon, cinsiyet, medeniHal). Bir ev tek kiracıya, bir kiracı tek eve (<b>1:1</b>). <b>Her ev kiracıya sahip olmayabilir ama her kiracı mutlaka bir ev kiralamıştır.</b> Sözleşme başlangıç/bitiş tarihleri tutulur.</p>
+<ul>
+<li><b>evYaşı:</b> Türetilmiş nitelik → <b>kesikli oval</b> (tabloya genellikle eklenmez).</li>
+<li><b>isim (Ev Sahibi):</b> Birleşik nitelik → ad ve soyad alt ovalleri.</li>
+<li><b>telefon (Ev Sahibi):</b> Çok değerli nitelik → <b>çift oval</b> (ayrı tablo + FK).</li>
+<li><b>Kiracı → Kiralar:</b> <b>Tam katılım (çift/kalın çizgi)</b>; Ev tarafı kısmi katılım (tek çizgi).</li>
+<li><b>başlangıçTarihi, bitişTarihi:</b> Kiralar ilişkisinin tanımlayıcı nitelikleri.</li>
+</ul>
+<pre><code>Ev(<u>evNo</u>, evTipi, odaSayisi, kiraUcreti, yapilisTarihi)
+EvSahibi(<u>kimlikNo</u>, ad, soyad, cinsiyet)
+EvSahibi_Tel(<u>kimlikNo</u> FK, <u>telefon</u>)
+Sahiplik(<u>evNo</u> FK, <u>kimlikNo</u> FK)
+Kiraci(<u>kimlikNo</u>, ad, soyad, telefon, cinsiyet, medeniHal)
+Kiralar(<u>evNo</u> FK, <u>kiraciNo</u> FK, baslangicTarihi, bitisTarihi)</code></pre>
+</div></details>
+
+<details><summary>12. Kırtasiye Tam Satış Saklı Yordamı (<code>satis_yap</code> — 5 tabloya dokunan işlem)</summary><div class="ans">
+<p>Bir satışı tek hareket içinde yap: <code>fatura</code> ve <code>fatura_satir</code> ekle, <code>urun</code> stoğunu azalt, <code>musteri</code> bakiyesini artır ve <code>hesap_hareket</code> tablosuna <code>'borc'</code> kaydı ekle.</p>
+<pre><code>CREATE OR REPLACE PROCEDURE satis_yap(
+  p_fatura INT, p_musteri INT, p_urun VARCHAR,
+  p_adet INT, p_fiyat NUMERIC, p_hareket INT)
+LANGUAGE plpgsql AS $$
+BEGIN
+  INSERT INTO fatura VALUES (p_fatura, p_musteri, CURRENT_DATE, p_adet * p_fiyat);
+  INSERT INTO fatura_satir VALUES (p_fatura, 1, p_urun, p_adet, p_fiyat);
+  UPDATE urun SET stok = stok - p_adet WHERE urun_kod = p_urun;
+  UPDATE musteri SET bakiye = bakiye + p_adet * p_fiyat WHERE musteri_no = p_musteri;
+  INSERT INTO hesap_hareket VALUES (p_hareket, CURRENT_DATE, p_musteri, 'borc', p_adet * p_fiyat);
+END; $$;
+
+CALL satis_yap(1002, 2, 'DFT-01', 1, 60.00, 2);</code></pre>
+<p><i>Not: Önce üst tablo (<code>fatura</code>), sonra alt tablo (<code>fatura_satir</code>) eklenir (FK sırası). Herhangi bir adımda hata olursa 5 işlemin tamamı geri alınır.</i></p>
+</div></details>
+</section>
+
+<!-- ===================================================== TEST SORULARI ===================================================== -->
+<section class="topic" id="ornek-test" data-title="Sınav ve Sorular (60)">
+<h2>Alıştırma, Slayt Tarzı ve Deneme Sınavı (60 Soru)</h2>
+<p class="lead">45 kavram sorusu, hocanın slaytlarındaki tablo ve senaryolardan 15 <b>Slayt Tarzı</b> soru ve 20 soruluk süreli karma <b>Deneme Sınavı</b>.</p>
+<div id="quiz"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+window.QUIZ = [
+  {"t":"Temel & Modeller","q":"Aşağıdakilerden hangisi ham veri değil, BİLGİ (information) örneğidir?","o":["Ankara'da hava -7 derecedir","-7","30","Ali, Ayşe"],"a":0,"e":"Bilgi, ham verinin işlenip anlam kazanmış hâlidir. Tek başına sayı veya isim veridir."},
+  {"t":"Temel & Modeller","q":"1 Terabyte (TB) kaç Gigabyte'a (GB) eşittir?","o":["1000 GB","512 GB","1024 GB","2048 GB"],"a":2,"e":"Veri birimlerinde her üst basamak bir öncekinin 1024 katıdır."},
+  {"t":"Temel & Modeller","q":"Bir kayıt silindiğinde altındaki tüm dalların da silindiği ve veri tekrarına yol açan ilk veri modeli hangisidir?","o":["İlişkisel model","Ağ modeli","Nesne tabanlı model","Hiyerarşik model"],"a":3,"e":"Hiyerarşik model (1960–70) ağaç ve ebeveyn-çocuk yapısındadır."},
+  {"t":"Temel & Modeller","q":"İlişkisel veri modelini 1970 yılında tanımlayan ve Turing Ödülü kazanan bilim insanı kimdir?","o":["Carlo Strozzi","Eric Evans","Edgar F. Codd","Alan Turing"],"a":2,"e":"Edgar Codd 1970'te ilişkisel modeli ortaya koyan makaleyi yayımladı."},
+  {"t":"Temel & Modeller","q":"NoSQL kısaltması ne anlama gelir?","o":["Not Only SQL (Sadece SQL değil)","Never Only SQL","No Structured Query","New Online SQL"],"a":0,"e":"NoSQL esnek şemalı dağıtık veri depolarını ifade eder; Google BigTable ve Amazon Dynamo ile yaygınlaşmıştır."},
+  {"t":"Mimari & Tasarım","q":"Fiziksel (iç) şemada değişiklik yapıldığında kavramsal şemanın ve SQL sorgularının etkilenmemesine ne denir?","o":["Mantıksal veri bağımsızlığı","Harici soyutlama","Veri bütünlüğü","Fiziksel veri bağımsızlığı"],"a":3,"e":"Değişen katmanın adı bağımsızlığa adını verir: fiziksel şema değişip üstü etkilenmiyorsa fiziksel veri bağımsızlığıdır."},
+  {"t":"Mimari & Tasarım","q":"Veritabanına erişimi yetkilendiren, güvenlik ihlallerinden ve yavaş yanıt süresinden sorumlu olan rol hangisidir?","o":["Son kullanıcı","Veritabanı Yöneticisi (DBA)","Uygulama programcısı","Sistem yöneticisi"],"a":1,"e":"DBA erişim yetkilerini, güvenliği ve performans izlemeyi yönetir."},
+  {"t":"Mimari & Tasarım","q":"Veritabanı tasarımında ER diyagramı hangi aşamada oluşturulur?","o":["Kavramsal tasarım","Gereksinim analizi","Mantıksal tasarım","Fiziksel tasarım"],"a":0,"e":"Varlık, nitelik ve ilişkiler kavramsal tasarımda ER ile modellenir; tablolar mantıksal tasarımda oluşturulur."},
+  {"t":"ER & UML","q":"ER diyagramında 'çok değerli nitelik' (ör. birden fazla telefon numarası) hangi sembolle gösterilir?","o":["Tek oval","Çift oval","Kesikli oval","Altı çizili oval"],"a":1,"e":"Çift oval = çok değerli, kesikli oval = türetilmiş, altı çizili = anahtar nitelik."},
+  {"t":"ER & UML","q":"Kendi birincil anahtarı olmayan ve yalnızca bağlı olduğu güçlü varlığın anahtarıyla tanımlanabilen varlığa ne denir?","o":["Bileşik varlık","Türetilmiş varlık","Zayıf varlık","Soyut varlık"],"a":2,"e":"Zayıf varlık çift dikdörtgenle gösterilir ve tanımlayıcı ilişki (çift baklava) ile güçlü varlığa bağlanır."},
+  {"t":"ER & UML","q":"Bir varlıktaki her üyenin ilişkiye mutlaka katılmak zorunda olması (tam katılım) ER diyagramında nasıl gösterilir?","o":["Kesikli çizgi","Baklava","Üç uçlu çizgi","Çift veya kalın çizgi"],"a":3,"e":"Tam (toplam) katılım çift/kalın çizgi ile gösterilir."},
+  {"t":"ER & UML","q":"Bir UML sınıf diyagramında '#' (diyez) erişim belirleyicisi neyi ifade eder?","o":["Protected (alt sınıflar erişebilir)","Public (herkese açık)","Private (sadece kendi sınıfı)","Static"],"a":0,"e":"+ public, - private, # protected anlamına gelir."},
+  {"t":"ER & UML","q":"Araba yok olsa bile sürücünün bağımsız olarak var olmaya devam etmesi hangi UML ilişkisidir?","o":["Kompozisyon (◆)","Kümeleme / Aggregation (◇)","Kalıtım","Genelleştirme"],"a":1,"e":"Aggregation zayıf sahiplik (boş elmas), Composition güçlü sahiplik (dolu elmas) ilişkisidir."},
+  {"t":"İlişkisel Model","q":"4 satır ve 3 sütundan oluşan bir ilişkinin (tablonun) derecesi (degree) kaçtır?","o":["4","7","3","12"],"a":2,"e":"Derece = sütun (öznitelik) sayısı (3). Kardinalite = satır (demet) sayısı (4)."},
+  {"t":"İlişkisel Model","q":"Birincil anahtar (Primary Key) hakkında aşağıdakilerden hangisi YANLIŞTIR?","o":["NULL değer içermemelidir","Bir tabloda yalnızca bir tane bulunur","Şifrelenmiş değer içermemelidir","Kayıttan sonra sürekli değiştirilmelidir"],"a":3,"e":"Primary key değişmemeli, NULL almamalı, küçük boyutlu ve şifresiz olmalıdır."},
+  {"t":"İlişkisel Model","q":"ER modelden ilişkisel modele geçerken 'çok değerli nitelik' nasıl dönüştürülür?","o":["Ayrı bir tablo yapılır ve bağlı varlığın PK'sı FK olarak eklenir","Tablodan tamamen silinir","Aynı sütuna virgülle yazılır","Sadece indeks olarak tanımlanır"],"a":0,"e":"Nitelikler atomik olmalıdır; çok değerli nitelik ayrı tablo + FK olur."},
+  {"t":"İlişkisel Cebir","q":"İlişkisel cebirde belirli bir koşula göre SATIRLARI süzen operatör hangisidir?","o":["π (Projeksiyon)","σ (Seçme / Selection)","ρ (Yeniden adlandırma)","× (Kartezyen)"],"a":1,"e":"σ (sigma) satır süzer (WHERE), π (pi) sütun seçer (SELECT)."},
+  {"t":"İlişkisel Cebir","q":"Hiçbir derse kayıtlı olmayan öğrencilerin adlarını bulmak için hangi ifade doğrudur?","o":["π Ad (Ogrenci) ∪ π Ad (Ogrenci ⋈ Kayit)","π Ad (Ogrenci) ∩ π Ad (Ogrenci ⋈ Kayit)","π Ad (Ogrenci) − π Ad (Ogrenci ⋈ Kayit)","σ Ad (Ogrenci) ÷ π Ad (Kayit)"],"a":2,"e":"Fark (−) işlemi birinci kümede olup ikinci kümede olmayanları döndürür."},
+  {"t":"İlişkisel Cebir","q":"3 satırlı Öğrenci tablosu ile 4 satırlı Ders tablosunun Kartezyen çarpımı (Öğrenci × Ders) kaç satır üretir?","o":["7","4","3","12"],"a":3,"e":"Kartezyen çarpımda satır sayıları çarpılır: 3 × 4 = 12."},
+  {"t":"İlişkisel Cebir","q":"'Ürünler tablosundaki TÜM ürünleri satın alan müşterileri' bulmak için hangi ilişkisel cebir operatörü kullanılır?","o":["Bölme (÷ veya /)","Birleşim (∪)","Kesişim (∩)","Fark (−)"],"a":0,"e":"Bölme operatörü, ikinci tablodaki tüm elemanları kapsayan kayıtları bulur."},
+  {"t":"SQL & Operatörler","q":"GRANT ve REVOKE komutları SQL'in hangi alt diline aittir?","o":["DDL","DCL","DML","TCL"],"a":1,"e":"DCL (Data Control Language) yetki ve erişim kontrolü içindir. TCL = COMMIT/ROLLBACK/SAVEPOINT."},
+  {"t":"SQL & Operatörler","q":"TRUNCATE ve DROP komutları hangi SQL grubundadır?","o":["DML","DQL","DDL","DCL"],"a":2,"e":"CREATE, ALTER, DROP ve TRUNCATE nesne yapısıyla ilgilendiği için DDL'dir."},
+  {"t":"SQL & Operatörler","q":"SERIAL PRIMARY KEY sütunlu tabloda id=1 ve id=2 eklendikten sonra id=2 silinir ve yeni kayıt eklenirse yeni id ne olur?","o":["1","2","0","3"],"a":3,"e":"Otomatik artan sayaç (SERIAL) silinen numaraları tekrar kullanmaz; 3 atanır."},
+  {"t":"SQL & Operatörler","q":"Adı 'A' ile başlayan ve TAM 3 karakterli personelleri bulmak için hangi WHERE koşulu yazılır?","o":["WHERE ad LIKE 'A__'","WHERE ad LIKE 'A%'","WHERE ad = 'A__'","WHERE ad LIKE '_A_'"],"a":0,"e":"'_' tek karakteri temsil eder; 'A__' A + 2 karakter = toplam 3 karakterdir. Jokerde '=' değil LIKE kullanılır."},
+  {"t":"SQL & Operatörler","q":"SELECT * FROM arac LIMIT 2 OFFSET 3; sorgusu hangi satırları getirir?","o":["İlk 2 satırı","4. ve 5. satırları","İlk 3 satırı","2., 3. ve 4. satırları"],"a":1,"e":"OFFSET 3 ilk 3 satırı atlar; LIMIT 2 sonraki 2 satırı (4. ve 5.) getirir."},
+  {"t":"SQL & Operatörler","q":"BETWEEN operatörü hakkında aşağıdakilerden hangisi doğrudur?","o":["Başlangıç ve bitiş değerlerini dahil etmez","Yalnızca başlangıç değerini dahil eder","Başlangıç ve bitiş değerlerinin ikisini de dahil eder","Yalnızca metin sütunlarında kullanılır"],"a":2,"e":"BETWEEN a AND b, >= a AND <= b ile aynıdır; iki uç değer de dahildir."},
+  {"t":"GROUP BY & HAVING","q":"Kümeleme fonksiyonunun (ör. COUNT(*) > 1 veya SUM(borc) > 1000) sonucuna göre filtreleme yapmak için hangisi kullanılır?","o":["WHERE","ORDER BY","DISTINCT","HAVING"],"a":3,"e":"WHERE içinde kümeleme fonksiyonu kullanılamaz; gruplanmış sonuçlar HAVING ile süzülür."},
+  {"t":"GROUP BY & HAVING","q":"Bir SELECT sorgusunda doğru yazım sırası aşağıdakilerden hangisidir?","o":["SELECT - FROM - WHERE - GROUP BY - HAVING - ORDER BY","SELECT - FROM - GROUP BY - WHERE - HAVING - ORDER BY","SELECT - FROM - WHERE - HAVING - GROUP BY - ORDER BY","SELECT - WHERE - FROM - GROUP BY - ORDER BY - HAVING"],"a":0,"e":"Doğru sıra: SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT/OFFSET."},
+  {"t":"JOIN & Alt Sorgu","q":"A tablosunda 5, B tablosunda 4 satır var. B tablosundaki bir kaydın A'da karşılığı yoksa 'SELECT * FROM A RIGHT JOIN B ON A.id = B.id' ne yapar?","o":["O kaydı sonuçtan çıkarır","A'nın sütunlarına NULL koyarak o B kaydını da getirir","Hata verir","5×4=20 satır döndürür"],"a":1,"e":"RIGHT JOIN sağdaki tablonun (B) tüm satırlarını korur, sol tarafta eşleşmeyen yere NULL yazar."},
+  {"t":"JOIN & Alt Sorgu","q":"ON koşulu yazılmadan aynı adlı sütunları otomatik eşleştiren ve ortak sütunu sonuçta TEK kez gösteren JOIN türü hangisidir?","o":["INNER JOIN","CROSS JOIN","NATURAL JOIN","FULL OUTER JOIN"],"a":2,"e":"NATURAL JOIN aynı adlı sütunları otomatik eşleştirir ve ortak sütunu birleştirir."},
+  {"t":"JOIN & Alt Sorgu","q":"WHERE içinde kullanılan bir alt sorgu hakkında aşağıdakilerden hangisi DOĞRUDUR?","o":["Birden fazla sütun listeleyebilir","ORDER BY içerebilir","GROUP BY içinde alt sorgu yazılabilir","Birden fazla satır dönüyorsa IN/NOT IN ile kullanılmalıdır"],"a":3,"e":"Tek değer için =, <, >; çok değer için IN/NOT IN kullanılır. Alt sorgu tek sütun dönmeli ve ORDER BY içermemelidir."},
+  {"t":"View, Trigger, ACID","q":"Aşağıdakilerden hangisi VIEW (Görünüm) kullanmanın amaçlarından biri DEĞİLDİR?","o":["Ana tabloları silip veriyi view içinde fiziksel yedeklemek","Karmaşık sorguları isimlendirip tekrar kullanmak","Kullanıcıya tablonun sadece izinli sütunlarını göstermek (güvenlik)","Veriyi farklı görünüşle sunmak"],"a":0,"e":"View veritabanında kayıtlı sanal bir sorgudur; ana tabloların yerini tutan fiziksel yedek değildir."},
+  {"t":"View, Trigger, ACID","q":"PostgreSQL'de UPDATE ile 5 satır etkilendiğinde trigger'ın toplamda 5 kez değil sadece 1 kez çalışması için hangi ifade kullanılır?","o":["FOR EACH ROW","FOR EACH STATEMENT","BEFORE UPDATE","RETURN NEW"],"a":1,"e":"FOR EACH ROW her etkilenen satır için, FOR EACH STATEMENT komut başına 1 kez çalışır."},
+  {"t":"View, Trigger, ACID","q":"Onaylanmış (COMMIT edilmiş) bir işlemin, sistem çökse veya elektrik kesilse bile kaybolmaması ACID'in hangi özelliğidir?","o":["Atomicity (Bölünemezlik)","Consistency (Tutarlılık)","Durability (Dayanıklılık)","Isolation (Yalıtım)"],"a":2,"e":"Durability (dayanıklılık) COMMIT edilen değişikliklerin arızalardan sonra da kalıcı olmasını garanti eder."},
+  {"t":"View, Trigger, ACID","q":"PostgreSQL'de oluşturulmuş bir saklı yordam (stored procedure) nasıl çalıştırılır?","o":["EXEC yordam_adi;","RUN yordam_adi();","START yordam_adi();","CALL yordam_adi(...);"],"a":3,"e":"PostgreSQL'de CALL kullanılır; SQL Server (MSSQL) tarafında EXEC kullanılır."},
+  {"t":"GROUP BY & HAVING","q":"Bir SELECT sorgusunda GROUP BY kullanıldığında, SELECT listesinde kümeleme fonksiyonu dışındaki sütunlar için kural nedir?","o":["Hepsi GROUP BY ifadesinde yer almalıdır","ORDER BY içinde yazılmaları yeterlidir","DISTINCT ile birlikte yazılmalıdır","HAVING içinde tanımlanmalıdır"],"a":0,"e":"Gruplama yapılırken SELECT içinde kümeleme fonksiyonu (SUM, AVG, COUNT vb.) dışında kalan her sütun GROUP BY altında bulunmalıdır."},
+  {"t":"GROUP BY & HAVING","q":"SELECT bolum, gorev, MAX(maas) FROM personel GROUP BY bolum, gorev ORDER BY bolum; sorgusu ne yapar?","o":["Sadece bölüme göre en yüksek maaşı verir","Önce bölüme, sonra bölüm içindeki göreve göre gruplayıp en yüksek maaşı bulur","Hata verir çünkü GROUP BY iki sütun alamaz","Tüm personeli maaşa göre sıralar"],"a":1,"e":"Çok sütunlu GROUP BY ilk sütundan başlayarak hiyerarşik gruplama yapar."},
+  {"t":"JOIN & Alt Sorgu","q":"ogrenci tablosunda 8 kayıt (3 öğrenci hiç ders almamış) ve dersler tablosunda 9 kayıt (her dersin öğrencisi var) bulunuyor. ogrenci LEFT JOIN dersler kaç satır döndürür?","o":["8 satır","9 satır","12 satır","72 satır"],"a":2,"e":"9 eşleşen ders satırı + dersi olmayan 3 öğrenci (ders alanları NULL) = 12 satır."},
+  {"t":"JOIN & Alt Sorgu","q":"8 satırlık ogrenci ve 9 satırlık dersler tablolarının CROSS JOIN sonucu kaç satır olur?","o":["17 satır","12 satır","9 satır","72 satır"],"a":3,"e":"CROSS JOIN kartezyen çarpımdır: 8 × 9 = 72 satır."},
+  {"t":"JOIN & Alt Sorgu","q":"Bir SQL sorgusunda FROM ifadesinin içinde parantezli alt sorgu kullanmanın amacı nedir?","o":["Alt sorgunun ürettiği sonucu geçici bir tablo (veri kaynağı) olarak kullanmak","Yabancı anahtar kısıtı eklemek","Tabloyu kalıcı olarak güncellemek","Sütun indeksini silmek"],"a":0,"e":"FROM içindeki alt sorgu (ör. görev bazlı ortalama maaş) dış sorgu tarafından bir tablo gibi sorgulanabilir."},
+  {"t":"View, Trigger, ACID","q":"MySQL içinde çok satırlı trigger tanımlarken kullanılan DELIMITER // ifadesi nedir?","o":["Trigger hızını artıran bir SQL komutudur","Trigger gövdesindeki noktalı virgüllerin komutu erken bitirmesini önleyen istemci ayarıdır","Veritabanı yedekleme komutudur","Yetki verme (DCL) komutudur"],"a":1,"e":"DELIMITER bir SQL komutu değil, istemcinin çok satırlı trigger tanımını doğru okuyabilmesi için kullanılan ayardır."},
+  {"t":"View, Trigger, ACID","q":"SQL Server (MSSQL) AFTER UPDATE trigger gövdesinde güncellenen yeni satırlar hangi sanal tablodan okunur?","o":["new_rows","updated_data","inserted","trigger_log"],"a":2,"e":"MSSQL trigger yapısında yeni/güncel satırlar inserted sanal tablosundan okunur."},
+  {"t":"View, Trigger, ACID","q":"BEGIN; sonrası Alice hesabından 100 düşülüp SAVEPOINT s1 konuluyor, Bob hesabına 100 ekleniyor ve ROLLBACK TO s1 çalıştırılıyor. Sonuç nedir?","o":["Tüm işlemler geri alınır, Alice eski bakiyesine döner","Savepoint kalıcı olarak silinir ve Bob parayı alır","Hata oluşur çünkü savepoint rollback ile kullanılamaz","Yalnızca savepoint sonrası (Bob eklemesi) geri alınır; Alice düşüşü kalır"],"a":3,"e":"ROLLBACK TO savepoint, işlemi tamamen iptal etmez; yalnızca o işaretten sonraki değişiklikleri geri alır."},
+  {"t":"View, Trigger, ACID","q":"PostgreSQL ortamında COMMIT ve ROLLBACK gibi transaction yönetimi neden kullanıcı tanımlı fonksiyon yerine saklı yordam (procedure) ile yapılır?","o":["Kullanıcı tanımlı fonksiyonlar transaction işlemlerini gerçekleştiremediği için","Fonksiyonlar parametre alamadığı için","Saklı yordamlar yalnızca SELECT yapabildiği için","Fonksiyonlar yalnızca MSSQL üzerinde çalıştığı için"],"a":0,"e":"PostgreSQL kullanıcı tanımlı fonksiyonları transaction başlatıp COMMIT/ROLLBACK yapamaz; bu işlem stored procedure ile yapılır."},
+  {"t":"View, Trigger, ACID","q":"fatura (üst tablo) ve fatura_satir (alt tablo, FK ile bağlı) tablolarından bir satış iptal edilip silinirken doğru sıra nedir?","o":["Önce fatura, sonra fatura_satir silinir","Önce alt tablo fatura_satir, sonra üst tablo fatura silinir","Sadece fatura silinmesi yeterlidir","İki tablo aynı anda DROP edilir"],"a":1,"e":"Yabancı anahtar (FK) kısıtı nedeniyle önce alt tablodaki satırlar, sonra üst tablodaki başlık kaydı silinmelidir."}
+];
+
+window.SLIDE_QUIZ = [
+  {"t":"ER Modeli","ctx":"<p><b>ER Uygulama 2 – Otomobil Firması:</b> Müşteriler <code>isim(ad, soyad)</code>, <code>tcno</code>, birden fazla <code>telefon</code> ve <code>adres(cadde, sokak, apartman)</code> bilgileriyle tanımlanır. Otomobiller <code>şaseNo</code> ile tanımlanır. Bir müşteri birden fazla otomobil satın alabilir, her otomobil sadece bir müşteriye satılır. Satın alma ilişkisi <code>sTarih</code> bilgisini tutar.</p>","q":"Bu ER modelinde telefon, sTarih ve Müşteri–Otomobil kardinalitesi için doğru eşleştirme hangisidir?","o":["telefon: kesikli oval, sTarih: varlık, ilişki: N–N","telefon: çift oval, sTarih: ilişki niteliği, ilişki: 1–N","telefon: altı çizili oval, sTarih: zayıf varlık, ilişki: 1–1","telefon: basit oval, sTarih: türetilmiş nitelik, ilişki: N–N"],"a":1,"e":"Birden fazla telefon → çok değerli nitelik (çift oval). Satın alma üzerindeki sTarih → ilişki niteliği. Bir müşteri çok otomobil, bir otomobil tek müşteri → 1–N."},
+  {"t":"ER Modeli","ctx":"<p><b>ER Uygulama 4 – Ev Kiralama:</b> Ev için <code>evYaşı</code> (yapılış tarihinden hesaplanan) tutulur. <i>\"Her ev bir kiracıya sahip olmayabilir ama her kiracı mutlaka bir ev kiralamıştır.\"</i></p>","q":"ER diyagramında evYaşı ve Kiracı tarafındaki katılım kısıtı nasıl gösterilir?","o":["evYaşı: kesikli oval, Kiracı–Kiralar çizgisi: çift/kalın çizgi (tam katılım)","evYaşı: çift oval, Kiracı–Kiralar çizgisi: kesikli çizgi","evYaşı: altı çizili oval, Kiracı–Kiralar çizgisi: tek çizgi","evYaşı: baklava, Kiracı–Kiralar çizgisi: çift dikdörtgen"],"a":0,"e":"Türetilmiş nitelik (evYaşı) kesikli ovalle; her kiracının mutlaka bir ev kiralamış olması (tam katılım) çift/kalın çizgiyle gösterilir."},
+  {"t":"ER Modeli","ctx":"<p><b>Üçlü İlişki – Doktor / Hasta / İlaç:</b> Bir doktor bir hastaya belirli bir tarihte ilaç yazdığında bu kayıt tutulur. Her doktor çok hastaya, her hasta çok doktordan, her ilaç çok hastaya yazılabilir.</p>","q":"Bu üçlü ilişki ilişkisel veri modelinde (tablo olarak) nasıl temsil edilir?","o":["Sadece Doktor tablosuna IlacKodu eklenir","Üç tablo tek tabloda birleştirilir","DoktorNo, HastaNo, IlacKodu yabancı anahtarlarını ve Tarih alanını içeren ayrı bir ilişki tablosu oluşturulur","Yalnızca Ilac tablosuna HastaNo eklenir"],"a":2,"e":"Üçlü ilişki, üç varlığın birincil anahtarlarına referans veren yabancı anahtarları (ve varsa Tarih gibi ilişki niteliklerini) içeren ayrı bir ilişki tablosuna dönüşür."},
+  {"t":"İlişkisel Cebir","ctx":"<table><thead><tr><th>Urun_kod</th><th>Urun_adi</th><th>Marka</th><th>Fiyat</th></tr></thead><tbody><tr><td>U001</td><td>Urun1</td><td>ABC</td><td>350</td></tr><tr><td>U002</td><td>Urun2</td><td>XYZ</td><td>750</td></tr><tr><td>U003</td><td>Urun1</td><td>XYZ</td><td>900</td></tr><tr><td>U004</td><td>Urun3</td><td>ABC</td><td>250</td></tr></tbody></table><pre><code>σ Marka='XYZ' ^ Fiyat>=250 (Ürün)</code></pre>","q":"Yukarıdaki ilişkisel cebir ifadesinin sonuç tablosunda hangi kayıtlar yer alır?","o":["U002 ve U003","Yalnızca U003","U001, U002 ve U003","Tüm satırlar (4 satır)"],"a":0,"e":"^ mantıksal VE operatörüdür. Markası XYZ olan ve fiyatı 250 veya üstü olan satırlar U002 (750) ve U003 (900) kayıtlarıdır."},
+  {"t":"İlişkisel Cebir","ctx":"<p><b>Ogrenci:</b> (1, Ali), (2, Ayşe), (3, Mehmet), (4, Zeynep)<br><b>Kayit (OgrNo, DersNo):</b> (1, D1), (1, D2), (2, D2), (3, D1)</p><pre><code>π Ad (Ogrenci) − π Ad (Ogrenci ⋈ Kayit)</code></pre>","q":"Verilen ilişkisel cebir ifadesinin sonucu nedir?","o":["Ali, Ayşe, Mehmet","Zeynep","Ali, Mehmet","Boş küme"],"a":1,"e":"Tüm öğrenci adlarından kayıtlı olan öğrencilerin adları çıkarılır; geriye hiçbir derse kayıtlı olmayan Zeynep kalır."},
+  {"t":"İlişkisel Cebir","ctx":"<p><b>Satislar (cari, urun):</b> (Cari1, Ürün1), (Cari2, Ürün2), (Cari1, Ürün3), (Cari2, Ürün1), (Cari1, Ürün2)<br><b>Urunler (urun):</b> Ürün1, Ürün2, Ürün3</p><pre><code>π cari, urun (Satislar) ÷ π urun (Urunler)</code></pre>","q":"Bölme işleminin sonuç tablosunda hangi cari(ler) yer alır?","o":["Cari1 ve Cari2","Yalnızca Cari2","Yalnızca Cari1","Hiçbiri"],"a":2,"e":"Ürün1, Ürün2 ve Ürün3'ün tamamını sadece Cari1 satın almıştır; Cari2 Ürün3'ü almadığı için elenir."},
+  {"t":"SQL Filtreleme","ctx":"<table><thead><tr><th>Aracno</th><th>Model</th><th>Marka</th><th>Fiyat</th></tr></thead><tbody><tr><td>1</td><td>2004</td><td>Fiat Marea</td><td>16.000</td></tr><tr><td>2</td><td>2000</td><td>Renault Megane</td><td>14.000</td></tr><tr><td>3</td><td>2007</td><td>Ford Focus</td><td>28.000</td></tr><tr><td>4</td><td>2005</td><td>Volkswagen Golf</td><td>26.000</td></tr><tr><td>5</td><td>1998</td><td>Opel Astra</td><td>9.000</td></tr></tbody></table><pre><code>SELECT aracno, marka FROM arac\nWHERE (marka LIKE 'Fiat%' OR marka LIKE 'Opel%') AND model > 2000;</code></pre>","q":"Oto galeri tablosunda yukarıdaki SQL sorgusu hangi satır(lar)ı döndürür?","o":["1 – Fiat Marea ve 5 – Opel Astra","1 – Fiat Marea, 3 – Ford Focus ve 5 – Opel Astra","Boş sonuç","Yalnızca 1 – Fiat Marea"],"a":3,"e":"Opel Astra 1998 model olduğu için model > 2000 şartını sağlamaz. Yalnızca 2004 model Fiat Marea döner."},
+  {"t":"SQL Aritmetik","ctx":"<table><thead><tr><th>adi</th><th>soyadi</th><th>maas</th></tr></thead><tbody><tr><td>AHMET</td><td>MURAT</td><td>1200</td></tr><tr><td>MEHMET</td><td>DURSUN</td><td>1400</td></tr><tr><td>TALİP</td><td>KARA</td><td>2500</td></tr></tbody></table><pre><code>SELECT adi, (maas * 25) / 100 + maas AS yeniMaas FROM personel;</code></pre>","q":"Sorgu sonucunda yeniMaas sütunundaki değerler sırasıyla kaçtır?","o":["1500, 1750, 3125","300, 350, 625","1225, 1425, 2525","1450, 1650, 2750"],"a":0,"e":"%25 zam: 1200+300=1500, 1400+350=1750, 2500+625=3125."},
+  {"t":"SQL Aggregate","ctx":"<table><thead><tr><th>Urun_kod</th><th>Marka</th><th>Fiyat</th></tr></thead><tbody><tr><td>U001</td><td>ABC</td><td>350</td></tr><tr><td>U002</td><td>XYZ</td><td>750</td></tr><tr><td>U003</td><td>XYZ</td><td>900</td></tr><tr><td>U004</td><td>ABC</td><td>250</td></tr></tbody></table><pre><code>SELECT COUNT(marka) AS toplam, COUNT(DISTINCT marka) AS tekil FROM urunler;</code></pre>","q":"Bu sorgunun döndüreceği toplam ve tekil değerleri sırasıyla hangisidir?","o":["2 ve 2","4 ve 2","4 ve 4","2 ve 4"],"a":1,"e":"COUNT(marka) dolu tüm satırları sayar (4); COUNT(DISTINCT marka) tekrar edenleri bir kez sayar (ABC, XYZ → 2)."},
+  {"t":"SQL LIKE","ctx":"<table><thead><tr><th>ad</th><th>soyad</th></tr></thead><tbody><tr><td>Ali</td><td>Murat</td></tr><tr><td>Mustafa</td><td>Kuş</td></tr><tr><td>Ayşe</td><td>Demir</td></tr></tbody></table><pre><code>SELECT ad, soyad FROM personel WHERE ad LIKE 'A__';</code></pre>","q":"Sorgu sonucunda hangi kayıt(lar) listelenir?","o":["Ali Murat ve Ayşe Demir","Yalnızca Ayşe Demir","Yalnızca Ali Murat","Hiçbiri"],"a":2,"e":"İki alt tire (__) tam 2 karakter temsil eder. 'A__' A ile başlayan 3 harfli adları getirir (Ali). Ayşe 4 harflidir."},
+  {"t":"GROUP BY & HAVING","ctx":"<table><thead><tr><th>musteri</th><th>borc</th><th>alacak</th></tr></thead><tbody><tr><td>Ali Murat</td><td>1900</td><td>800</td></tr><tr><td>Mustafa Kuş</td><td>2500</td><td>2100</td></tr><tr><td>Ayşe Demir</td><td>1400</td><td>200</td></tr><tr><td>Mustafa Kuş</td><td>1000</td><td>0</td></tr><tr><td>Ali Murat</td><td>900</td><td>0</td></tr><tr><td>Ayşe Demir</td><td>0</td><td>150</td></tr></tbody></table><pre><code>SELECT musteri, (SUM(borc) - SUM(alacak)) AS bakiye\nFROM musteri GROUP BY musteri\nHAVING (SUM(borc) - SUM(alacak)) > 1000;</code></pre>","q":"Sorgu sonucunda Ali Murat'ın bakiyesi kaç olarak gelir?","o":["1100","1400","2800","2000"],"a":3,"e":"Ali Murat toplam borç = 1900+900=2800, toplam alacak = 800 → bakiye = 2800 - 800 = 2000."},
+  {"t":"SQL JOIN","ctx":"<p><b>Bolumler:</b> (1, Bilgisayar), (2, Elektrik), (3, Tesisat)<br><b>Ogrenci:</b> (09001, Ahmet, 1), (09002, Büşra, 1), (09003, Fuat, 3)</p><pre><code>SELECT * FROM Bolumler blm\nLEFT OUTER JOIN Ogrenci ogr ON ogr.bolum_id = blm.bolum_id;</code></pre>","q":"Sonuç tablosu kaç satır içerir ve hangi bölümün öğrenci alanları NULL olur?","o":["4 satır; 2 – Elektrik satırında öğrenci sütunları NULL olur","3 satır; hiçbirinde NULL olmaz","4 satır; 3 – Tesisat satırında öğrenci sütunları NULL olur","9 satır; tüm bölümler tekrar eder"],"a":0,"e":"LEFT JOIN sol tablodaki (Bolumler) tüm satırları korur. Elektrik bölümünde öğrenci olmadığı için 4. satır NULL ile gelir."},
+  {"t":"SQL Alt Sorgu","ctx":"<p><b>ögrenci:</b> ogrencino, isim, yaş, ortalama<br><b>dersler:</b> ogrencino, derskodu, derskredi, dersnotu (en yüksek dersnotu = 94, Eymen)</p>","q":"En yüksek ders notunu alan öğrencinin ismini getiren doğru iç içe alt sorgu hangisidir?","o":["SELECT isim FROM ogrenci WHERE dersnotu = MAX(dersnotu);","SELECT isim FROM ogrenci WHERE ogrencino = (SELECT ogrencino FROM dersler WHERE dersnotu = (SELECT MAX(dersnotu) FROM dersler));","SELECT isim FROM dersler ORDER BY dersnotu LIMIT 1;","SELECT isim FROM ogrenci WHERE ogrencino IN (SELECT dersnotu FROM dersler GROUP BY dersnotu);"],"a":1,"e":"Önce en içteki sorgu MAX(dersnotu) değerini (94) bulur, orta sorgu o notun ogrencino'sunu döndürür, dış sorgu ismi alır."},
+  {"t":"SQL Alt Sorgu","ctx":"<table><thead><tr><th>ad</th><th>gorev</th><th>maas</th></tr></thead><tbody><tr><td>Ali Murat</td><td>Teknisyen</td><td>1200</td></tr><tr><td>Mustafa Kuş</td><td>Teknisyen</td><td>1400</td></tr><tr><td>Ayşe Demir</td><td>Hizmetli</td><td>900</td></tr><tr><td>Fuat Çakır</td><td>Mühendis</td><td>2100</td></tr><tr><td>Dursun Aydın</td><td>Mühendis</td><td>1000</td></tr><tr><td>Mete Cuma</td><td>Hizmetli</td><td>800</td></tr></tbody></table>","q":"Kendi görev unvanının ortalama maaşından yüksek maaş alan personeller kimlerdir?","o":["Ali Murat, Mete Cuma, Dursun Aydın","Yalnızca Fuat Çakır","Mustafa Kuş, Ayşe Demir, Fuat Çakır","Mustafa Kuş ve Fuat Çakır"],"a":2,"e":"Ortalamalar: Teknisyen=1300 (Mustafa 1400 > 1300), Hizmetli=850 (Ayşe 900 > 850), Mühendis=1550 (Fuat 2100 > 1550)."},
+  {"t":"Trigger & Yordam","ctx":"<pre><code>CREATE OR REPLACE FUNCTION update_timestamp()\nRETURNS TRIGGER AS $\nBEGIN\n  /* ??? */\nEND;\n$ LANGUAGE plpgsql;</code></pre><p>Amaç: <code>users</code> tablosunda bir satır güncellendiğinde <code>updated_at</code> sütununun otomatik dolması (<code>BEFORE UPDATE</code>).</p>","q":"Trigger fonksiyonunun gövdesinde (/* ??? */) hangi ifadeler yer almalıdır?","o":["UPDATE users SET updated_at = NOW();","DROP TRIGGER update_timestamp; RETURN OLD;","COMMIT; RETURN NULL;","NEW.updated_at := CURRENT_TIMESTAMP; RETURN NEW;"],"a":3,"e":"PostgreSQL BEFORE UPDATE trigger fonksiyonunda değiştirilen satırın yeni değeri NEW üzerinden ayarlanır ve RETURN NEW ile döndürülür."}
+];
+</script>
+<script src="app.js"></script>
+</body>
+</html>

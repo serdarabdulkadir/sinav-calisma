@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+<title>Sistem Analizi ve Tasarımı – Sınav Çalışması</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-course="sistem" class="mode-sifir">
+<div id="readProgress" aria-hidden="true"></div>
+<header class="top">
+  <nav aria-label="Sayfalar">
+    <a href="index.html">Ana Sayfa</a>
+    <a href="vtys.html">Veri Tabanı</a>
+    <a href="sistem.html" class="active">Sistem Analizi</a>
+  </nav>
+  <span class="spacer"></span>
+  <div class="header-actions">
+    <div class="mode-seg" role="group" aria-label="Anlatım düzeyi">
+      <button type="button" data-mode-btn="sifir" aria-pressed="true">Sıfırdan</button>
+      <button type="button" data-mode-btn="tekrar" aria-pressed="false">Hızlı Tekrar</button>
+    </div>
+    <button type="button" id="themeToggle" class="icon-btn" aria-label="Temayı değiştir" title="Temayı değiştir">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="toc" id="toc"></aside>
+<main>
+
+<!-- ===================================================== SIFIRDAN MODU ===================================================== -->
+<div class="only-sifir">
+<div class="mode-banner"><b>Sıfırdan Modu</b> Hiç bilmediğini varsayarak, günlük hayat örnekleri ve şemalarla anlatıyorum. Soldan konuları takip edip bitirdiklerini işaretle. Ortalama bilgin varsa sağ üstten <b>Hızlı Tekrar</b>'a geç.</div>
+
+<section class="topic" id="s-giris" data-title="1. Sistem ve Bilgi Sistemi">
+<h2>1. Sistem ve Bilgi Sistemi Temelleri</h2>
+<p class="lead">Sınavda genellikle bir günlük hayat örneği (kafeterya, hastane) verip öğelerini bulmanı veya veri–bilgi ayrımını sorar.</p>
+<p><b>Sistem:</b> Belirli bir amaca ulaşmak için birlikte çalışan ve birbiriyle etkileşen bileşenler bütünü. Temel amacı <b>girdileri işleyerek çıktıya dönüştürmektir</b>.</p>
+<figure class="diagram">
+<svg viewBox="0 0 680 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sistemin 4 temel öğesi ve geri bildirim döngüsü">
+  <defs><marker id="s-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="currentColor"/></marker></defs>
+  <rect x="30" y="24" width="150" height="54" rx="3" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.2"/>
+  <text x="105" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">1. Girdi (Input)</text>
+  <text x="105" y="65" text-anchor="middle" font-size="11" fill="var(--muted)">veri, sipariş, malzeme</text>
+  <line x1="180" y1="51" x2="255" y2="51" stroke="currentColor" stroke-width="1.2" marker-end="url(#s-arr)"/>
+  <rect x="257" y="24" width="166" height="54" rx="3" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.7"/>
+  <text x="340" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--acc)">2. Süreç (Process)</text>
+  <text x="340" y="65" text-anchor="middle" font-size="11" fill="var(--muted)">işleme, hesaplama, analiz</text>
+  <line x1="423" y1="51" x2="498" y2="51" stroke="currentColor" stroke-width="1.2" marker-end="url(#s-arr)"/>
+  <rect x="500" y="24" width="150" height="54" rx="3" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.2"/>
+  <text x="575" y="48" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">3. Çıktı (Output)</text>
+  <text x="575" y="65" text-anchor="middle" font-size="11" fill="var(--muted)">rapor, fatura, reçete</text>
+  <path d="M575,78 L575,118 L105,118 L105,81" fill="none" stroke="var(--acc)" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#s-arr)"/>
+  <rect x="220" y="102" width="240" height="30" rx="3" fill="var(--surface)" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="340" y="121" text-anchor="middle" font-size="12" font-weight="600" fill="var(--acc)">4. Geri Bildirim (memnuniyet, şikâyet)</text>
+</svg>
+<figcaption>Şekil 1: Sistemin dört temel öğesi. Geri bildirim, çıktıyı izleyerek girdiyi ve süreci düzeltmeyi sağlar.</figcaption>
+</figure>
+<h3>Sistemin 4 Temel Öğesi</h3>
+<table>
+<tr><th>Öğe</th><th>Ne demek?</th><th>Hastane Örneği</th><th>Kafeterya Örneği</th></tr>
+<tr><td><b>1. Girdi (Input)</b></td><td>Sisteme giren veri veya materyal</td><td>Hasta bilgisi, müşteri siparişi</td><td>Sipariş, ham maddeler (çay/kahve), personel, ödeme</td></tr>
+<tr><td><b>2. Süreç (Process)</b></td><td>Girdilerin işlendiği aşama</td><td>Muayene, hesaplama, analiz</td><td>Siparişin alınması, yemeğin hazırlanması, servis, ödeme</td></tr>
+<tr><td><b>3. Çıktı (Output)</b></td><td>Süreç sonunda elde edilen sonuç</td><td>Reçete, fatura, rapor</td><td>Hazırlanmış yemek/içecek, fiş/fatura, hizmet deneyimi</td></tr>
+<tr><td><b>4. Geri Bildirim (Feedback)</b></td><td>Performansı değerlendiren bilgi</td><td>Kontrol muayenesi, memnuniyet</td><td>Müşteri memnuniyeti, şikâyetler, satış raporları, tekrar gelen müşteri</td></tr>
+</table>
+<h3>Bilgi Sistemi ve 5 Bileşeni</h3>
+<p><b>Bilgi Sistemi:</b> İşletme ihtiyaçlarını karşılamak için veri toplayan, işleyen ve dağıtan entegre yapı. <b>5 bileşeni:</b></p>
+<ol>
+<li><b>Donanım:</b> Sunucular, bilgisayarlar, terminaller, çevre birimleri.</li>
+<li><b>Yazılım:</b> Veri işleme programları, iş kuralları ve algoritmalar.</li>
+<li><b>Veri Kaynağı:</b> İlişkisel veritabanları ve kurumsal bilgi tabanları.</li>
+<li><b>Ağ Yapısı:</b> LAN, WAN ve iletişim protokolleri.</li>
+<li><b>İnsan Kaynağı:</b> Sistem sahipleri, son kullanıcılar ve teknik uzmanlar.</li>
+</ol>
+<h3>Hastane Bilgi Yönetim Sistemi (HBYS) Modülleri</h3>
+<p>Hastanenin idari ve tıbbi bilgilerini yönetir: <b>Randevu &amp; Hasta Kabul</b> (poliklinik, taburcu) · <b>Laboratuvar &amp; Radyoloji</b> (tahlil, röntgen) · <b>Eczane &amp; Malzeme</b> (ilaç stok, kritik envanter) · <b>Finans &amp; SGK Entegrasyonu</b> (fatura, geri ödeme, muhasebe).</p>
+<h3>Sistem Türleri &amp; Veri–Bilgi Farkı</h3>
+<div class="grid2">
+  <div class="mini"><h4>Açık vs Kapalı Sistem</h4><b>Açık:</b> Çevresiyle etkileşir (üniversite, hastane).<br><b>Kapalı:</b> Çevreyle etkileşimi yoktur (saat mekanizması).</div>
+  <div class="mini"><h4>Fiziksel vs Soyut Sistem</h4><b>Fiziksel:</b> Somut yapılar (bilgisayar, makine).<br><b>Soyut:</b> Kavramsal yapılar (eğitim sistemi).</div>
+</div>
+<div class="box exam"><b>Veri – Bilgi Farkı (klasik soru!)</b><b>Veri (ham gerçek):</b> <code>"Ali – 50 – Vize"</code><br><b>Bilgi (işlenmiş, anlamlı):</b> <code>"Ali vizeden 50 aldı ve dersi geçme riski var."</code></div>
+<details class="check"><summary>Mini soru: Bir kafeteryada "müşteri şikâyetleri" hangi sistem öğesidir?</summary><div class="ans">Geri bildirim (Feedback). Sistemin performansını değerlendirmek için kullanılır.</div></details>
+</section>
+
+<section class="topic" id="s-bs" data-title="2. Bilgi Sistemleri, Paydaşlar, Analist">
+<h2>2. Bilgi Sistemleri Sınıflandırması, Paydaşlar ve Sistem Analisti</h2>
+<h3>Bilgi Sistemlerinin 6 İşlevsel Türü</h3>
+<table>
+<tr><th>Kısaltma</th><th>Adı</th><th>Düzeyi / Tipi</th><th>Ne yapar?</th></tr>
+<tr><td><b>KİS</b></td><td>Kayıt İşleme Sistemi</td><td>Operasyonel</td><td>Sipariş, fatura, günlük muhasebe gibi temel kayıtları tutar.</td></tr>
+<tr><td><b>OOS</b></td><td>Ofis Otomasyon Sistemi</td><td>Destek</td><td>Belge hazırlama, e-posta ve iletişim araçlarıyla günlük ofis işlerini destekler.</td></tr>
+<tr><td><b>YBS</b></td><td>Yönetim Bilgi Sistemi</td><td>Taktiksel</td><td>Operasyonel verileri özetleyerek yöneticilere <b>periyodik kontrol raporları</b> sunar.</td></tr>
+<tr><td><b>KDS</b></td><td>Karar Destek Sistemi</td><td>Stratejik</td><td>Alternatif senaryolar ve simülasyonlar sunar; <b>son karar insana aittir</b>.</td></tr>
+<tr><td><b>US</b></td><td>Uzman Sistemler</td><td>Yapay Zeka</td><td>Uzman insan bilgisini taklit eder; bilgi tabanı + çıkarım motoruyla <b>doğrudan hüküm/çözüm üretir</b>.</td></tr>
+<tr><td><b>GKDS</b></td><td>Grup Karar Destek Sistemi</td><td>Kolektif</td><td>Beyin fırtınası ve anketlerle çoklu ekiplerin ortak karar almasını sağlar.</td></tr>
+</table>
+<div class="box warn"><b>Kritik Fark: KDS vs Uzman Sistem (US) – ÇOK SORULUR!</b>Doktor örneğini hatırla:<br><b>KDS:</b> Doktorun önüne olası teşhisleri <b>seçenek</b> olarak koyar. İnisiyatif ve nihai karar <b>doktordadır</b>.<br><b>Uzman Sistem (US):</b> Bilgi tabanı + sonuç çıkarma motoru + arayüz içerir. Girdilere bakarak en iyi çözümü <b>doğrudan kendisi belirler</b> ve reçete yazar.</div>
+<h3>Bilgi Sisteminin 5 Temel Paydaşı</h3>
+<table>
+<tr><th>Paydaş</th><th>Kimdir / Ne ile ilgilenir?</th></tr>
+<tr><td><b>Sistem Sahipleri</b></td><td>Üst yönetim. Sistemin <b>maliyeti ve kârlılığıyla</b> ilgilenir.</td></tr>
+<tr><td><b>Kullanıcılar</b></td><td>Dahili personel ve harici (müşteri, tedarikçi). <b>Kullanım kolaylığına</b> bakar.</td></tr>
+<tr><td><b>Tasarımcılar</b></td><td>VT yöneticisi, ağ mimarı, arayüz uzmanları gibi teknik mimarlar.</td></tr>
+<tr><td><b>Kurucular</b></td><td>Yazılım programcıları ve sistem entegratörleri. <b>Kodlama ve kurulumu</b> yapar.</td></tr>
+<tr><td><b>Sistem Analisti</b></td><td>Teknik dünya ile iş dünyası arasındaki iletişim boşluğunu dolduran <b>köprü</b>.</td></tr>
+</table>
+<p><i>Not: Bir kişi birden fazla paydaş rolü üstlenebilir (ör. analist aynı zamanda proje yöneticisi olabilir).</i></p>
+<h3>Sistem Analizi ve Analistin 3 Temel Rolü</h3>
+<p><b>Sistem Analizi neden yapılır?</b> Mevcut sistemi inceleyip sorunları tespit etmek ve daha iyi sistem tasarlamak için: hataları azaltmak, verimliliği artırmak, maliyeti düşürmek, kullanıcı ihtiyaçlarını belirlemek, yeni yazılıma temel oluşturmak. (Örn: üniversite yemek kartı sistemi sık hata veriyorsa analist inceler, kullanıcılarla görüşür, sorunu bulur, çözüm önerir, yeni sistemi tasarlar.)</p>
+<div class="grid3">
+  <div class="mini"><h4>1. Danışman Rolü</h4>Dışarıdan <b>bağımsız ve objektif</b> bakış getirir; sorunları bulup çözüm önerir.</div>
+  <div class="mini"><h4>2. Destekleyici Uzman</h4>İç birimlere <b>teknoloji rehberliği</b> yapar; küçük uyarlama ve donanım/yazılım seçiminde kaynak kişidir.</div>
+  <div class="mini"><h4>3. Değişim Ajanı (Kritik!)</h4><b>En sorumlu roldür.</b> Değişimi başlatan katalizördür; süreç planını hazırlar ve personeli adapte eder.</div>
+</div>
+<h3>Analistin 4 Yetkinliği &amp; Etik</h3>
+<p><b>Teknik &amp; Yazılım</b> (programlama, güncel BT) · <b>İş &amp; Süreç Bilgisi</b> (muhasebe, finans, lojistik) · <b>Problem Çözme</b> (parçalara ayırma, kök neden analizi) · <b>İletişim &amp; Etik</b> (sunum, empati; ticari sırlara, gizliliğe ve fikri mülkiyete saygı).</p>
+<h3>Çevresel Dinamikler (İtici Faktörler)</h3>
+<div class="grid2">
+  <div class="mini"><h4>Ticari Eğilimler</h4>Küresel ekonomi (çoklu dil/para) · E-ticaret/E-iş (<b>B2B, B2C</b>) · Güvenlik ve gizlilik · <b>BPR</b> (İş süreçlerinin yeniden tasarımı – bürokrasiyi eleme).</div>
+  <div class="mini"><h4>Teknolojik Faktörler</h4>Ağ ve İnternet (HTML5, XML, API) · Mobil teknolojiler · Nesne teknolojileri (OOP) · İş birlikçi araçlar ve iş akışı sistemleri.</div>
+</div>
+<h3>Kurumsal Uygulamalar &amp; EAI</h3>
+<ul>
+<li><b>ERP (Kurumsal Kaynak Planlaması):</b> Finans, İK ve üretimi <b>tek merkezi veritabanında</b> toplar.</li>
+<li><b>SCM (Tedarik Zinciri Yönetimi):</b> Hammadde tedarikçisinden bayilere ürün akışını koordine eder.</li>
+<li><b>CRM (Müşteri İlişkileri Yönetimi):</b> Müşteri sadakatini artırmak ve satış kanallarını yönetmek.</li>
+<li><b>EAI (Kurumsal Uygulama Entegrasyonu):</b> Farklı dönemlerde alınan/yazılan yazılımların <b>şeffaf veri paylaşımını</b> sağlar.</li>
+</ul>
+<details class="check"><summary>Mini soru: Finans, İK ve üretimi tek merkezi veritabanında toplayan kurumsal uygulama hangisi?</summary><div class="ans">ERP (Kurumsal Kaynak Planlaması).</div></details>
+</section>
+
+<section class="topic" id="s-sdlc" data-title="3. SDLC (Yaşam Döngüsü)">
+<h2>3. SDLC – Sistem Geliştirme Yaşam Döngüsü (SGYD)</h2>
+<p class="lead">Bir bilgi sisteminin fikirden kullanıma ve bakıma kadar geçtiği tüm aşamalardır. İki ders notunda biri 6 fazlı (Kodlama &amp; Test birleşik), diğeri 7 aşamalı verilmiştir.</p>
+<table>
+<tr><th>#</th><th>Aşama</th><th>Ana Soru / Amaç</th><th>Yapılan İşlemler</th></tr>
+<tr><td>1</td><td><b>Planlama</b> (Kapsam &amp; Planlama)</td><td>Problem ne, neden yapılacak, zaman ve maliyet uygun mu?</td><td>Problemin tanımı, hedeflerin netleştirilmesi, fizibilite</td></tr>
+<tr><td>2</td><td><b>Analiz</b> (Gereksinim Analizi)</td><td>Mevcut sistem nasıl, kullanıcı ne istiyor?</td><td>Gözlem, görüşme, anket, doküman inceleme, VAD ve veri sözlüğü</td></tr>
+<tr><td>3</td><td><b>Tasarım</b></td><td>Yeni sistem nasıl görünecek ve çalışacak?</td><td>Ekran (arayüz) tasarımları, mantıksal/fiziksel VT yapısı, girdi/çıktı, iş akışları</td></tr>
+<tr><td>4</td><td><b>Geliştirme (Kodlama)</b></td><td>Tasarımı yazılıma çevir</td><td>Kod yazma, veritabanı oluşturma, arayüz geliştirme</td></tr>
+<tr><td>5</td><td><b>Test</b></td><td>Doğru çalışıyor mu?</td><td>Hataları bulma, eksikleri görme, beklenti kontrolü</td></tr>
+<tr><td>6</td><td><b>Uygulama</b> (Kurulum &amp; Dağıtım)</td><td>Gerçek ortamda kullanıma al</td><td>Kurulum, <b>kullanıcı eğitimi</b>, eski sistemden yeni sisteme geçiş</td></tr>
+<tr><td>7</td><td><b>Bakım</b> (Operasyon &amp; Bakım)</td><td>Kullanım sonrası düzeltme ve güncelleme</td><td>Hataları gidermek, güncel tutmak, yeni ihtiyaçlara cevap vermek</td></tr>
+</table>
+<div class="box exam"><b>Bakım hakkında altın bilgi</b>Bakım aşaması <b>tüm proje zamanının %60'ına ulaşabilir</b>. İki sebebi: 1) Yazılım hatalarının (bugs) giderilmesi, 2) Değişen işletme ve teknoloji ihtiyaçlarının karşılanması.</div>
+<details class="check"><summary>Hocanın örneği: "Kullanıcılarla görüşme", "Hataların düzeltilmesi", "Ekran tasarımları" hangi aşamalardır?</summary><div class="ans">Görüşme = <b>Analiz</b> · Hataların düzeltilmesi (canlıya çıktıktan sonra) = <b>Bakım</b> · Ekran tasarımları = <b>Tasarım</b> · Kodlama = <b>Geliştirme</b> · Gerçek ortamda kullanım = <b>Uygulama</b> · Projenin neden yapılacağı = <b>Planlama</b>.</div></details>
+</section>
+
+<section class="topic" id="s-fizibilite" data-title="4. Fizibilite Analizi">
+<h2>4. Fizibilite Analizi (5 Tür + Çözümlü Senaryolar)</h2>
+<p>Bir projeye başlamadan önce "yapılabilir mi, mantıklı mı?" sorusuna 5 açıdan bakarız:</p>
+<table>
+<tr><th>Tür</th><th>Sorduğu Soru</th><th>Neye Bakılır?</th></tr>
+<tr><td><b>1. Teknik</b></td><td>Teknik olarak yapılabilir mi?</td><td>Altyapı (internet vb.), teknoloji yaygınlığı, ekip/dış firma ihtiyacı</td></tr>
+<tr><td><b>2. Ekonomik</b></td><td>Kendini amorti eder mi, kârlı mı?</td><td><b>Geri dönüş süresi = Toplam Maliyet / Yıllık Gelir (veya Fayda)</b></td></tr>
+<tr><td><b>3. Operasyonel</b></td><td>Günlük işleyişe uyar mı, kullanılır mı?</td><td>Personel yeterliliği, eğitim, kurye/iş süreci uygunluğu</td></tr>
+<tr><td><b>4. Zaman</b></td><td>Hedef sürede biter mi?</td><td>Gerekli süre (geliştirme + test) ≤ hedef süre mi?</td></tr>
+<tr><td><b>5. Yasal</b></td><td>Hukuki şartları sağlar mı?</td><td><b>KVKK</b> aydınlatma metni, çocuk verisinde <b>veli izni</b>, kart için lisanslı ödeme kuruluşu</td></tr>
+</table>
+<div class="grid2">
+<div class="mini">
+<h4>Örnek 1: Market Online Sipariş Sistemi</h4>
+<p>Ekip yok (dış firma) · Maliyet: 150.000 + 30.000 + 20.000 = <b>200.000 TL</b> · Yıllık gelir: <b>120.000 TL</b> · Süre: 3 ay geliştirme + 1 ay test = <b>4 ay</b> (hedef <b>3 ay</b>) · Kurye yok · Kart ödemesi.</p>
+<ul>
+<li>Teknik: <b>Uygun</b> (dış firmayla)</li>
+<li>Ekonomik: <b>Uygun</b> (200.000 / 120.000 ≈ <b>1,7 yıl</b>)</li>
+<li>Operasyonel: <b>Şartlı uygun</b> (kurye alınmalı/anlaşılmalı)</li>
+<li>Zaman: <b>Uygun değil</b> (4 ay &gt; 3 ay; 1 ay açık)</li>
+<li>Yasal: <b>Uygun (şartlarla)</b> (lisanslı ödeme + kart saklanmaz + KVKK)</li>
+</ul>
+<p><b>Karar:</b> Süre 4 aya çıkarılır ve kurye sorunu çözülürse onaylanabilir.</p>
+</div>
+<div class="mini">
+<h4>Örnek 2: Köy Okulu Bulut Ders Sistemi</h4>
+<p>Köyde <b>internet yok</b> · Maliyet: 100.000 + 20.000 = <b>120.000 TL</b> · Yıllık fayda: <b>30.000 TL</b> · Kurulum: <b>2 ay</b> (hedef <b>6 ay</b>) · Çocuk verisi.</p>
+<ul>
+<li>Teknik: <b>Uygun değil</b> (internet altyapısı yok)</li>
+<li>Ekonomik: <b>Uygun değil / zayıf</b> (120.000 / 30.000 = <b>4 yıl</b>)</li>
+<li>Operasyonel: <b>Uygun değil</b> (internet olmadan kullanılamaz)</li>
+<li>Zaman: <b>Uygun</b> (2 ay ≤ 6 ay)</li>
+<li>Yasal: <b>Uygun</b> (veli izni + KVKK)</li>
+</ul>
+<p><b>Karar:</b> Bu haliyle <b>reddedilir</b>. Önce internet veya çevrimdışı çözüm gerekir.</p>
+</div>
+</div>
+<details class="check"><summary>Kendini dene: Geliştirme 4 ay, test 2 ay süren bir projenin hedefi 5 ay ise hangi fizibilite olumsuz olur?</summary><div class="ans"><b>Zaman fizibilitesi.</b> Toplam süre 6 ay &gt; hedef 5 ay olduğu için 1 aylık açık vardır.</div></details>
+</section>
+
+<section class="topic" id="s-gereksinim" data-title="5. Sistem Gereksinimleri">
+<h2>5. Sistem Gereksinimlerinin Belirlenmesi</h2>
+<p class="lead">Tecrübesiz analistin en sık yaptığı hata: problemi görünce hemen çözüm aramak. Analist önce <b>NE?</b> (hangi işlevler), sonra <b>NASIL?</b> (teknik çözüm) diye sormalıdır.</p>
+<p><b>Gereksinim:</b> Bilgi sisteminden beklenen işler ile sahip olması gereken özellik ve niteliklerdir. Örnek: Kayıt sistemi hızlı ve hatasız çalışıyor ama zorunlu "danışman onayı" adımı yok → teknik olarak iyi, gereksinim olarak eksik.</p>
+<h3>İşlevsel vs İşlevsel Olmayan Gereksinim</h3>
+<div class="grid2">
+  <div class="mini"><h4>İşlevsel (Sistem NE yapar?)</h4><ul><li>Hastalar boş saatleri görüp randevu alabilmeli.</li><li>Doktorlar tahlil ve röntgenleri görebilmeli.</li><li>Reçeteler eczanede görülebilmeli.</li></ul></div>
+  <div class="mini"><h4>İşlevsel Olmayan (NE KADAR İYİ yapar?)</h4><ul><li>Hafta içi 8:00–17:00 çalışmalı.</li><li>Dâhilî kullanıcılar kartla girmeli.</li><li>Günlük arıza 5 dakikayı geçmemeli.</li><li>Aynı anda 250 öğrenci kayıt yapabilmeli (performans).</li></ul></div>
+</div>
+<h3>6 Gereksinim Sınıfı (Whitten &amp; Bentley, 2007)</h3>
+<table>
+<tr><th>Sınıf</th><th>Neyi temsil eder?</th><th>Hastane Örneği</th></tr>
+<tr><td><b>Performans</b></td><td>Hız ve tepki zamanı</td><td>Randevu sorgusu en geç 3 saniyede sonuçlanmalı</td></tr>
+<tr><td><b>Bilgi</b></td><td>İçerik, doğruluk, biçim, arayüz</td><td>Reçetede TC no, ilaç, doz, tarih olmalı; lab ile veri alışverişi</td></tr>
+<tr><td><b>Ekonomi</b></td><td>Maliyet azaltma, bütçe/zaman kısıtı</td><td>Bütçe ve 12 ay içinde tamamlanmalı; kâğıt maliyeti azalmalı</td></tr>
+<tr><td><b>Kontrol ve Güvenlik</b></td><td>Erişim, gizlilik, yedekleme</td><td>Hasta kayıtlarına yalnız yetkili erişmeli; günlük yedek alınmalı</td></tr>
+<tr><td><b>Etkinlik</b></td><td>En az kayıpla çıktı üretme</td><td>Aynı hasta bilgisi bir kez girilmeli, tekrar girilmemeli</td></tr>
+<tr><td><b>Servis</b></td><td>Güvenilirlik, esneklik, eğitim, belge</td><td>Doktor, hemşire ve sekreter için eğitim ve kılavuz hazırlanmalı</td></tr>
+</table>
+<h3>Hata Düzeltme Maliyeti (Ne kadar geç bulunursa o kadar pahalı!)</h3>
+<p>Gereksinimler: <b>1×</b> → Tasarım: <b>3–6×</b> → Kodlama: <b>10×</b> → Geliştirme/Test: <b>15–40×</b> → Kabul testleri: <b>30–70×</b> → Operasyon ve bakım: <b>40–1000×</b>. (Gereksinimde 1.000 TL olan hata bakımda 40.000–1.000.000 TL olabilir.)</p>
+<h3>7 Kalite Ölçütü</h3>
+<table>
+<tr><th>Ölçüt</th><th>Anlamı</th><th>Kötü → Düzeltilmiş Örnek</th></tr>
+<tr><td><b>Tutarlılık</b></td><td>Çelişkili/belirsiz olmamalı</td><td>"İptal edilebilir" &amp; "edilemez" → "24 saat öncesine kadar iptal edilebilir"</td></tr>
+<tr><td><b>Tamlık</b></td><td>Tüm girdi ve tepkileri tanımlamalı</td><td>"Hasta kaydedilir" → "Kimlik, iletişim, sigorta girilir; eksikse uyarı verir"</td></tr>
+<tr><td><b>Gerçeklenebilirlik</b></td><td>Mevcut kaynaklarla yapılabilmeli</td><td>"Sistem hiç arızalanmasın" → "Günlük arıza 5 dakikayı aşmasın"</td></tr>
+<tr><td><b>Gereklilik</b></td><td>Gerçek ihtiyacı karşılamalı</td><td>"Animasyonlu logo olsun" → gereksiz, çıkarılır</td></tr>
+<tr><td><b>Doğruluk</b></td><td>Doğru ifade edilmeli</td><td>–</td></tr>
+<tr><td><b>Takip edilebilirlik</b></td><td>Sistem fonksiyonlarına doğrudan karşılık gelmeli</td><td>–</td></tr>
+<tr><td><b>Onaylanabilirlik</b></td><td>Testlerde gözlemlenebilmeli</td><td>"Çok hızlı olsun" → "Liste 3 saniyede açılsın"</td></tr>
+</table>
+<h3>4 Adımlı Gereksinim Belirleme Süreci &amp; Balık Kılçığı</h3>
+<ol>
+<li><b>Problemi belirleme ve analiz:</b> Gerçek problem ve nedenleri (belirtiyi değil hastalığı bul!). Doktor benzetmesi: ateş belirtidir, kulak iltihabı teşhistir.</li>
+<li><b>Gereksinimlerin tanımlanması:</b> Gerçek bulma teknikleriyle bilgi toplanır.</li>
+<li><b>Analiz ve belgelendirme:</b> Taslak (kullanım durumu cümleleri) → çelişki çözme → resmî belge/sözleşme (4 bölüm: işlevsel, işlevsel olmayan, kısıtlar, arayüzler).</li>
+<li><b>Gereksinimlerin yönetimi:</b> Projede gereksinimlerin <b>%50'den fazlası</b> değişebilir. Süreç: <b>Talep → Değerlendirme (etki/maliyet/süre) → Karar → Güncelleme</b>.</li>
+</ol>
+<p><b>Balık Kılçığı (Ishikawa) Diyagramı:</b> Fikir babası Japonya'dan <b>Kaoru Ishikawa</b>. Sağ başta (balık kafası) problem yazılır. 3–6 ana kılçık: <b>Malzeme, Makine, İnsan gücü, Metot, Çevre</b> (yer, süreç, politika da olabilir). Örn: "Hastanede bekleme süresi uzun" → eski bilgisayar (makine), eksik form (malzeme), yetersiz sekreter (insan gücü), ayrı yapılan işlemler (metot), yoğun telefon hattı (çevre).</p>
+<figure class="diagram">
+<svg viewBox="0 0 680 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Balık kılçığı (Ishikawa) kök neden diyagramı">
+  <line x1="36" y1="110" x2="500" y2="110" stroke="currentColor" stroke-width="1.4"/>
+  <polygon points="500,110 490,104 490,116" fill="currentColor"/>
+  <rect x="504" y="80" width="160" height="60" rx="3" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/>
+  <text x="584" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--bad)">PROBLEM</text>
+  <text x="584" y="124" text-anchor="middle" font-size="11.5" fill="currentColor">Bekleme süresi uzun</text>
+  <!-- Üst kılçıklar -->
+  <line x1="150" y1="110" x2="90" y2="38" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="90" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">Malzeme</text>
+  <text x="128" y="62" font-size="10.5" fill="var(--muted)">eksik form</text>
+  <line x1="295" y1="110" x2="235" y2="38" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="235" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">Makine</text>
+  <text x="274" y="62" font-size="10.5" fill="var(--muted)">eski bilgisayar / ağ</text>
+  <line x1="440" y1="110" x2="380" y2="38" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="380" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">İnsan Gücü</text>
+  <text x="418" y="62" font-size="10.5" fill="var(--muted)">az sekreter</text>
+  <!-- Alt kılçıklar -->
+  <line x1="215" y1="110" x2="155" y2="182" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="155" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">Metot</text>
+  <text x="194" y="162" font-size="10.5" fill="var(--muted)">ayrı kayıt işlemi</text>
+  <line x1="380" y1="110" x2="320" y2="182" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="320" y="199" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">Çevre</text>
+  <text x="358" y="162" font-size="10.5" fill="var(--muted)">yoğun telefon hattı</text>
+</svg>
+<figcaption>Şekil 2: Kaoru Ishikawa'nın Balık Kılçığı diyagramı (Hastane randevu bekleme örneği).</figcaption>
+</figure>
+<details class="check"><summary>Kendini dene: "Aynı anda 250 öğrenci kayıt yapabilmeli" işlevsel mi işlevsel olmayan gereksinim midir?</summary><div class="ans"><b>İşlevsel olmayan</b> gereksinim (performans). Bir işlevi değil, sistemin o işi <i>ne kadar iyi / hızlı</i> yapacağını tanımlar.</div></details>
+</section>
+
+<section class="topic" id="s-teknik" data-title="6. Gerçekleri Bulma Teknikleri">
+<h2>6. Gerçekleri Bulma (Bilgi Toplama) Teknikleri (7 Teknik)</h2>
+<table>
+<tr><th>Teknik</th><th>Ne zaman kullanılır?</th><th>Hastane Örneği</th></tr>
+<tr><td><b>1. Belge/Form İnceleme</b></td><td>İşletmeyi ve geçmişi anlamak (<b>örnekleme</b> ile bir kısmı seçilir)</td><td>2.400 şikâyet formundan rastgele 120'sini incelemek</td></tr>
+<tr><td><b>2. Araştırma &amp; Ziyaret</b></td><td>Benzer sorun başka yerde çözülmüşse</td><td>Komşu ilin hastanesini gezmek (15 dk randevu dilimi)</td></tr>
+<tr><td><b>3. Gözlem</b></td><td>Şüpheli veriyi doğrulamak, kullanıcı işini tarif edemiyorsa</td><td>Sakin ve yoğun saatte izin alıp sessizce hemşireyi izlemek</td></tr>
+<tr><td><b>4. Anket</b></td><td><b>Çok kişiden</b> hızlı ve ucuz veri toplamak</td><td>500 hastaya e-posta memnuniyet anketi</td></tr>
+<tr><td><b>5. Mülakat</b></td><td><b>En önemli ve en sık</b> başvurulan teknik; derinlemesine bilgi</td><td>Başhekimle yüz yüze görüşme (sözsüz iletişim görülür)</td></tr>
+<tr><td><b>6. Prototipleme</b></td><td>Gereksinim <b>belirsizse</b> küçük çalışan model göstermek</td><td>Randevu ekranı taslağını sekretere göstermek</td></tr>
+<tr><td><b>7. Ortak Gereksinim Planlaması (JAD)</b></td><td>Çok paydaş ve çatışma varsa tek oturumda toplamak</td><td>Başhekim, doktor, sekreter, müdür, analist çalıştayı</td></tr>
+</table>
+<h3>Gözlem: Yapılmalı / Yapılmamalı</h3>
+<p><b>Yapılmalı:</b> Kimi/neyi/nerede/ne zaman belirle · yöneticiden izin al · sessiz kal, not al · <b>normal ve yoğun iş yükünde ayrı gözle</b>. <b>Yapılmamalı:</b> İşi rahatsız etmek · basit işlemlere odaklanmak · ön kabul yapmak.</p>
+<h3>Anket: Avantaj, Dezavantaj ve 4 Soru Tipi</h3>
+<p><b>Artıları:</b> Hızlı, ucuz, çok kişi, kimlik gizli (içten cevap), kolay tablolaşır. <b>Eksileri:</b> Düşük yanıt oranı, tüm sorular yanıtlanmayabilir, esnek değil (soru açıklanamaz), vücut dili görülmez.</p>
+<p><b>4 Tip:</b> <b>Serbest format</b> (açık cevap, tablolaştırması zor) · <b>Çoktan seçmeli</b> (hazır seçenek: Evet/Hayır) · <b>Derecelendirme</b> (eşit sayıda olumlu/olumsuz: Kuvvetle hemfikirim… değilim) · <b>Sıralama</b> (harcadığın zamana göre sırala).</p>
+<p><b>Hazırlama (5 adım):</b> 1) Ne ve kimden? 2) Serbest mi sabit mi? 3) Yaz ve kontrol et 4) Az kişide dene 5) Çoğalt ve dağıt.</p>
+<h3>Mülakat: Soru Türleri ve Tuzak Sorular</h3>
+<ul>
+<li><b>Açık uçlu:</b> Serbest/uzun cevap ("Raporu neden beğenmiyorsun?"). <b>Kapalı uçlu:</b> Kısa cevap ("Zamanında geliyor mu?"). <b>Soruşturma:</b> Cevabın derinine iner ("Neden gelmiyor?").</li>
+<li><b>Tümdengelim</b> (genelden ayrıntıya – istekli kişi) vs <b>Tümevarım</b> (ayrıntıdan genele – kişiyi ısındırır).</li>
+<li><b>Yapısal olmayan mülakat:</b> Açık uçlu ağırlıklı (görüşülen yönlendirir). <b>Yapısal mülakat:</b> Önceden hazırlanmış kapalı uçlu sorular.</li>
+</ul>
+<div class="box warn"><b>Mülakatta Kaçınılacak 3 Soru Türü (Sınavda kesin sorulur!)</b>
+<b>1) Yüklü:</b> Anlam/duygu/vurgu yükler → "Raporda sütunların her ikisini de bulundurmak <i>zorunda mıyız</i>?" (Doğrusu: "Hangi sütunları kullanıyorsunuz?")<br>
+<b>2) Yönlendirici:</b> Cevabı ağzına verir → "Bu operatör kodunu kullanmayacaksın, <i>değil mi?</i>" (Doğrusu: "Bu kodu kullanmayı düşünüyor musunuz? Neden?")<br>
+<b>3) Yanlı:</b> Analistin kendi fikrini dayatır → "Kaç koda ihtiyaç var? <i>Bence 20 yeter.</i>" (Doğrusu: "Kaç koda ihtiyaç var?")</div>
+<h3>Ortak Toplantı (JAD) – 6 Rol ve Beyin Fırtınası</h3>
+<table>
+<tr><th>Rol</th><th>Görevi</th><th>Hastanede</th></tr>
+<tr><td><b>Sponsor</b></td><td>Projenin patronu, katılımcıları belirler</td><td>Başhekim</td></tr>
+<tr><td><b>Kolaylaştırıcı</b></td><td>Toplantıyı yöneten tarafsız "hakem"</td><td>Eğitimli dış uzman</td></tr>
+<tr><td><b>Kullanıcılar</b></td><td>İşi her gün yapanlar, ihtiyacı anlatır</td><td>Doktor, hemşire, sekreter</td></tr>
+<tr><td><b>Yöneticiler</b></td><td>Öncelik, bütçe ve süreyi onaylar</td><td>Hastane müdürü</td></tr>
+<tr><td><b>Yazıcı</b></td><td>Konuşulan her şeyi kaydeder</td><td>Analist</td></tr>
+<tr><td><b>BT Çalışanları</b></td><td>Dinler, sorulursa teknik açıklama yapar</td><td>Bilgi işlem personeli</td></tr>
+</table>
+<p><b>Beyin fırtınası kuralları:</b> Fikirler anında söylenir, <b>eleştirilmez</b> · amaç kalite değil <b>çok fikir</b> · herkesin görebileceği yere yazılır · bitince değerlendirilip birleştirilir. <b>Etik:</b> İhale teklifi, ücretler, tıbbi geçmiş gibi hassas bilgiler gizli tutulmalıdır.</p>
+<details class="check"><summary>Kendini dene: "Kaç koda ihtiyaç var? Bence 20 yeter." cümlesi hangi hatalı mülakat soru türüdür?</summary><div class="ans"><b>Yanlı soru.</b> Analist kendi fikrini sorunun içine koyarak görüşülen kişiyi etkiler. Doğrusu: "Kaç koda ihtiyaç var?"</div></details>
+</section>
+
+<section class="topic" id="s-modelleme" data-title="7. Modelleme (VAD, Karar Tablosu, VS, ER)">
+<h2>7. Sistem Modelleme Araçları</h2>
+<p><b>Model:</b> Gerçek sistemin sadeleştirilmiş gösterimi. <b>4 aracın farkı (çok sorulur!):</b></p>
+<ul>
+<li><b>VAD (Veri Akış Diyagramı):</b> Süreçler ve <b>veri hareketi</b> (nereden gelir, nerede işlenir, nereye gider?).</li>
+<li><b>Karar Tablosu:</b> <b>İş kuralı</b> (koşulların her kombinasyonunda hangi eylem uygulanır?).</li>
+<li><b>Veri Sözlüğü:</b> <b>Verinin tanımı</b> (alanın anlamı, türü, biçimi, kuralı).</li>
+<li><b>ER Diyagramı:</b> <b>Veri yapısı</b> (kalıcı varlıklar, özellikler ve ilişkiler).</li>
+</ul>
+<h3>1) Veri Akış Diyagramı (VAD / DFD)</h3>
+<p><b>4 temel sembol:</b> <b>Dış varlık</b> (sistem dışı kaynak/hedef: müşteri, banka) · <b>Süreç</b> (numaralı + <b>fiil+nesne</b>: "1. Siparişi al") · <b>Veri akışı</b> (ok + veri adı: "Sipariş bilgisi") · <b>Veri deposu</b> (kalıcı saklama: "D1: Talep kayıtları").</p>
+<div class="box warn"><b>VAD Kuralları</b>Her süreçte anlamlı girdi ve çıktı olmalı · Her akışın adı olmalı · <b>Dış varlık ile veri deposu arasında doğrudan akış çizilmez!</b> (Arada mutlaka süreç olmalı.)</div>
+<ul>
+<li><b>Bağlam Diyagramı (Context):</b> Sistemi <b>tek bir süreç (0)</b> olarak gösterir. Sadece dış varlıklar ve sınırdan geçen ana akışlar vardır; iç süreç ve veri deposu gösterilmez.</li>
+<li><b>Düzey 0 ve Alt Düzey:</b> Bağlamdaki tek süreç ana süreçlere (1, 2, 3) bölünür; gerekirse 2 numaralı süreç alt süreçlere (2.1, 2.2) açılır.</li>
+<li><b>Dengeleme İlkesi:</b> Üst diyagramdaki bir sürecin giriş ve çıkış verileri alt diyagramda <b>aynen korunmalıdır</b>; açıklamasız yeni akış eklenemez.</li>
+<li><b>Mantıksal vs Fiziksel VAD:</b> Mantıksal = <b>NE</b> yapıldığı, teknolojiden bağımsız ("Ödemeyi doğrula"). Fiziksel = <b>NASIL</b> yapıldığı, cihaz/insan/yazılım içerir ("POS cihazından banka yanıtını al ve ödeme modülünde kaydet").</li>
+</ul>
+<h3>2) Süreç Mantığı ve Karar Tablosu</h3>
+<p>3 araç: <b>Yapısal dil</b> (sıra/karar/döngü) · <b>Karar tablosu</b> (çok ve karmaşık koşullar) · <b>Karar ağacı</b> (görsel dallanma).</p>
+<p><b>Karar tablosunun 4 bölümü:</b> Koşullar · Koşul alternatifleri (E/H, Var/Yok) · Eylemler · Eylem kayıtları (<code>X</code>).</p>
+<table>
+<tr><th>KOŞULLAR / KURALLAR</th><th class="n">K1</th><th class="n">K2</th><th class="n">K3</th><th class="n">K4</th></tr>
+<tr><td>Stok yeterli mi?</td><td class="n">E</td><td class="n">E</td><td class="n">H</td><td class="n">H</td></tr>
+<tr><td>Ödeme onaylandı mı?</td><td class="n">E</td><td class="n">H</td><td class="n">E</td><td class="n">H</td></tr>
+<tr><th>EYLEMLER</th><th></th><th></th><th></th><th></th></tr>
+<tr><td>Siparişi onayla</td><td class="n"><b>X</b></td><td></td><td></td><td></td></tr>
+<tr><td>Ödeme bekleniyor</td><td></td><td class="n"><b>X</b></td><td></td><td></td></tr>
+<tr><td>Stok yetersiz bildir</td><td></td><td></td><td class="n"><b>X</b></td><td class="n"><b>X</b></td></tr>
+</table>
+<p><i>Sık hatalar:</i> Koşul değerini atlamak · çelişen koşulları birlikte yazmak · eylemi belirsiz bırakmak · birden fazla eylemden sadece birini işaretlemek · farklı sonuç üreten kuralları yanlışlıkla birleştirmek.</p>
+<h3>3) Veri Sözlüğü</h3>
+<p>Veri öğesi adı, açıklama, tür/biçim, uzunluk, izin verilen değerler ve kuralları içerir. Aynı alanın farklı adlarla anılmasını önler. <b>Gösterim:</b></p>
+<ul>
+<li><b>Veri öğesi:</b> En küçük tek alan (<code>MusteriNo, Telefon</code>).</li>
+<li><b>Bileşik veri (<code>+</code>):</b> <code>MusteriBilgisi = MusteriNo + MusteriAdi + Telefon</code>.</li>
+<li><b>Tekrarlı veri (<code>{ }</code>):</b> <code>Siparis = SiparisNo + SiparisTarihi + MusteriNo + {SiparisKalemi}</code>.</li>
+</ul>
+<h3>4) ER Diyagramı (Kısa)</h3>
+<p>Dikdörtgen = <b>varlık kümesi</b> (≈ tablo) · Oval = <b>öznitelik</b> (≈ sütun) · Altı çizili = <b>anahtar öznitelik</b> · Çift oval = <b>çok değerli</b> · Baklava = <b>ilişki</b>. Soruda belirtilmeyen çokluklar (1:1, 1:N, N:M) kesin bilgi gibi eklenmez; varsayım olarak belirtilir.</p>
+<figure class="diagram">
+<svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VAD Bağlam diyagramından Düzey 0 ayrıştırma ve yasak akış kuralı">
+  <defs><marker id="v2-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="currentColor"/></marker></defs>
+  <rect x="18" y="34" width="90" height="44" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.2"/>
+  <text x="63" y="60" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">Müşteri</text>
+  <line x1="108" y1="48" x2="152" y2="48" stroke="currentColor" stroke-width="1.3" marker-end="url(#v2-arr)"/>
+  <text x="130" y="42" text-anchor="middle" font-size="9.5" fill="var(--muted)">talep</text>
+  <line x1="152" y1="64" x2="108" y2="64" stroke="currentColor" stroke-width="1.3" marker-end="url(#v2-arr)"/>
+  <rect x="154" y="24" width="126" height="64" rx="12" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="217" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--acc)">0. Destek</text>
+  <text x="217" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--acc)">Sistemi</text>
+  <text x="150" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">Bağlam Diyagramı (tek süreç)</text>
+  <line x1="305" y1="16" x2="305" y2="122" stroke="var(--line-strong)" stroke-dasharray="4 3"/>
+  <rect x="332" y="34" width="84" height="44" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.4"/>
+  <text x="374" y="60" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">Müşteri</text>
+  <line x1="416" y1="56" x2="452" y2="56" stroke="currentColor" stroke-width="1.3" marker-end="url(#v2-arr)"/>
+  <rect x="454" y="28" width="96" height="54" rx="10" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="502" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="var(--acc)">1. Talebi</text>
+  <text x="502" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="var(--acc)">kaydet</text>
+  <line x1="550" y1="56" x2="584" y2="56" stroke="currentColor" stroke-width="1.3" marker-end="url(#v2-arr)"/>
+  <line x1="586" y1="36" x2="664" y2="36" stroke="currentColor" stroke-width="1.2"/>
+  <line x1="586" y1="74" x2="664" y2="74" stroke="currentColor" stroke-width="1.2"/>
+  <text x="625" y="59" text-anchor="middle" font-size="10.5" font-weight="600" fill="currentColor">D1: Talep</text>
+  <text x="498" y="112" text-anchor="middle" font-size="11" font-weight="600" fill="var(--muted)">1. Düzey VAD (Dengeleme: giriş/çıkış aynı)</text>
+  <rect x="64" y="132" width="552" height="36" rx="3" fill="var(--bad-soft)" stroke="var(--bad)" stroke-width="1.2"/>
+  <text x="340" y="154" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--bad)">Yasak: Dış Varlık ↔ Veri Deposu doğrudan ok çizilemez (arada süreç şart)</text>
+</svg>
+<figcaption>Şekil 3: Bağlam diyagramından alt düzey VAD'ye geçiş ve temel kural.</figcaption>
+</figure>
+<p><b>Çözümlü sorular (hocanın notu):</b> Önce metindeki <b>isimleri</b> (veri/varlık) ve <b>fiilleri</b> (süreç/ilişki) ayır. <i>ABC Spor</i>: olay listesi → bağlam VAD (<code>0 Müşteri Destek Sistemi</code>) → 1. düzey (1. Talebi kaydet, 2. Talebi yönet, 3. Yanıtı gönder; D1 Talep, D2 Yanıt). <i>Yeraltı Treni Bilet Makinesi</i>: 1. düzey (bilet bilgisi al, ücret hesapla, ödemeyi kontrol et, bilet bas) → 2. düzey (türü belirle, güzergâh ücretini bul, indirimi uygula, parayı karşılaştır) → ER (Bilet Türü, Bilet İşlemi, İstasyon, Günlük İstatistik).</p>
+<details class="check"><summary>Kendini dene: Veri sözlüğünde <code>{SiparisKalemi}</code> gösterimi ne anlama gelir?</summary><div class="ans"><b>Tekrarlı veri.</b> Bir siparişte bir veya daha fazla sipariş kalemi bulunabileceğini gösterir. <code>+</code> ise bileşik veridir.</div></details>
+</section>
+
+<section class="topic" id="s-uml-tasarim" data-title="8. UML ve Sistem Tasarımı">
+<h2>8. UML ile Modelleme ve Sistem Tasarımı</h2>
+<h3>UML Diyagramları (Birleşik Modelleme Dili)</h3>
+<div class="grid2">
+  <div class="mini"><h4>Yapısal (Statik)</h4>Sınıf, Nesne, Paket, Dağılım, Bileşen, Birleşik Yapı, Profil.</div>
+  <div class="mini"><h4>Davranışsal (Dinamik)</h4>Kullanım Durum, Etkinlik, Dizge (Sequence), Haberleşme, Zamanlama, Durum Makinesi.</div>
+</div>
+<table>
+<tr><th>Diyagram</th><th>Ne gösterir?</th><th>Temel Semboller</th></tr>
+<tr><td><b>Kullanım Durum (Use Case)</b></td><td>Kullanıcı–sistem etkileşimi, kapsam</td><td><b>Aktör</b> (adam = <b>rol</b>) · <b>Elips</b> (use case) · <b>Kutu</b> (sistem sınırı) · <code>include</code> (ortak) / <code>extend</code> (karmaşık/isteğe bağlı)</td></tr>
+<tr><td><b>Sınıf (Class)</b></td><td>Statik yapı: sınıflar ve ilişkiler</td><td>3 bölüm: Ad / Öznitelik / Fonksiyon · <code>+</code> public · <code>#</code> protected · <code>-</code> private</td></tr>
+<tr><td><b>Dizge (Sequence)</b></td><td>Mesajların <b>sırası</b> (dinamik)</td><td>Katılımcılar üstte · <b>Kesikli dikey</b> = hayat çizgisi · <b>İnce dikdörtgen</b> = çalışma zamanı · <b>Oklar</b> = mesaj</td></tr>
+<tr><td><b>Durum Geçiş</b></td><td>Tek bir sınıfın olaylara göre geçtiği durumlar</td><td>Yuvarlatılmış dikdörtgen (durum) · Ok üstünde olay · <b>Dolu daire</b> (başlangıç) · <b>Daire içinde dolu daire</b> (bitiş)</td></tr>
+<tr><td><b>Etkinlik (Activity)</b></td><td>Ardışık ve <b>paralel</b> faaliyet akışı</td><td>Eylem (<b>bölünemez</b>) vs Faaliyet (<b>bölünebilir</b>) · Başlangıç, karar, birleşim, bitiş düğümleri</td></tr>
+</table>
+<p><b>Nesne Modelleme 3 Aşaması:</b> 1) Sistem fonksiyonları (use case, etkinlik, dizge) → 2) Nesnelerin saptanması (isimlerden aday seç, eş anlamlı/kapsam dışı ele) → 3) Düzenleme (sınıf diyagramı: ilişki, çarpan, kalıtım, toplanma/bileşim).</p>
+<h3>Sistem Tasarımı ("Ne yapmalı?" → "Nasıl çalışacak?")</h3>
+<p>Mantıksal tasarımdan <b>fiziksel tasarıma</b> geçiştir. Mimari, veritabanı ve arayüz tasarımını kapsar. İşlevsel olmayan gereksinimler mimariyi şekillendirir.</p>
+<ul>
+<li><b>Tasarım Yaklaşımları:</b> <b>Model güdümlü</b> (modern yapısal, bilgi mühendisliği, OOP/prototipleme) · <b>RAD</b> (Hızlı Uygulama Geliştirme: model+prototip döngüsü) · <b>JAD</b> (tam gün atölye çalışmaları, RAD'ın başlıca bileşeni).</li>
+<li><b>Prototipleme:</b> Avantaj (aktif katılım, erken hata bulma) · Risk (analiz ihtiyacını kaldırmaz, ilk tasarım olgun değil, kapsam büyüyebilir).</li>
+</ul>
+<h3>Sistem Temin Alternatifleri (3 Seçenek)</h3>
+<table>
+<tr><th>Yöntem</th><th>Artıları (+)</th><th>Eksileri (−)</th></tr>
+<tr><td><b>Kurum içi geliştirme</b></td><td>Teknik bilgi ve yetenek kurumda kalır</td><td>Yoğun emek, gecikme ve başarısızlık riski</td></tr>
+<tr><td><b>Ticari paket yazılım</b> (bordro, ERP)</td><td>Çoğu zaman daha düşük maliyet</td><td>İşletmeye tam uyum nadirdir</td></tr>
+<tr><td><b>Hizmet alımı (dış kaynak)</b></td><td>Az iç kaynak, hızlı kurulum, kullandıkça ödeme</td><td>Bilgi paylaşımı, kontrol ve uzmanlık kaybı</td></tr>
+</table>
+<h3>Mimari, Arayüz, Girdi, Çıktı ve Dosya Türleri</h3>
+<ul>
+<li><b>Sistem Mimarisi – 4 Fonksiyon:</b> Veri depolama · Veri erişim mantığı (SQL) · Uygulama mantığı · Sunum mantığı (arayüz). Donanım: istemci, sunucu, ağ.</li>
+<li><b>Gezinim / Arayüz:</b> Üstte gezinim, ortada çalışma, altta durum alanı. Nesne–eylem grameri. <b>Ana menüde en fazla 8 seçenek, en fazla 3 tıklama kuralı!</b></li>
+<li><b>Girdi Tasarımı:</b> <b>Çevrimiçi</b> (kayıt hemen girilir, ör. kütüphane) vs <b>Toplu</b> (birikip bir kerede, ör. bordro). Veri kaynağında tutulur (barkod, OCR, akıllı kart).</li>
+<li><b>6 Girdi Türü:</b> Metin/sayı kutusu · Seçme kutusu (checkbox, <b>en fazla 10</b>) · Seçenek düğmesi (radio, <b>en fazla 6</b>) · Açılır liste · Bileşik kutu (seç veya yaz) · Kaydırma çubuğu.</li>
+<li><b>5 Girdi Doğrulama Kontrolü:</b> <b>Tamlık</b> (zorunlu alan) · <b>Biçim</b> (tip/format) · <b>Aralık</b> (min–max) · <b>Tutarlılık</b> (ilişkili alan uyumu) · <b>Veritabanı</b> (kayıtla karşılaştırma – maliyetli).</li>
+<li><b>Çıktı Türleri:</b> Basılı, ekran (geçici), çoklu ortam, e-posta ve web köprüleri.</li>
+<li><b>5 Dosya Türü:</b> <b>Master</b> (kalıcı) · <b>Hareket</b> (iş olayları) · <b>Belge/Arşiv</b> (geçmiş) · <b>Tablo sorgu</b> (paylaşılan statik veri) · <b>Denetim</b> (güncelleme kaydı).</li>
+</ul>
+<details class="check"><summary>Kendini dene: Bordro gibi biriken verilerin topluca işlendiği girdi yöntemi hangisidir?</summary><div class="ans"><b>Toplu (batch) işlem.</b> Kütüphane ödünç verme gibi anlık kayıtlar ise <b>çevrimiçi</b> işlemdir.</div></details>
+</section>
+
+<section class="topic" id="s-oop" data-title="9. OOP ve 9 GRASP Prensibi">
+<h2>9. Nesneye Yönelik Programlama (OOP) ve Bölüm 12 (GRASP)</h2>
+<h3>Sınıf (Class) vs Nesne (Object)</h3>
+<table>
+<tr><th>Özellik</th><th>Sınıf (Class)</th><th>Nesne (Object)</th></tr>
+<tr><td>Tanım / Benzetme</td><td>Şablon, apartman projesi, kurabiye kalıbı</td><td>Gerçek örnek, gerçek bina, kurabiyeler</td></tr>
+<tr><td>Bellekte yer</td><td><b>Kaplamaz</b></td><td><b>Kaplar</b></td></tr>
+<tr><td>Örnek</td><td><code>class Araba { marka; renk; Calistir(); }</code></td><td><code>Araba araba1 = new Araba();</code> (Beyaz BMW)</td></tr>
+</table>
+<p><b>Özellik (Attribute):</b> Nesnenin verileri (ad, numara, yaş). <b>Metot (Method):</b> Nesnenin davranışları (<code>FrenYap()</code>, <code>ParaCek()</code>).</p>
+<h3>OOP'nin 4 Temel Özelliği</h3>
+<table>
+<tr><th>İlke</th><th>Tanım</th><th>Gerçek Hayat / Kod</th></tr>
+<tr><td><b>Kapsülleme (Encapsulation)</b></td><td>Veriyi koruma, dış erişimi engelleme</td><td>Banka bakiyesi <code>private double bakiye;</code></td></tr>
+<tr><td><b>Kalıtım (Inheritance)</b></td><td>Bir sınıfın başka sınıfın özelliklerini alması (kod tekrarını azaltır)</td><td><code>class Kedi : Hayvan</code></td></tr>
+<tr><td><b>Çok Biçimlilik (Polymorphism)</b></td><td>Aynı işlemin farklı sınıflarda farklı davranması</td><td><code>SesCikar()</code> → Kedi: Miyav, Köpek: Hav hav</td></tr>
+<tr><td><b>Soyutlama (Abstraction)</b></td><td>Gereksiz detayları gizleme (karmaşıklığı azaltır)</td><td>Araba sürerken motor detayını bilmeyip gaz/fren/direksiyon kullanmak</td></tr>
+</table>
+<h3>Bölüm 12: 9 Sorumluluk Atama Prensibi (GRASP) – "Hangi işi hangi sınıf yapacak?"</h3>
+<table>
+<tr><th>#</th><th>Prensip</th><th>Ana Fikir</th><th>Ders Örneği</th></tr>
+<tr><td>1</td><td><b>Oluşturucu (Creator)</b></td><td>Nesneyi onu içeren, kullanan veya bilgisine sahip sınıf oluşturur</td><td><code>Siparis</code> sınıfı <code>Urun</code> oluşturur</td></tr>
+<tr><td>2</td><td><b>Bilginin Uzmanı (Expert)</b></td><td>Bilgi kimdeyse işlemi o sınıf yapar</td><td>Not ortalamasını <code>Ogrenci</code> sınıfı hesaplar</td></tr>
+<tr><td>3</td><td><b>Az Bağımlılık (Low Coupling)</b></td><td>Sınıflar birbirine gereğinden fazla bağlı olmasın (esneklik)</td><td>Öğretmen kantin/güvenlik/muhasebeye bağlı değildir</td></tr>
+<tr><td>4</td><td><b>Denetçi (Controller)</b></td><td>Kullanıcı isteğini alıp doğru sınıfa yönlendiren sınıf</td><td><code>BiletController.BiletAl()</code></td></tr>
+<tr><td>5</td><td><b>İyi Uyum (High Cohesion)</b></td><td>Her sınıf <b>tek bir işe</b> odaklansın</td><td>Doktor tedavi, güvenlik koruma, muhasebe ödeme yapar</td></tr>
+<tr><td>6</td><td><b>Çok Şekillilik (Polymorphism)</b></td><td>Aynı adlı işlem farklı çalışabilsin</td><td>Bildirim: SMS, e-posta, mobil · Taşıt: <code>Calistir()</code></td></tr>
+<tr><td>7</td><td><b>Yapay Sınıf (Pure Fabrication)</b></td><td>Gerçek dünyada olmayan, düzen için eklenen sınıf</td><td><code>VeritabaniIslem</code> sınıfı</td></tr>
+<tr><td>8</td><td><b>Dolaylılık–Arabirim (Indirection)</b></td><td>İki sınıf arasına aracı koyarak bağımlılığı azaltmak</td><td>Mobil uygulama → <b>API</b> → VT (müşteri–<b>garson</b>–aşçı)</td></tr>
+<tr><td>9</td><td><b>Değişimlerden Korunma (Protected Variation)</b></td><td>Yeni değişiklikler tüm sistemi bozmasın</td><td>Ödeme: kart/havale/cüzdan (yeni yöntem eklense de bozulmaz)</td></tr>
+</table>
+<h3>Etkileşim Diyagramları &amp; Akıllı Otopark Vakası</h3>
+<p><b>Etkileşim kavramları:</b> Mesaj sıra numaraları · Kendine mesaj (<code>this.Hesapla()</code>) · Koşullu mesaj (<code>if (sifreDogru)</code>) · Döngüler (<code>for</code>). <b>Görünürlük:</b> <code>public</code> (her yerden), <code>private</code> (kendi sınıfı), <code>protected</code> (kalıtım alan alt sınıflar).</p>
+<figure class="diagram">
+<svg viewBox="0 0 680 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GRASP sorumluluk akışı">
+  <defs><marker id="g-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="currentColor"/></marker></defs>
+  <rect x="16" y="34" width="110" height="58" rx="3" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.4"/>
+  <text x="71" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Arayüz / API</text>
+  <text x="71" y="76" text-anchor="middle" font-size="10.5" fill="var(--muted)">Indirection</text>
+  <line x1="126" y1="63" x2="170" y2="63" stroke="currentColor" stroke-width="1.4" marker-end="url(#g-arr)"/>
+  <rect x="172" y="34" width="128" height="58" rx="3" fill="var(--acc-soft)" stroke="var(--acc)" stroke-width="1.2"/>
+  <text x="236" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="var(--acc)">Controller</text>
+  <text x="236" y="76" text-anchor="middle" font-size="10.5" fill="var(--muted)">isteği yönlendirir</text>
+  <line x1="300" y1="63" x2="344" y2="63" stroke="currentColor" stroke-width="1.4" marker-end="url(#g-arr)"/>
+  <rect x="346" y="34" width="144" height="58" rx="3" fill="var(--surface-alt)" stroke="currentColor" stroke-width="1.2"/>
+  <text x="418" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Expert / Creator</text>
+  <text x="418" y="76" text-anchor="middle" font-size="10.5" fill="var(--muted)">hesaplar / oluşturur</text>
+  <line x1="490" y1="63" x2="534" y2="63" stroke="currentColor" stroke-width="1.4" marker-end="url(#g-arr)"/>
+  <rect x="536" y="34" width="128" height="58" rx="3" fill="var(--bg-elev)" stroke="var(--line-strong)" stroke-width="1.2"/>
+  <text x="600" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Pure Fabrication</text>
+  <text x="600" y="76" text-anchor="middle" font-size="10.5" fill="var(--muted)">VeritabaniIslem</text>
+  <text x="340" y="128" text-anchor="middle" font-size="11.5" fill="var(--muted)">Amaç: Az Bağımlılık (Low Coupling) + İyi Uyum (High Cohesion) + Değişimlerden Korunma</text>
+</svg>
+<figcaption>Şekil 4: Örnek bir istekte GRASP sorumluluk dağılımı — hangi sınıfın ne iş yapacağı net ayrılır.</figcaption>
+</figure>
+<div class="box tip"><b>Akıllı Otopark Vakası (sınavda eşleştirme sorusu gelir!)</b>Creator → Otopark araç kaydı oluşturur · Expert → Ücreti ödeme sınıfı hesaplar · Controller → Giriş kontrol sistemi yönetir · Low Coupling → Kamera ödeme sisteminden bağımsızdır · Polymorphism → Nakit/Kart ödeme farklı çalışır.</div>
+<details class="check"><summary>Kendini dene: Gerçek dünyada karşılığı olmayan ama düzen için yazılan <code>VeritabaniIslem</code> sınıfı hangi GRASP prensibidir?</summary><div class="ans"><b>Yapay Sınıf (Pure Fabrication).</b> Sistemin düzenli ve az bağımlı kalması için oluşturulur.</div></details>
+</section>
+</div><!-- /only-sifir -->
+
+<!-- ===================================================== HIZLI TEKRAR MODU ===================================================== -->
+<div class="only-tekrar">
+<div class="mode-banner"><b>Hızlı Tekrar Modu</b> Sınavdan önce hızlı tarama için özet tablolar ve en çok karıştırılan ikililer burada. Detaylı anlatım ve şemalar için sağ üstten <b>Sıfırdan</b> moduna geç.</div>
+
+<section class="topic" id="t-giris-sdlc" data-title="1. Özet: Sistem, BS, Paydaşlar, SDLC">
+<h2>1. Özet: Sistem, BS Türleri, Paydaşlar ve SDLC</h2>
+<ul>
+<li><b>4 Sistem Öğesi:</b> Girdi → Süreç → Çıktı + Geri Bildirim. <b>5 Bilgi Sistemi Bileşeni:</b> Donanım, Yazılım, Veri Kaynağı, Ağ, İnsan.</li>
+<li><b>Türler:</b> Açık/Kapalı · Fiziksel/Soyut. <b>Veri</b> = ham ("Ali–50–Vize"), <b>Bilgi</b> = anlamlı ("Ali 50 aldı, kalma riski var").</li>
+<li><b>6 BS Türü:</b> <b>KİS</b> (günlük kayıt) · <b>OOS</b> (ofis/belge) · <b>YBS</b> (periyodik rapor) · <b>KDS</b> (senaryo, karar insanda) · <b>US</b> (uzman bilgi tabanı, karar sistemde) · <b>GKDS</b> (grup karar).</li>
+<li><b>KDS vs US:</b> KDS seçenek sunar, inisiyatif doktorda. US bilgi tabanı + çıkarım motoruyla doğrudan hüküm/reçete üretir.</li>
+<li><b>5 Paydaş:</b> Sistem sahipleri (maliyet/kâr) · Kullanıcılar (kolaylık) · Tasarımcılar (mimari) · Kurucular (kod/kurulum) · Analist (köprü).</li>
+<li><b>3 Analist Rolü:</b> Danışman · Destekleyici uzman · <b>Değişim ajanı</b> (en sorumlu).</li>
+<li><b>Kurumsal:</b> <b>ERP</b> (finans/İK/üretim tek VT) · <b>SCM</b> (tedarik zinciri) · <b>CRM</b> (müşteri/sadakat) · <b>EAI</b> (yazılımlar arası veri paylaşımı).</li>
+<li><b>SDLC (7 aşama):</b> 1) Planlama → 2) Analiz → 3) Tasarım → 4) Geliştirme → 5) Test → 6) Uygulama (eğitim, geçiş) → 7) <b>Bakım (%60'a ulaşır</b>; hata giderme + değişen ihtiyaçlar).</li>
+</ul>
+</section>
+
+<section class="topic" id="t-fizibilite-gerek" data-title="2. Özet: Fizibilite ve Gereksinimler">
+<h2>2. Özet: Fizibilite ve Gereksinimler</h2>
+<table>
+<tr><th>Fizibilite</th><th>Kritik Hesap / Kontrol</th></tr>
+<tr><td><b>Teknik</b></td><td>Altyapı (internet), teknoloji, ekip/dış firma</td></tr>
+<tr><td><b>Ekonomik</b></td><td><b>Geri dönüş = Toplam Maliyet / Yıllık Gelir (veya Fayda)</b></td></tr>
+<tr><td><b>Operasyonel</b></td><td>Günlük işleyişe uyum, personel, kurye, eğitim</td></tr>
+<tr><td><b>Zaman</b></td><td>Geliştirme + test süresi ≤ hedef süre mi?</td></tr>
+<tr><td><b>Yasal</b></td><td>KVKK, veli izni (çocuk), lisanslı ödeme kuruluşu</td></tr>
+</table>
+<p><i>Örnekler:</i> Market (200k/120k ≈ 1,7 yıl, kurye yok, 4 ay &gt; 3 ay → şartlı/düzeltilirse onay) · Köy okulu (internet yok, 120k/30k = 4 yıl → red).</p>
+<ul>
+<li><b>İşlevsel (NE yapar?)</b> vs <b>İşlevsel olmayan (NE KADAR İYİ: hız, saat, güvenlik?)</b>. Önce NE, sonra NASIL!</li>
+<li><b>6 Sınıf (Whitten &amp; Bentley):</b> Performans · Bilgi · Ekonomi · Kontrol ve Güvenlik · Etkinlik · Servis.</li>
+<li><b>Hata Maliyeti Çarpanı:</b> Gereksinim <b>1×</b> → Tasarım 3–6× → Kodlama 10× → Test 15–40× → Kabul 30–70× → Bakım <b>40–1000×</b>.</li>
+<li><b>7 Ölçüt:</b> Tutarlılık, Tamlık, Gerçeklenebilirlik, Gereklilik, Doğruluk, Takip edilebilirlik, Onaylanabilirlik.</li>
+<li><b>4 Adım:</b> Problem belirleme (<b>Balık Kılçığı / Ishikawa</b>: Malzeme, Makine, İnsan, Metot, Çevre) → Tanımlama → Analiz/Belge (işlevsel, işlevsel olmayan, kısıt, arayüz) → Değişiklik yönetimi (Talep→Değerlendirme→Karar→Güncelleme; %50'den fazlası değişebilir).</li>
+</ul>
+</section>
+
+<section class="topic" id="t-teknikler" data-title="3. Özet: Gerçek Bulma Teknikleri">
+<h2>3. Özet: Gerçekleri Bulma (7 Teknik)</h2>
+<table>
+<tr><th>Teknik</th><th>Anahtar Kullanım / Püf Nokta</th></tr>
+<tr><td>Belge/Form</td><td>Organizasyon şeması, şikâyetler; <b>örnekleme</b> (2.400 → 120)</td></tr>
+<tr><td>Araştırma/Ziyaret</td><td>Benzer sorunu çözen işletmeyi gezmek</td></tr>
+<tr><td>Gözlem</td><td>İzin al, sessiz kal, <b>sakin ve yoğun saatte ayrı</b> gözle</td></tr>
+<tr><td>Anket</td><td>Çok kişi, ucuz, gizli; yanıt düşük, vücut dili yok. Tipler: serbest, çoktan seçmeli, derecelendirme, sıralama</td></tr>
+<tr><td>Mülakat</td><td>En önemli/sık; açık/kapalı/soruşturma; tümdengelim vs tümevarım; yapısal vs yapısal olmayan</td></tr>
+<tr><td>Prototipleme</td><td>Belirsiz gereksinimde küçük çalışan model</td></tr>
+<tr><td>JAD (Ortak Toplantı)</td><td>6 rol: <b>Sponsor, Kolaylaştırıcı, Kullanıcılar, Yöneticiler, Yazıcı (analist), BT</b></td></tr>
+</table>
+<div class="box warn"><b>Mülakatta Yasak 3 Soru</b><b>Yüklü</b> ("zorunda mıyız?") · <b>Yönlendirici</b> ("kullanmayacaksın, değil mi?") · <b>Yanlı</b> ("bence 20 yeter").</div>
+<p><b>Beyin fırtınası:</b> Eleştiri yok, çok fikir, görünür yere yaz, sonra birleştir/değerlendir.</p>
+</section>
+
+<section class="topic" id="t-modelleme" data-title="4. Özet: Modelleme Araçları">
+<h2>4. Özet: VAD, Karar Tablosu, Veri Sözlüğü ve ER</h2>
+<table>
+<tr><th>Araç</th><th>Ne gösterir?</th><th>Kritik Kural / Sembol</th></tr>
+<tr><td><b>VAD (DFD)</b></td><td>Süreçler ve veri akışı</td><td>4 sembol: Dış varlık, Süreç (numaralı + fiil-nesne), Veri akışı, Veri deposu. <b>Dış varlık ↔ Veri deposu doğrudan yasak!</b> Bağlam = tek süreç <code>0</code>. <b>Dengeleme</b>: üst ve alt akışlar eşit. Mantıksal (NE) vs Fiziksel (NASIL).</td></tr>
+<tr><td><b>Karar Tablosu</b></td><td>Çok koşullu iş kuralı</td><td>4 bölüm: Koşullar, Koşul alternatifleri (E/H), Eylemler, Eylem kayıtları (<code>X</code>).</td></tr>
+<tr><td><b>Veri Sözlüğü</b></td><td>Alan tanımı, tür, kural</td><td>Bileşik <code>+</code> · Tekrarlı <code>{ }</code> · VAD isimleriyle tutarlı olmalı.</td></tr>
+<tr><td><b>ER Diyagramı</b></td><td>Kalıcı veri yapısı</td><td>Dikdörtgen (varlık), Oval (öznitelik), Altı çizili (PK), Çift oval (çok değerli), Baklava (ilişki).</td></tr>
+</table>
+</section>
+
+<section class="topic" id="t-uml-oop" data-title="5. Özet: UML, Tasarım, OOP ve GRASP">
+<h2>5. Özet: UML, Sistem Tasarımı, OOP ve 9 GRASP</h2>
+<ul>
+<li><b>UML:</b> Yapısal (Sınıf: 3 bölüm, <code>+</code>/<code>#</code>/<code>-</code>) · Davranışsal (Use Case: aktör=rol, elips, <code>include</code>/<code>extend</code>; Dizge: hayat çizgisi + oklar; Durum geçiş: dolu daire → çift daire; Etkinlik: paralel akış, eylem bölünemez).</li>
+<li><b>Tasarım:</b> Model güdümlü, <b>RAD</b>, <b>JAD</b>, Prototipleme. <b>Temin:</b> Kurum içi · Ticari paket · Hizmet alımı.</li>
+<li><b>Arayüz &amp; Girdi:</b> Ana menü <b>≤ 8 seçenek, ≤ 3 tık</b> · Çevrimiçi vs Toplu · Seçme kutusu <b>≤ 10</b>, Seçenek düğmesi <b>≤ 6</b> · <b>5 Doğrulama:</b> Tamlık, Biçim, Aralık, Tutarlılık, Veritabanı · <b>5 Dosya:</b> Master, Hareket, Belge/Arşiv, Tablo sorgu, Denetim.</li>
+<li><b>OOP:</b> Sınıf (şablon, yer kaplamaz) vs Nesne (örnek, yer kaplar). <b>4 İlke:</b> Kapsülleme (<code>private</code>), Kalıtım (<code>Kedi : Hayvan</code>), Çok biçimlilik (<code>override</code>), Soyutlama (detay gizleme).</li>
+</ul>
+<table>
+<tr><th>GRASP Prensibi</th><th>Tek Cümle</th><th>GRASP Prensibi</th><th>Tek Cümle</th></tr>
+<tr><td><b>Creator</b></td><td>İçeren/kullanan oluşturur</td><td><b>Polymorphism</b></td><td>Aynı çağrı, farklı davranış</td></tr>
+<tr><td><b>Expert</b></td><td>Bilgi kimdeyse iş onda</td><td><b>Pure Fabrication</b></td><td>Yapay düzen sınıfı (<code>VeritabaniIslem</code>)</td></tr>
+<tr><td><b>Low Coupling</b></td><td>Sınıflar arası az bağımlılık</td><td><b>Indirection</b></td><td>Araya aracı koy (API/garson)</td></tr>
+<tr><td><b>Controller</b></td><td>İsteği alıp yönlendirir</td><td><b>Protected Variation</b></td><td>Değişimden koru (yeni ödeme)</td></tr>
+<tr><td><b>High Cohesion</b></td><td>Her sınıf tek işe odaklansın</td><td></td><td></td></tr>
+</table>
+</section>
+
+<section class="topic" id="t-karistirilan" data-title="6. Karıştırılan 10 İkili">
+<h2>6. Sınavda En Çok Karıştırılan 10 İkili</h2>
+<p class="lead">Soru kökünde bir kelimelik farkla tüm puanı belirleyen çiftler.</p>
+<table>
+<tr><th>İkili</th><th>Sol Kavram</th><th>Sağ Kavram</th></tr>
+<tr><td><b>Veri / Bilgi</b></td><td>Ham, işlenmemiş (<code>Ali – 50</code>)</td><td>İşlenmiş, anlamlı ("geçme riski var")</td></tr>
+<tr><td><b>KDS / Uzman Sistem</b></td><td>Seçenek sunar, <b>karar insanda</b></td><td>Bilgi tabanıyla <b>karar sistemde</b></td></tr>
+<tr><td><b>Danışman / Değişim Ajanı</b></td><td>Dışarıdan objektif öneri</td><td>Değişimi başlatan, adapte eden (<b>en sorumlu</b>)</td></tr>
+<tr><td><b>İşlevsel / İşlevsel Olmayan</b></td><td>Sistem <b>NE</b> yapar?</td><td><b>NE KADAR İYİ</b> yapar (hız, saat, güvenlik)?</td></tr>
+<tr><td><b>Yüklü / Yönlendirici / Yanlı</b></td><td>Duygu/vurgu ("zorunda mıyız?")</td><td>Cevap dayatma ("değil mi?" / "bence 20")</td></tr>
+<tr><td><b>Bağlam VAD / Düzey 0</b></td><td>Tek süreç (<code>0</code>), depo yok</td><td>Ana süreçler (<code>1, 2, 3</code>) ve veri depoları</td></tr>
+<tr><td><b>Mantıksal / Fiziksel VAD</b></td><td>Teknolojiden bağımsız (NE?)</td><td>Cihaz, kişi, POS, modül (NASIL?)</td></tr>
+<tr><td><b>Çevrimiçi / Toplu Girdi</b></td><td>Anında kayıt (kütüphane)</td><td>Birikip tek seferde (bordro)</td></tr>
+<tr><td><b>Kapsülleme / Soyutlama</b></td><td>Veriyi koruma (<code>private</code>)</td><td>Karmaşık detayı gizleme (gaz/fren)</td></tr>
+<tr><td><b>Low Coupling / High Cohesion</b></td><td>Sınıflar arası <b>az bağımlılık</b></td><td>Her sınıfın <b>tek işe</b> odaklanması</td></tr>
+</table>
+</section>
+</div><!-- /only-tekrar -->
+
+<!-- ===================================================== KLASİK / SENARYO SORULARI ===================================================== -->
+<section class="topic" id="ornek-klasik" data-title="Klasik / Senaryo Soruları">
+<h2>Klasik ve Senaryo Soruları (12 Çözümlü Soru)</h2>
+<p class="lead">Sınavda açık uçlu veya vaka sorusu gelirse diye hocanın slaytlarından derlenmiş 12 soru. Önce kendin düşün, sonra cevabı aç.</p>
+
+<details><summary>1. Kafeterya sisteminin 4 temel öğesini (Girdi, Süreç, Çıktı, Geri Bildirim) yazınız.</summary><div class="ans">
+<ul>
+<li><b>Girdi:</b> Müşteri siparişi, ham maddeler (çay, kahve, yemek malzemesi), personel, ödeme bilgisi.</li>
+<li><b>Süreç:</b> Siparişin alınması, yemeğin hazırlanması, servis edilmesi, ödemenin alınması.</li>
+<li><b>Çıktı:</b> Hazırlanmış yemek/içecek, fiş/fatura, müşteri hizmet deneyimi.</li>
+<li><b>Geri Bildirim:</b> Müşteri memnuniyeti, şikâyetler, satış raporları, tekrar gelen müşteri sayısı.</li>
+</ul>
+</div></details>
+
+<details><summary>2. KDS ile Uzman Sistem arasındaki farkı Hastane örneği üzerinden açıklayınız.</summary><div class="ans">
+<p><b>KDS (Karar Destek Sistemi):</b> Analitik modeller ve simülasyonlar sunarak doktorun önüne olası teşhisleri <b>seçenek</b> olarak koyar. Doktor farklı bir tedaviyi seçebilir; <b>nihai karar insana aittir</b>.</p>
+<p><b>Uzman Sistem (US):</b> Bilgi tabanı, çıkarım motoru ve arayüz içerir. Uzman düşünce zincirini taklit ederek girdilere göre en iyi çözümü <b>doğrudan kendisi belirler</b> ve reçete yazar.</p>
+</div></details>
+
+<details><summary>3. Verilen 6 işlemin hangi SDLC aşamasına ait olduğunu yazınız.</summary><div class="ans">
+<ul>
+<li>Kullanıcılarla görüşme yapılması → <b>Analiz</b></li>
+<li>Programın kodlanması → <b>Geliştirme</b></li>
+<li>Hataların düzeltilmesi (kullanıma alındıktan sonra) → <b>Bakım</b></li>
+<li>Sistemin gerçek ortamda kullanılmaya başlanması → <b>Uygulama</b></li>
+<li>Ekran tasarımlarının belirlenmesi → <b>Tasarım</b></li>
+<li>Projenin neden yapılacağının belirlenmesi → <b>Planlama</b></li>
+</ul>
+</div></details>
+
+<details><summary>4. Fizibilite analizi: Market Online Sipariş Sistemi değerlendirmesi ve karar.</summary><div class="ans">
+<p>Veriler: Yazılım 150.000 TL, yıllık bakım 30.000 TL, eğitim 20.000 TL; yıllık gelir artışı 120.000 TL; geliştirme 3 ay + test 1 ay (hedef 3 ay); kurye yok; kartla ödeme.</p>
+<ul>
+<li><b>Teknik:</b> Uygun (dış yazılım firmasıyla).</li>
+<li><b>Ekonomik:</b> Maliyet = 200.000 TL; geri dönüş = 200.000 / 120.000 ≈ <b>1,7 yıl</b> → Uygun.</li>
+<li><b>Operasyonel:</b> Şartlı uygun (kurye alınmalı veya kurye firmasıyla anlaşılmalı).</li>
+<li><b>Zaman:</b> 3 + 1 = 4 ay &gt; hedef 3 ay (1 ay açık) → Uygun değil.</li>
+<li><b>Yasal:</b> Lisanslı ödeme kuruluşu kullanılmalı, kart saklanmamalı, KVKK aydınlatma metni hazırlanmalı → Şartlı uygun.</li>
+</ul>
+<p><b>Karar:</b> Süre 4 aya çıkarılır ve kurye sorunu çözülürse onaylanabilir.</p>
+</div></details>
+
+<details><summary>5. İşlevsel vs İşlevsel Olmayan gereksinimleri ayırın ve belirsiz ifadeyi düzeltin.</summary><div class="ans">
+<ul>
+<li>"Öğrenci notlarını sorgulayabilmelidir." → <b>İşlevsel</b> (bir iş yapıyor).</li>
+<li>"Aynı anda 250 öğrenci kayıt yapabilmelidir." → <b>İşlevsel olmayan</b> (performans).</li>
+<li>"Hafta içi 08:00–17:00 çalışmalıdır." → <b>İşlevsel olmayan</b> (erişilebilirlik).</li>
+<li>"Doktorlar tahlil sonuçlarını ekranda görebilmelidir." → <b>İşlevsel</b>.</li>
+<li>"Günlük arıza süresi 5 dakikayı aşmamalıdır." → <b>İşlevsel olmayan</b> (güvenilirlik).</li>
+</ul>
+<p><b>Düzeltme (Onaylanabilirlik):</b> "Sistem çok hızlı olsun" (kötü, test edilemez) → <b>"Randevu listesi 3 saniyede açılsın"</b> (iyi, ölçülebilir).</p>
+</div></details>
+
+<details><summary>6. Mülakatta kaçınılacak 3 soru türünü (yüklü, yönlendirici, yanlı) örnekleyip düzeltiniz.</summary><div class="ans">
+<ul>
+<li><b>Yüklü:</b> "Raporda sütunların her ikisini de bulundurmak <i>zorunda mıyız?</i>" → <b>Doğru:</b> "Bu raporda hangi sütunları kullanıyorsunuz?"</li>
+<li><b>Yönlendirici:</b> "Bu operatör kodunu kullanmayacaksın, <i>değil mi?</i>" → <b>Doğru:</b> "Bu kodu kullanmayı düşünüyor musunuz? Neden?"</li>
+<li><b>Yanlı:</b> "Gıda sınıflandırması için kaç koda ihtiyaç var? <i>Bence 20 yeter.</i>" → <b>Doğru:</b> "Gıda sınıflandırması için kaç koda ihtiyaç var?"</li>
+</ul>
+</div></details>
+
+<details><summary>7. "Stok yeterli ve ödeme onaylıysa sipariş onaylanır; stok var ödeme yoksa beklenir; stok yoksa ödeme durumuna bakılmaksızın stok yetersiz bildirilir." Karar tablosunu çiziniz.</summary><div class="ans">
+<table>
+<tr><th>KOŞULLAR</th><th class="n">K1</th><th class="n">K2</th><th class="n">K3</th><th class="n">K4</th></tr>
+<tr><td>Stok yeterli mi?</td><td class="n">E</td><td class="n">E</td><td class="n">H</td><td class="n">H</td></tr>
+<tr><td>Ödeme onaylandı mı?</td><td class="n">E</td><td class="n">H</td><td class="n">E</td><td class="n">H</td></tr>
+<tr><th>EYLEMLER</th><th></th><th></th><th></th><th></th></tr>
+<tr><td>Siparişi onayla</td><td class="n">X</td><td></td><td></td><td></td></tr>
+<tr><td>Ödeme bekleniyor</td><td></td><td class="n">X</td><td></td><td></td></tr>
+<tr><td>Stok yetersiz bildir</td><td></td><td></td><td class="n">X</td><td class="n">X</td></tr>
+</table>
+</div></details>
+
+<details><summary>8. Bağlam diyagramı ile 1. Düzey VAD arasındaki farkı ve Dengeleme ilkesini açıklayınız.</summary><div class="ans">
+<p><b>Bağlam diyagramı (Context):</b> Sistemi tek bir süreç (<code>0</code>) olarak gösterir. Sadece dış varlıkları ve sistem sınırından geçen ana veri akışlarını içerir; iç süreçler ve veri depoları gösterilmez.</p>
+<p><b>1. Düzey (Düzey 0) VAD:</b> Bağlamdaki tek sistem süreci daha küçük ana süreçlere (1, 2, 3...) bölünür ve temel veri depoları (D1, D2...) gösterilir.</p>
+<p><b>Dengeleme ilkesi:</b> Üst diyagramdaki bir sürecin giriş ve çıkış veri akışları, alt diyagramda aynen korunmalıdır; açıklamasız yeni giriş/çıkış eklenemez.</p>
+</div></details>
+
+<details><summary>9. Sistem temininde kurum içi geliştirme, ticari paket yazılım ve hizmet alımını karşılaştırınız.</summary><div class="ans">
+<ul>
+<li><b>Kurum içi geliştirme:</b> Artı → bilgi/yetenek kurumda kalır. Eksi → yoğun emek, gecikme, başarısızlık riski.</li>
+<li><b>Ticari paket yazılım:</b> Artı → genelde daha düşük maliyet. Eksi → işletmeye mükemmel uyum nadirdir.</li>
+<li><b>Hizmet alımı (dış kaynak):</b> Artı → az iç kaynak, hızlı kurulum, kullandıkça ödeme. Eksi → bilgi paylaşımı, kontrol ve uzmanlık kaybı.</li>
+</ul>
+</div></details>
+
+<details><summary>10. Akıllı Otopark / E-ticaret senaryosunda GRASP prensiplerini eşleştiriniz.</summary><div class="ans">
+<ul>
+<li><code>Otopark</code> sınıfının araç kaydı nesnesi oluşturması → <b>Creator (Oluşturucu)</b></li>
+<li>Ücret hesaplamasını veriye sahip <code>Odeme</code> sınıfının yapması → <b>Expert (Bilginin Uzmanı)</b></li>
+<li>Giriş/çıkış isteğini yöneten <code>GirisController</code> sınıfı → <b>Controller (Denetçi)</b></li>
+<li>Kamera sisteminin ödeme sisteminden bağımsız olması → <b>Low Coupling (Az Bağımlılık)</b></li>
+<li>Her sınıfın tek bir net işe odaklanması → <b>High Cohesion (İyi Uyum)</b></li>
+<li>Gerçek dünyada olmayan <code>VeritabaniIslem</code> sınıfı → <b>Pure Fabrication (Yapay Sınıf)</b></li>
+<li>Mobil uygulamanın VT'ye API üzerinden erişmesi → <b>Indirection (Dolaylılık–Arabirim)</b></li>
+<li>Yeni ödeme yöntemi eklenince sistemin bozulmaması → <b>Protected Variation (Değişimlerden Korunma)</b></li>
+</ul>
+</div></details>
+
+<details><summary>11. Fizibilite Proje 3 (Köy Okulu Bulut Ders Sistemi): 5 boyut hesabı ve karar</summary><div class="ans">
+<p><i>Veriler:</i> Köyde internet altyapısı yok · Maliyet: sistem 100.000 TL + yıllık bakım 20.000 TL · Yıllık fayda: 30.000 TL · Kurulum: 2 ay (hedef 6 ay) · Öğrenciler çocuk.</p>
+<ul>
+<li><b>Teknik:</b> Uygun değil (internet altyapısı yok).</li>
+<li><b>Ekonomik:</b> Uygun değil / zayıf (<code>120.000 / 30.000 = 4 yıl</code> geri dönüş süresi çok uzun).</li>
+<li><b>Operasyonel:</b> Uygun değil (internet olmadan derslerde kullanılamaz; eğitim de gerekir).</li>
+<li><b>Zaman:</b> Uygun (2 ay ≤ 6 ay hedef).</li>
+<li><b>Yasal:</b> Uygun (çocuk verisi için veli izni ve KVKK uyumu şartıyla).</li>
+</ul>
+<p><b>Karar:</b> Bu haliyle <b>reddedilmelidir</b>. Önce internet altyapısı kurulmalı veya çevrimdışı çalışan bir sistem seçilmelidir.</p>
+</div></details>
+
+<details><summary>12. Modelleme 7.6.4 (Yeraltı Treni Otomatik Bilet Makinesi): 1./2. Düzey VAD ve ER</summary><div class="ans">
+<p><i>Senaryo:</i> Makine yolculuk yeri, bilet türü ve indirim hakkı bilgilerini alır; yeterli para yatırılınca bilet ve para üstü verir, işlem sonunda istatistikleri kaydeder.</p>
+<ul>
+<li><b>1. Düzey VAD süreçleri:</b> 1. Bilet bilgisini al → 2. Ücreti hesapla → 3. Ödemeyi kontrol et → 4. Bilet bas (ve istatistiği kaydet). Veri depoları: <code>D1: İşlem kayıtları</code>, <code>D2: Günlük istatistik</code>.</li>
+<li><b>2. Düzey VAD (ücret ve ödeme alt süreçleri):</b> 2.1 Bilet türünü belirle · 2.2 Güzergâh ücretini bul · 2.3 İndirimi uygula · 3.1 Yatırılan parayı karşılaştır (yeterli değilse bekle/iptal et).</li>
+<li><b>ER diyagramı varlıkları:</b> <code>BiletTürü(BiletTuruNo, Ad, IndirimOrani)</code> · <code>Biletİşlemi(IslemNo, TarihSaat, BiletAdedi, YatirilanTutar, Ucret, ParaUstu)</code> · <code>İstasyon(IstasyonNo, IstasyonAdi)</code> · <code>Günlükİstatistik(Tarih, ToplamBilet, ToplamTutar)</code>.</li>
+</ul>
+</div></details>
+</section>
+
+<!-- ===================================================== TEST SORULARI ===================================================== -->
+<section class="topic" id="ornek-test" data-title="Sınav ve Sorular (60)">
+<h2>Alıştırma, Slayt Tarzı ve Deneme Sınavı (60 Soru)</h2>
+<p class="lead">45 kavram sorusu, hocanın slaytlarındaki vaka ve tablolardan 15 <b>Slayt Tarzı</b> soru ve 20 soruluk süreli karma <b>Deneme Sınavı</b>.</p>
+<div id="quiz"></div>
+</section>
+
+</main>
+</div>
+
+<script>
+window.QUIZ = [
+  {"t":"Giriş & BS","q":"Bir sistemin temel amacı ve 4 ana öğesi aşağıdakilerden hangisidir?","o":["Veri, Kod, Sunucu, Ekran","Plan, Analiz, Tasarım, Test","Girdi, Süreç, Çıktı, Geri Bildirim","Donanım, Yazılım, Ağ, İnsan"],"a":2,"e":"Sistem, girdileri işleyip çıktıya dönüştürür; geri bildirim performansı değerlendirir."},
+  {"t":"Giriş & BS","q":"'Ali – 50 – Vize' ifadesi ile 'Ali vizeden 50 aldı ve geçme riski var' ifadesi arasındaki fark nedir?","o":["İkisi de veridir","İlki bilgi, ikincisi veridir","İkisi de kapalı sistemdir","İlki veri, ikincisi bilgidir"],"a":3,"e":"Veri ham gerçektir; işlenip anlam kazanınca bilgi olur."},
+  {"t":"Giriş & BS","q":"Çevresiyle hiçbir etkileşimi olmayan sistemlere ne denir ve örneği hangisidir?","o":["Açık sistem – Hastane","Kapalı sistem – Saat mekanizması","Soyut sistem – Bilgisayar","Fiziksel sistem – Eğitim sistemi"],"a":1,"e":"Kapalı sistem çevreyle etkileşmez (saat mekanizması). Üniversite ve hastane açık sistemdir."},
+  {"t":"Giriş & BS","q":"Operasyonel verileri özetleyerek yöneticilere periyodik kontrol raporları sunan bilgi sistemi hangisidir?","o":["YBS","KİS","US","OOS"],"a":0,"e":"YBS (Yönetim Bilgi Sistemi) taktiksel düzeyde periyodik raporlar üretir."},
+  {"t":"Giriş & BS","q":"KDS ile Uzman Sistem (US) arasındaki en kritik fark aşağıdakilerden hangisidir?","o":["KDS sadece muhasebe için kullanılır","KDS seçenek sunar son karar insana aittir; US doğrudan hüküm/çözüm üretir","US yalnızca insan kaynaklarında kullanılır","KDS yapay zeka çıkarım motoru kullanır"],"a":1,"e":"Doktor örneği: KDS teşhis seçenekleri sunar, US ise bilgi tabanı ve çıkarım motoruyla doğrudan çözüm/reçete üretir."},
+  {"t":"Paydaşlar & SDLC","q":"Sistemin maliyeti ve getireceği kârlılıkla ilgilenen üst yönetim paydaşı hangisidir?","o":["Kullanıcılar","Kurucular","Sistem sahipleri","Tasarımcılar"],"a":2,"e":"Sistem sahipleri maliyet/kârla, kullanıcılar kolaylıkla, kurucular kodlama/kurulumla ilgilenir."},
+  {"t":"Paydaşlar & SDLC","q":"Sistem analistinin en sorumlu ve kritik rolü hangisidir?","o":["Danışman","Destekleyici uzman","Veritabanı yöneticisi","Değişim ajanı"],"a":3,"e":"Değişim ajanı değişimi başlatan katalizördür; süreç planını hazırlar ve personeli adapte eder."},
+  {"t":"Paydaşlar & SDLC","q":"Finans, İK ve üretimi tek bir merkezi veritabanında toplayan kurumsal uygulama hangisidir?","o":["ERP","CRM","SCM","EAI"],"a":0,"e":"ERP kurumsal kaynak planlamasıdır. CRM müşteri, SCM tedarik zinciri, EAI uygulama entegrasyonudur."},
+  {"t":"Paydaşlar & SDLC","q":"SDLC'de (SGYD) tüm proje zamanının %60'ına ulaşabilen aşama hangisidir?","o":["Planlama","Operasyon ve Bakım","Tasarım","Test"],"a":1,"e":"Bakım iki sebeple uzar: hataların (bugs) giderilmesi ve değişen ihtiyaçların karşılanması."},
+  {"t":"Paydaşlar & SDLC","q":"SDLC'de 'kullanıcı eğitimi ve eski sistemden yeni sisteme geçiş' hangi aşamada yapılır?","o":["Analiz","Tasarım","Uygulama (Kurulum)","Planlama"],"a":2,"e":"Sistemin kurulması, kullanıcı eğitimi ve geçiş Uygulama/Kurulum aşamasındadır."},
+  {"t":"Fizibilite","q":"Maliyeti 200.000 TL ve yıllık getirisi 100.000 TL olan bir projenin geri dönüş süresi kaç yıldır?","o":["0,5 yıl","1 yıl","4 yıl","2 yıl"],"a":3,"e":"Geri dönüş süresi = Toplam Maliyet / Yıllık Gelir = 200.000 / 100.000 = 2 yıl."},
+  {"t":"Fizibilite","q":"Köyde internet altyapısı olmadığı için bulut tabanlı ders sisteminin çalışamaması hangi fizibilitenin olumsuz olduğunu gösterir?","o":["Teknik","Zaman","Yasal","Hepsi uygun"],"a":0,"e":"Gerekli altyapı (internet) yoksa proje teknik olarak uygun değildir."},
+  {"t":"Fizibilite","q":"KVKK aydınlatma metni, çocuk verisinde veli izni ve kart ödemesinde lisanslı kuruluş şartı hangi fizibilitededir?","o":["Operasyonel","Yasal","Ekonomik","Zaman"],"a":1,"e":"Hukuki gereklilikler ve veri koruma şartları yasal fizibilite kapsamındadır."},
+  {"t":"Gereksinimler","q":"Aşağıdakilerden hangisi İŞLEVSEL (functional) bir gereksinimdir?","o":["Sistem hafta içi 08:00–17:00 arası çalışmalı","Randevu listesi 3 saniyede açılmalı","Doktorlar tahlil sonuçlarını ekranda görebilmeli","Günlük arıza süresi 5 dakikayı geçmemeli"],"a":2,"e":"İşlevsel gereksinim sistemin NE yapacağını; işlevsel olmayan NE KADAR İYİ yapacağını belirtir."},
+  {"t":"Gereksinimler","q":"Gereksinim aşamasında 1 birim maliyeti olan bir hatanın operasyon ve bakım aşamasında düzeltme maliyeti yaklaşık kaç katına çıkabilir?","o":["2–3 kat","5–10 kat","10–20 kat","40–1000 kat"],"a":3,"e":"Hata ne kadar geç bulunursa düzeltme maliyeti o kadar büyür (bakımda 40–1000×)."},
+  {"t":"Gereksinimler","q":"'Sistem çok hızlı olsun' gereksiniminin 'Randevu listesi 3 saniyede açılsın' olarak düzeltilmesi hangi kalite ölçütünü sağlar?","o":["Onaylanabilirlik (test edilebilirlik)","Gereklilik","Tutarlılık","Tamlık"],"a":0,"e":"Onaylanabilirlik, gereksinimin testlerde ölçülebilir ve gözlemlenebilir olmasıdır."},
+  {"t":"Gereksinimler","q":"Problemin kök nedenlerini malzeme, makine, insan gücü, metot ve çevre kategorilerinde analiz eden araç hangisidir?","o":["Karar tablosu","Balık kılçığı (Ishikawa) diyagramı","Bağlam diyagramı","Veri sözlüğü"],"a":1,"e":"Balık kılçığı diyagramının fikir babası Kaoru Ishikawa'dır; sağ başta problem yazılır."},
+  {"t":"Gereksinimler","q":"Whitten & Bentley'nin 6 gereksinim sınıfından 'aynı hasta bilgisinin tekrar tekrar girilmemesi' hangisine girer?","o":["Performans","Ekonomi","Etkinlik","Servis"],"a":2,"e":"Etkinlik, tekrarlanan adımları ve kaynak kaybını azaltarak en az kayıpla çıktı üretmeyi ifade eder."},
+  {"t":"Gerçek Bulma","q":"500 hastaya e-posta ile hızlı ve ucuz şekilde memnuniyet sorusu sormak için en uygun teknik hangisidir?","o":["Gözlem","Mülakat","Prototipleme","Anket"],"a":3,"e":"Çok kişiden hızlı ve ucuz veri toplamak için anket kullanılır; ancak vücut dili gözlenemez."},
+  {"t":"Gerçek Bulma","q":"'Bu operatör kodunu kullanmayacaksın, değil mi?' sorusu mülakatta kaçınılacak hangi soru türüne örnektir?","o":["Yönlendirici","Açık uçlu","Soruşturma","Derecelendirme"],"a":0,"e":"Yönlendirici soru, cevabı görüşülen kişinin ağzına verir ve gerçek fikri gizler."},
+  {"t":"Gerçek Bulma","q":"Ortak gereksinim planlaması (JAD) oturumunu yöneten tarafsız 'hakem' rolü hangisidir?","o":["Sponsor","Kolaylaştırıcı","Yazıcı","Kullanıcı"],"a":1,"e":"Sponsor projenin patronudur, yazıcı (analist) not tutar, kolaylaştırıcı toplantıyı tarafsız yönetir."},
+  {"t":"Gerçek Bulma","q":"Gözlem tekniği uygulanırken aşağıdakilerden hangisi DOĞRU bir davranıştır?","o":["Sadece en sakin saatlerde gözlem yapmak","Çalışanı iş başında sık sık bölüp soru sormak","Yöneticiden izin alıp normal ve yoğun saatlerde ayrı gözlemek","Ön kabullere göre not almak"],"a":2,"e":"Gözlemde izin alınır, sessiz kalınır ve hem normal hem yoğun iş yükünde gözlem yapılır."},
+  {"t":"Modelleme","q":"Veri Akış Diyagramında (VAD) aşağıdakilerden hangisi ÇİZİLEMEZ (kural ihlalidir)?","o":["Dış varlık → Süreç","Süreç → Veri deposu","Süreç → Dış varlık","Dış varlık → Veri deposu (doğrudan)"],"a":3,"e":"Dış varlık ile veri deposu arasında doğrudan akış çizilmez; arada mutlaka bir süreç bulunmalıdır."},
+  {"t":"Modelleme","q":"Sistemi tek bir süreç (0) olarak gösteren ve iç detayları gizleyen VAD düzeyi hangisidir?","o":["Bağlam (Context) diyagramı","Düzey 0","Düzey 2","Fiziksel VAD"],"a":0,"e":"Bağlam diyagramı sistem sınırını, dış varlıkları ve ana akışları tek süreç (0) etrafında gösterir."},
+  {"t":"Modelleme","q":"Üst diyagramdaki bir sürecin giriş ve çıkış verilerinin alt diyagramda aynen korunması ilkesine ne denir?","o":["Soyutlama","Dengeleme","Kapsülleme","Normalleştirme"],"a":1,"e":"Dengeleme ilkesi gereği alt düzey VAD'de üst düzeydeki akışlar korunur, açıklamasız yeni akış eklenmez."},
+  {"t":"Modelleme","q":"Veri sözlüğünde 'Siparis = SiparisNo + {SiparisKalemi}' ifadesindeki süslü parantez { } ne anlama gelir?","o":["Seçimlik veri","Anahtar alan","Tekrarlı veri (birden fazla kez bulunabilir)","Yorum satırı"],"a":2,"e":"+ bileşik veriyi, { } tekrarlı veriyi (ör. bir siparişte birden fazla kalem) gösterir."},
+  {"t":"Modelleme","q":"Birden çok koşulun her kombinasyonunda hangi eylemin yapılacağını tablo hâlinde gösteren araç hangisidir?","o":["Veri sözlüğü","ER diyagramı","Durum geçiş diyagramı","Karar tablosu"],"a":3,"e":"Karar tablosu 4 bölümdür: koşullar, koşul alternatifleri, eylemler ve eylem kayıtları (X)."},
+  {"t":"UML & Tasarım","q":"Bir kullanım durumundaki nesnelerin birbirine hangi mesajları HANGİ SIRAYLA gönderdiğini gösteren UML diyagramı hangisidir?","o":["Dizge (Sequence) diyagramı","Sınıf diyagramı","Kullanım durum diyagramı","Paket diyagramı"],"a":0,"e":"Dizge diyagramında katılımcılar üstte yer alır; kesikli hayat çizgisi ve oklarla mesaj sırası gösterilir."},
+  {"t":"UML & Tasarım","q":"Tek bir sınıfın olaylara tepki olarak bir durumdan diğerine nasıl geçtiğini gösteren UML diyagramı hangisidir?","o":["Etkinlik diyagramı","Durum geçiş diyagramı","Bileşen diyagramı","Dağılım diyagramı"],"a":1,"e":"Durum geçiş diyagramı başlangıç (dolu daire) ve bitiş (daire içinde dolu daire) düğümleriyle tek sınıfı modeller."},
+  {"t":"UML & Tasarım","q":"Kullanıcı arayüzü ve gezinim tasarımında menü için önerilen sınır nedir?","o":["En fazla 20 seçenek, en fazla 5 tık","Sınırsız seçenek, tek tık","Ana menüde en fazla 8 seçenek, en fazla 3 tık","En fazla 3 seçenek, en fazla 8 tık"],"a":2,"e":"Tutarlılık ve az çaba ilkesi: ana menüde en fazla 8 seçenek ve en fazla 3 tıklama kuralı."},
+  {"t":"UML & Tasarım","q":"Bir formda girilen değerin belirlenen minimum ve maksimum sınırlar içinde olup olmadığını denetleyen doğrulama türü hangisidir?","o":["Tamlık","Biçim","Veritabanı kontrolü","Aralık"],"a":3,"e":"5 doğrulama kontrolü: Tamlık, Biçim, Aralık (min-max), Tutarlılık, Veritabanı."},
+  {"t":"UML & Tasarım","q":"Kurumda yazılımı dışarıdan kullandıkça ödeme şeklinde temin etmenin en önemli dezavantajı nedir?","o":["Bilgi paylaşımı, kontrol ve uzmanlık kaybı","Kurulumun çok yavaş olması","Hiçbir dış kaynak kullanılamaması","Çok fazla dahili personel gerektirmesi"],"a":0,"e":"Hizmet alımı hızlı ve az iç kaynaklıdır ama kontrol/uzmanlık kaybı riski taşır."},
+  {"t":"OOP & GRASP","q":"Sınıf (Class) ve Nesne (Object) için aşağıdakilerden hangisi DOĞRUDUR?","o":["Sınıf bellekte yer kaplar, nesne kaplamaz","Sınıf şablondur (plan), nesne ondan üretilen gerçek örnektir","Bir sınıftan yalnızca bir nesne üretilebilir","Nesne yalnızca metotlardan oluşur"],"a":1,"e":"Kalıp = Sınıf (yer kaplamaz), kurabiye = Nesne (bellekte yer kaplar)."},
+  {"t":"OOP & GRASP","q":"'SesCikar()' metodunun Kedi sınıfında 'Miyav', Köpek sınıfında 'Hav hav' şeklinde farklı çalışması hangi OOP ilkesidir?","o":["Kapsülleme","Kalıtım","Çok biçimlilik (Polymorphism)","Soyutlama"],"a":2,"e":"Aynı işlemin farklı sınıflarda farklı davranması çok biçimliliktir (polymorphism)."},
+  {"t":"OOP & GRASP","q":"Bir öğrencinin not ortalamasını hesaplama sorumluluğunun, not bilgisine sahip olan Ogrenci sınıfına verilmesi hangi GRASP prensibidir?","o":["Creator","Pure Fabrication","Indirection","Expert (Bilginin Uzmanı)"],"a":3,"e":"Bilginin Uzmanı (Expert): Bilgi kimdeyse işlem o sınıfta olmalıdır."},
+  {"t":"Fizibilite","q":"Bir marketin online sipariş projesinde siparişi teslim edecek kurye bulunmaması hangi fizibilitenin 'şartlı uygun' çıkmasına neden olur?","o":["Operasyonel fizibilite","Teknik fizibilite","Zaman fizibilitesi","Yasal fizibilite"],"a":0,"e":"Günlük işleyişi yürütecek personel/kurye eksikliği operasyonel fizibilite sorunudur."},
+  {"t":"Fizibilite","q":"Geliştirme 3 ay ve test 1 ay süren bir projenin hedef teslim süresi 3 ay ise hangi fizibilite olumsuz değerlendirilir?","o":["Teknik","Zaman","Ekonomik","Yasal"],"a":1,"e":"Toplam 4 ay > hedef 3 ay olduğundan 1 aylık açık vardır; zaman fizibilitesi uygun değildir."},
+  {"t":"Gerçek Bulma","q":"Sistem tasarım yaklaşımlarından RAD ve JAD arasındaki ilişki nedir?","o":["İkisi birbirini yasaklayan zıt yöntemlerdir","JAD yalnızca kodlama sonrası bakım aşamasında kullanılır","JAD, RAD yaklaşımının başlıca bileşenidir","RAD hiçbir prototip içermez"],"a":2,"e":"Hızlı uygulama geliştirme (RAD) model+prototip döngüsü kullanır; ortak uygulama geliştirme (JAD) atölyeleri RAD bileşenidir."},
+  {"t":"UML & Tasarım","q":"Bordro gibi biriken verilerin belirli aralıklarla tek seferde işlendiği girdi yöntemi hangisidir?","o":["Çevrimiçi işlem","Gerçek zamanlı akış","Etkileşimli çizim","Toplu (batch) işlem"],"a":3,"e":"Her kayıt anında girilirse çevrimiçi (ör. kütüphane), birikip tek seferde işlenirse toplu (ör. bordro) işlemdir."},
+  {"t":"UML & Tasarım","q":"Kullanım durum (Use Case) diyagramında bir kullanım durumunun HER ZAMAN çalıştırdığı ortak adımlar hangi ilişkiyle bağlanır?","o":["<<include>>","<<extend>>","<<aggregate>>","<<private>>"],"a":0,"e":"<<include>> zorunlu/her zaman çalışan ortak adımı, <<extend>> seçime bağlı/karmaşık adımı gösterir."},
+  {"t":"UML & Tasarım","q":"Veritabanı dosya türlerinden iş olaylarını tutan ve güncelleme geçmişini kaydeden dosya çifti hangisidir?","o":["Master – Tablo sorgu","Hareket – Denetim","Belge/Arşiv – Master","Tablo sorgu – Arşiv"],"a":1,"e":"Hareket dosyası iş olaylarını, denetim dosyası ise güncelleme kayıtlarını tutar. Master kalıcı kayıtlardır."},
+  {"t":"OOP & GRASP","q":"Gerçek dünyada karşılığı olmayan ancak sistemdeki karmaşıklığı azaltmak ve düzeni artırmak için oluşturulan VeritabaniIslem sınıfı hangi GRASP prensibidir?","o":["Creator (Oluşturucu)","Expert (Bilginin Uzmanı)","Pure Fabrication (Yapay Sınıf)","Controller (Denetçi)"],"a":2,"e":"Pure Fabrication, sorumluluğu düzenlemek için tasarımcının yapay olarak eklediği yardımcı sınıftır."},
+  {"t":"OOP & GRASP","q":"Mobil uygulamanın doğrudan veritabanına bağlanmak yerine araya API koyarak iletişim kurması hangi GRASP prensibidir?","o":["Polymorphism","High Cohesion","Creator","Indirection (Dolaylılık–Arabirim)"],"a":3,"e":"Indirection, iki sınıf/katman arasına aracı koyarak (ör. API veya garson) doğrudan bağımlılığı azaltır."},
+  {"t":"OOP & GRASP","q":"Yeni bir ödeme yöntemi (ör. dijital cüzdan) eklendiğinde tüm sistemin değiştirilmek zorunda kalmaması hangi GRASP prensibiyle sağlanır?","o":["Protected Variation (Değişimlerden Korunma)","Low Coupling","Expert","Pure Fabrication"],"a":0,"e":"Protected Variation, sistemi olası değişim noktalarından etkilenmeyecek şekilde tasarlamaktır."},
+  {"t":"OOP & GRASP","q":"Bir sınıfın öğrenci kaydı, maaş hesaplama ve güvenliği aynı anda yapmak yerine tek bir net işe odaklanması hangi GRASP prensibidir?","o":["High Cohesion (İyi Uyum)","Indirection","Creator","Polymorphism"],"a":0,"e":"High Cohesion, her sınıfın tek ve net bir sorumluluğa odaklanarak düzeni artırmasıdır."}
+];
+
+window.SLIDE_QUIZ = [
+  {"t":"Giriş & BS","ctx":"<p><b>Kafeterya Sistemi (Hafta 7):</b> (1) Çay, kahve, müşteri siparişi · (2) Yemeğin hazırlanması ve servis · (3) Fiş/fatura ve hazırlanmış içecek · (4) Müşteri memnuniyeti, şikâyetler ve tekrar gelen müşteri sayısı.</p>","q":"Kafeterya sisteminde numaralandırılan öğelerden hangisi Geri Bildirim (Feedback) öğesidir?","o":["(1) Çay, kahve, müşteri siparişi","(4) Müşteri memnuniyeti, şikâyetler ve tekrar gelen müşteri sayısı","(2) Yemeğin hazırlanması ve servis","(3) Fiş/fatura ve hazırlanmış içecek"],"a":1,"e":"Geri bildirim sistemin performansını değerlendirmek için kullanılan bilgidir (memnuniyet, şikâyet, satış raporları)."},
+  {"t":"Giriş & BS","ctx":"<p><b>HBYS Tartışma Sorusu (Hafta 1):</b> Bir hastanede Sistem A doktorun önüne olası teşhisleri seçenek olarak koyar; doktor isterse farklı tedavi seçer. Sistem B ise bilgi tabanı ve çıkarım motoruyla doğrudan teşhis koyup reçete yazar.</p>","q":"Sistem A ve Sistem B sırasıyla hangi bilgi sistemi türleridir?","o":["A: Karar Destek Sistemi (KDS) — B: Uzman Sistem (US)","A: Uzman Sistem (US) — B: KDS","A: Kayıt İşleme (KİS) — B: YBS","A: Ofis Otomasyon (OOS) — B: GKDS"],"a":0,"e":"KDS seçenek üretir ve son kararı insana bırakır; Uzman Sistem ise kural seti ve çıkarım motoruyla doğrudan hüküm üretir."},
+  {"t":"Paydaşlar & SDLC","ctx":"<p><b>SDLC Eşleştirme (Hafta 7):</b><br>1. Kullanıcılarla görüşme → Analiz<br>2. Programın kodlanması → Geliştirme<br>3. Ekran tasarımlarının belirlenmesi → Test<br>4. Projenin neden yapılacağının belirlenmesi → Planlama</p>","q":"Yukarıdaki SDLC eşleştirmelerinden hangisi YANLIŞTIR?","o":["1. Kullanıcılarla görüşme → Analiz","2. Programın kodlanması → Geliştirme","4. Projenin neden yapılacağının belirlenmesi → Planlama","3. Ekran tasarımlarının belirlenmesi → Test"],"a":3,"e":"Ekran tasarımlarının belirlenmesi Test değil, Tasarım aşamasında yapılır."},
+  {"t":"Fizibilite","ctx":"<table><thead><tr><th>Kalem</th><th>Değer</th></tr></thead><tbody><tr><td>Yazılım / Bakım / Eğitim</td><td>150.000 + 30.000 + 20.000 TL</td></tr><tr><td>Yıllık gelir artışı</td><td>120.000 TL</td></tr><tr><td>Süre (geliştirme + test)</td><td>3 ay + 1 ay (Hedef: 3 ay)</td></tr><tr><td>Kurye / Ödeme</td><td>Kurye yok; kartlı ödeme (KVKK)</td></tr></tbody></table>","q":"Market Online Sipariş projesinde geri dönüş süresi ve 'Uygun Değil' çıkan fizibilite boyutu hangisidir?","o":["≈ 1,7 yıl — Zaman fizibilitesi (4 ay > 3 ay)","≈ 4 yıl — Ekonomik fizibilite","≈ 1,7 yıl — Teknik fizibilite","≈ 0,6 yıl — Yasal fizibilite"],"a":0,"e":"Toplam maliyet 200.000 / 120.000 ≈ 1,7 yıl (ekonomik uygun). Süre 3+1=4 ay > hedef 3 ay olduğu için Zaman fizibilitesi uygun değildir."},
+  {"t":"Fizibilite","ctx":"<p><b>Proje 3 – Köy Okulu Bulut Ders Sistemi:</b> Köyde internet altyapısı yok. Maliyet: 100.000 + 20.000 = 120.000 TL, yıllık fayda: 30.000 TL. Kurulum: 2 ay (hedef: 6 ay). Öğrenciler çocuk (veli izni + KVKK).</p>","q":"Bu projenin 5 fizibilite sonucu ve nihai kararı hangisidir?","o":["Tüm fizibiliteler uygun → Onaylanır","Yalnızca Zaman ve Yasal uygun; Teknik, Ekonomik ve Operasyonel uygun değil → Reddedilir","Teknik uygun, Yasal uygun değil → İptal","Ekonomik uygun (4 ay), Zaman uygun değil → Ertelenir"],"a":1,"e":"2 ay ≤ 6 ay (Zaman uygun) ve veli izni+KVKK ile Yasal uygun. İnternet yok (Teknik/Operasyonel olumsuz) ve 120k/30k=4 yıl (Ekonomik zayıf) → Red."},
+  {"t":"Gereksinimler","ctx":"<p>Bir üniversitenin yeni kayıt sistemi çok hızlı ve hatasız çalışmaktadır; ancak okulun zorunlu kıldığı <i>\"danışman onayı\"</i> adımı sisteme hiç eklenmemiştir.</p>","q":"Bu örnek gereksinim analizi açısından neyi gösterir?","o":["Donanımın yetersiz olduğunu","Test aşamasına hiç gerek olmadığını","Teknik olarak iyi, gereksinim olarak eksik olduğunu (önce 'NE?' sorusunun atlandığını)","Bakım maliyetinin her zaman sıfır olduğunu"],"a":2,"e":"Tecrübesiz analist hemen 'NASIL?' (teknik çözüm) aramaya başlar; oysa önce 'NE?' (işlevsel gereksinimler) eksiksiz belirlenmelidir."},
+  {"t":"Gereksinimler","ctx":"<p><b>Hastane Örneği:</b><br>• (1) Randevu sorgusu en geç 3 saniyede sonuçlanmalı.<br>• (2) Reçete; TC no, ilaç adı, doz ve tarih içermeli.<br>• (3) Aynı hasta bilgisi bir kez girilmeli, tekrar girilmemeli.<br>• (4) Doktor ve sekreter için eğitim ve kılavuz hazırlanmalı.</p>","q":"Whitten & Bentley'nin 6 gereksinim sınıfına göre (1)–(4) doğru sıralaması hangisidir?","o":["Bilgi – Performans – Servis – Etkinlik","Ekonomi – Güvenlik – Performans – Bilgi","Performans – Etkinlik – Bilgi – Ekonomi","Performans – Bilgi – Etkinlik – Servis"],"a":3,"e":"3 sn → Performans, içerik/alanlar → Bilgi, tekrarlı işi önleme → Etkinlik, eğitim/kılavuz → Servis."},
+  {"t":"Gereksinimler","ctx":"<p><b>Kötü gereksinim:</b> \"Sistem hiç arızalanmasın.\"<br><b>Düzeltilmiş gereksinim:</b> \"Günlük arıza süresi 5 dakikayı aşmasın.\"</p>","q":"Bu düzeltme 7 gereksinim kalite ölçütünden hangisini sağlar?","o":["Gerçeklenebilirlik","Tutarlılık","Gereklilik","Takip edilebilirlik"],"a":0,"e":"Hiç arızalanmama mevcut kaynak/kısıtlarla mümkün değildir; günlük 5 dk sınırı gerçeklenebilir bir hedeftir."},
+  {"t":"Gerçek Bulma","ctx":"<p><b>Şehir Hastanesi Senaryosu:</b> Analist Ayşe, 2.400 şikâyet formundan rastgele 120'sini seçip inceliyor; ardından aynı sorunu çözmüş olan komşu ilin hastanesini ziyaret edip 15 dakikalık randevu dilimi uygulamasını görüyor.</p>","q":"Ayşe sırasıyla hangi iki gerçekleri bulma tekniğini kullanmıştır?","o":["Anket ve Prototipleme","Belge/form örnekleme ve Araştırma/ziyaret","Mülakat ve Gözlem","JAD ve Beyin fırtınası"],"a":1,"e":"Formların hepsini okumak yerine bir kısmını seçmek örnekleme; benzer işletmeye gitmek araştırma/ziyaret tekniğidir."},
+  {"t":"Gerçek Bulma","ctx":"<p><b>Mülakat Soruları:</b><br>(1) \"Raporda sütunların her ikisini de bulundurmak <i>zorunda mıyız?</i>\"<br>(2) \"Bu operatör kodunu kullanmayacaksın, <i>değil mi?</i>\"<br>(3) \"Kaç koda ihtiyaç var? <i>Bence 20 yeter.</i>\"</p>","q":"Bu üç hatalı soru türünün sırasıyla doğru eşleştirmesi hangisidir?","o":["Yönlendirici – Yüklü – Yanlı","Yanlı – Açık uçlu – Kapalı uçlu","Yüklü – Yönlendirici – Yanlı","Kapalı uçlu – Soruşturma – Derecelendirme"],"a":2,"e":"Duygu/vurgu → Yüklü, cevabı ağzına verme → Yönlendirici, kendi fikrini söyleme → Yanlı soru."},
+  {"t":"Gerçek Bulma","ctx":"<p><b>Hastane Ortak Çalıştayı (JAD):</b> Oturumu açan ve katılımcıları belirleyen <b>Başhekim</b>, tarafsız yöneten <b>dış uzman</b>, bütçe ve süreyi onaylayan <b>hastane müdürü</b> ve her şeyi kaydeden <b>analist</b>.</p>","q":"Bu kişilerin JAD rolleri sırasıyla hangisidir?","o":["Yönetici – Yazıcı – Sponsor – BT Çalışanı","Kolaylaştırıcı – Sponsor – Kullanıcı – Yazıcı","Sponsor – BT Çalışanı – Kolaylaştırıcı – Kullanıcı","Sponsor – Kolaylaştırıcı – Yönetici – Yazıcı"],"a":3,"e":"Başhekim = Sponsor, dış uzman = Kolaylaştırıcı, müdür = Yönetici, analist = Yazıcı."},
+  {"t":"Modelleme","ctx":"<table><thead><tr><th>KOŞULLAR</th><th>K1</th><th>K2</th><th>K3</th><th>K4</th></tr></thead><tbody><tr><td>Stok yeterli mi?</td><td>E</td><td>E</td><td>H</td><td>H</td></tr><tr><td>Ödeme onaylandı mı?</td><td>E</td><td>H</td><td>E</td><td>H</td></tr></tbody></table>","q":"Verilen sipariş onayı karar tablosunda K3 kuralı (Stok=Hayır, Ödeme=Evet) için hangi eylem işaretlenir?","o":["Stok yetersiz bildir","Siparişi onayla","Ödeme bekleniyor","Hem onayla hem stok yetersiz bildir"],"a":0,"e":"Stok yoksa ödeme durumundan bağımsız olarak (K3 ve K4) 'Stok yetersiz bildir' eylemi işaretlenir."},
+  {"t":"Modelleme","ctx":"<p><b>ABC Spor Müşteri Destek (7.6.3):</b> Bağlam diyagramında <code>Müşteri</code> ile <code>0. Müşteri Destek Sistemi</code> arasında yalnızca <i>Talep/ek bilgi</i> ve <i>Yanıt/durum</i> akışları çizilmiş; 1. Düzey VAD'de ise açıklamasız yeni bir dış akış eklenmiştir.</p>","q":"Bu durum VAD'deki hangi kuralın ihlalidir?","o":["Atomik nitelik kuralı","Dengeleme ilkesi","Kardinalite kuralı","Kapsülleme ilkesi"],"a":1,"e":"Dengeleme ilkesine göre üst diyagramdaki (Bağlam) giriş ve çıkış akışları alt diyagramda (1. Düzey) aynen korunmalıdır."},
+  {"t":"Modelleme","ctx":"<p><b>Yeraltı Treni Otomatik Bilet Makinesi (7.6.4):</b> Yolcudan bilet seçimi alınıp ücret hesaplanacak, para kontrol edilip bilet basılacak; kalıcı olarak da <i>Bilet Türü, Bilet İşlemi, İstasyon</i> ve <i>Günlük İstatistik</i> verileri saklanacaktır.</p>","q":"İşlem/veri hareketini ve kalıcı veri yapısını göstermek için hangi iki model kullanılır?","o":["Sadece karar ağacı","Sadece balık kılçığı diyagramı","Veri akış diyagramı (VAD) ve Varlık–İlişki (ER) diyagramı","Veri sözlüğü ve durum geçiş diyagramı"],"a":2,"e":"VAD işlem ve veri hareketini (bilet al → ücret → ödeme → bas), ER ise kalıcı veri varlıkları ve ilişkilerini gösterir."},
+  {"t":"OOP & GRASP","ctx":"<p><b>Akıllı Otopark Vakası (Bölüm 12):</b><br>• (1) Otopark sınıfı araç kaydı oluşturur.<br>• (2) Ücret hesaplamasını ödeme sınıfı yapar.<br>• (3) Giriş kontrol sınıfı işlemleri yönetir.<br>• (4) Kamera sistemi ödeme sisteminden bağımsızdır.</p>","q":"Bu dört tasarım kararının GRASP prensipleri karşılıkları sırasıyla hangisidir?","o":["Expert – Creator – Low Coupling – Controller","Pure Fabrication – Indirection – Creator – Expert","Creator – Expert – Controller – Low Coupling","Controller – Polymorphism – Expert – Creator"],"a":2,"e":"İçeren oluşturur (Creator), bilgi sahibi hesaplar (Expert), isteği yönlendirir (Controller), bağımsızlık (Low Coupling)."}
+];
+</script>
+<script src="app.js"></script>
+</body>
+</html>

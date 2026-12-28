@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem('color-scheme')??'light dark';}catch{}</script>
+<title>Sınav Çalışma</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a href="index.html" class="home-brand">Sınav Çalışma</a>
+  <nav aria-label="Dersler">
+    <a href="vtys.html">Veri Tabanı</a>
+    <a href="sistem.html">Sistem Analizi</a>
+  </nav>
+  <span class="spacer"></span>
+  <div class="header-actions">
+    <button type="button" id="themeToggle" class="icon-btn" aria-label="Temayı değiştir" title="Temayı değiştir">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="home">
+  <h1>Sınav Çalışma Notları</h1>
+  <p class="home-sub">Öğr. Gör. Okan OKTA ders materyalleri. Her dersin sağ üstünden <b>Sıfırdan</b> ve <b>Hızlı Tekrar</b> modları arasında geçebilir, bölüm bölüm çalışıp 20 soruluk süreli deneme çözebilirsin.</p>
+
+  <div class="course-grid">
+    <article class="course-card" data-course-card="vtys" data-total-sifir="16" data-total-tekrar="8">
+      <h2>Veri Tabanı ve Yönetimi</h2>
+      <p>Veri modelleri, üç düzeyli mimari, ER, UML, ilişkisel model, ilişkisel cebir, SQL, JOIN, alt sorgu, View, Trigger, ACID ve saklı yordamlar.</p>
+      <div class="course-facts">14 bölüm · 6 özet · 12 klasik · 60 soru</div>
+      <div class="course-prog">
+        <span class="course-prog-text">İlerleme yükleniyor…</span>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="course-actions">
+        <a href="vtys.html" class="btn primary" data-set-mode="sifir">Sıfırdan</a>
+        <a href="vtys.html" class="btn" data-set-mode="tekrar">Hızlı Tekrar</a>
+      </div>
+    </article>
+
+    <article class="course-card course-sistem" data-course-card="sistem" data-total-sifir="11" data-total-tekrar="8">
+      <h2>Sistem Analizi ve Tasarımı</h2>
+      <p>Sistem öğeleri, bilgi sistemleri, SDLC, fizibilite, gereksinimler, gerçek bulma teknikleri, VAD, karar tablosu, veri sözlüğü, UML, tasarım ve GRASP.</p>
+      <div class="course-facts">9 bölüm · 6 özet · 12 klasik · 60 soru</div>
+      <div class="course-prog">
+        <span class="course-prog-text">İlerleme yükleniyor…</span>
+        <div class="bar"><i></i></div>
+      </div>
+      <div class="course-actions">
+        <a href="sistem.html" class="btn primary" data-set-mode="sifir">Sıfırdan</a>
+        <a href="sistem.html" class="btn" data-set-mode="tekrar">Hızlı Tekrar</a>
+      </div>
+    </article>
+  </div>
+
+  <p class="home-note"><b>Önerilen sıra:</b> Hiç bilmiyorsan <b>Sıfırdan</b> modunda sırayla ilerleyip her bölümün sonundaki soruyu çöz, sonra 20 soruluk denemede 70–80 üstünü yakala. Ortalama bilgin varsa doğrudan <b>Hızlı Tekrar</b> ve <b>Deneme Sınavı</b> ile eksik başlıkları tespit et.</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
