@@ -850,8 +850,28 @@ BEGIN
   INSERT INTO hesap_hareket VALUES (p_hareket, CURRENT_DATE, p_musteri, 'odeme', p_tutar);
 END; $$;
 
-<span class="c">-- Fatura oluştur: ÖNCE üst tablo (fatura), SONRA alt tablo (fatura_satir) – FK sırası!</span>
-<span class="c">-- Satış iptali: ÖNCE alt tablodan (fatura_satir) sil, SONRA üst tablodan (fatura)</span></code></pre>
+<span class="c">-- Borç devri (2 × UPDATE): gönderenden düş, alıcıya ekle</span>
+CREATE OR REPLACE PROCEDURE borc_devret(p_gonderen INT, p_alici INT, p_tutar NUMERIC)
+LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE musteri SET bakiye = bakiye - p_tutar WHERE musteri_no = p_gonderen;
+  UPDATE musteri SET bakiye = bakiye + p_tutar WHERE musteri_no = p_alici;
+END; $$;
+CALL borc_devret(1, 2, 50.00);
+
+<span class="c">-- Satış iptali (2 × DELETE + 2 × UPDATE): ÖNCE alt tablo (fatura_satir), SONRA üst tablo (fatura)</span>
+CREATE OR REPLACE PROCEDURE satis_iptal(
+  p_fatura INT, p_musteri INT, p_urun VARCHAR, p_adet INT, p_tutar NUMERIC)
+LANGUAGE plpgsql AS $$
+BEGIN
+  DELETE FROM fatura_satir WHERE fatura_no = p_fatura;
+  DELETE FROM fatura WHERE fatura_no = p_fatura;
+  UPDATE urun SET stok = stok + p_adet WHERE urun_kod = p_urun;
+  UPDATE musteri SET bakiye = bakiye - p_tutar WHERE musteri_no = p_musteri;
+END; $$;
+CALL satis_iptal(1002, 2, 'DFT-01', 1, 60.00);
+
+<span class="c">-- Fatura oluştur: ÖNCE üst tablo (fatura), SONRA alt tablo (fatura_satir) – FK sırası!</span></code></pre>
 <table>
 <tr><th>Konu</th><th>PostgreSQL</th><th>SQL Server (MSSQL)</th></tr>
 <tr><td>Oluşturma</td><td><code>CREATE OR REPLACE PROCEDURE</code></td><td><code>CREATE (OR ALTER) PROCEDURE</code></td></tr>
