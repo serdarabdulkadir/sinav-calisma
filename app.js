@@ -531,10 +531,11 @@
   });
 
   /* =========================================================
-     9) Üç Modlu Sınav Sistemi: Alıştırma + Slayt Tarzı + Karma Deneme
+     9) Dört Modlu Sınav Sistemi: Alıştırma + Slayt + Yazılı + Deneme
      ========================================================= */
   const Q = window.QUIZ || [];
   const SQ = window.SLIDE_QUIZ || [];
+  const WQ = window.WRITTEN_QUIZ || [];
   const box = document.getElementById('quiz');
 
   function escHtml(s) {
@@ -543,6 +544,19 @@
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
+  }
+
+  function normTr(s) {
+    return String(s ?? '')
+      .toLocaleLowerCase('tr')
+      .replace(/ı/g, 'i')
+      .replace(/ş/g, 's')
+      .replace(/ğ/g, 'g')
+      .replace(/ü/g, 'u')
+      .replace(/ö/g, 'o')
+      .replace(/ç/g, 'c')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 
   function shuffleArr(arr) {
@@ -585,8 +599,9 @@
   if (box && Q.length) {
     const EXAM_COUNT = 20;
     const EXAM_SECONDS = 25 * 60;
+    const WKEY = 'sc_written_' + course;
 
-    let quizMode = 'practice'; // 'practice' | 'slide' | 'exam'
+    let quizMode = 'practice'; // 'practice' | 'slide' | 'written' | 'exam'
 
     // Alıştırma (kavram) durumu
     let order = Q.map((_, i) => i);
@@ -599,6 +614,15 @@
     let slideState = {};
     let slideOnlyWrong = false;
     let slideTopicFilter = '';
+
+    // Yazılı sınav durumu (localStorage'da saklanır)
+    let writtenAnswers = {};
+    try { writtenAnswers = JSON.parse(localStorage.getItem(WKEY) || '{}'); } catch {}
+    let writtenChecked = {};
+    let writtenShowModel = {};
+    const saveWritten = () => {
+      try { localStorage.setItem(WKEY, JSON.stringify(writtenAnswers)); } catch {}
+    };
 
     // Karma deneme sınavı (12 kavram + 8 slayt tarzı)
     let examItems = []; // { q, key }
@@ -627,11 +651,119 @@
 
     function tabsHtml() {
       return `
-        <div class="quiz-mode-tabs" role="tablist" aria-label="Test modu">
+        <div class="quiz-mode-tabs" role="tablist" aria-label="Test modu" style="flex-wrap:wrap">
           <button type="button" role="tab" aria-selected="${quizMode === 'practice'}" class="${quizMode === 'practice' ? 'active' : ''}" data-qm="practice">Alıştırma (${Q.length})</button>
           ${SQ.length ? `<button type="button" role="tab" aria-selected="${quizMode === 'slide'}" class="${quizMode === 'slide' ? 'active' : ''}" data-qm="slide">Slayt Tarzı (${SQ.length})</button>` : ''}
+          ${WQ.length ? `<button type="button" role="tab" aria-selected="${quizMode === 'written'}" class="${quizMode === 'written' ? 'active' : ''}" data-qm="written">Yazılı Sınav (${WQ.length})</button>` : ''}
           <button type="button" role="tab" aria-selected="${quizMode === 'exam'}" class="${quizMode === 'exam' ? 'active' : ''}" data-qm="exam">Deneme Sınavı (${EXAM_COUNT} · 25 dk)</button>
         </div>`;
+    }
+
+    function evalWritten(q, rawText) {
+      const text = normTr(rawText);
+      const kws = q.keywords || [];
+      let hit = 0;
+      const results = kws.map((k) => {
+        const ok = k.any.some((term) => text.includes(normTr(term)));
+        if (ok) hit++;
+        return { label: k.label, ok };
+      });
+      const pct = kws.length ? Math.round((hit / kws.length) * 100) : 0;
+      return { hit, total: kws.length, pct, results };
+    }
+
+    function renderWritten() {
+      const filledCount = WQ.filter((_, i) => (writtenAnswers[i] || '').trim().length > 0).length;
+      const checkedIdx = WQ.map((_, i) => i).filter((i) => writtenChecked[i]);
+      const avgPct = checkedIdx.length
+        ? Math.round(checkedIdx.reduce((sum, i) => sum + evalWritten(WQ[i], writtenAnswers[i] || '').pct, 0) / checkedIdx.length)
+        : 0;
+
+      box.innerHTML = `
+        ${tabsHtml()}
+        <div class="box" style="margin:0 0 14px"><b>Yazılı Sınav Provası (Klavye ile Cevapla)</b>Her soruya kendi cevabını veya SQL/cebir kodunu yazıp <b>Kontrol Et</b>'e bas. Sistem anahtar kavramları kontrol eder ve örnek çözümü gösterir. Yazdıkların tarayıcında otomatik saklanır.</div>
+        <div class="quiz-stats">
+          <span>Yazılan: <b>${filledCount} / ${WQ.length}</b></span>
+          <span>Kontrol edilen: <b>${checkedIdx.length} / ${WQ.length}</b></span>
+          <span class="${avgPct >= 70 ? 'ok' : ''}">Ortalama eşleşme: <b>${checkedIdx.length ? '%' + avgPct : '—'}</b></span>
+        </div>
+        <div class="quiz-bar"><i style="width:${Math.round((filledCount / WQ.length) * 100)}%"></i></div>
+        <div class="quiz-head">
+          <button type="button" class="btn primary" id="wCheckAll">Tümünü Kontrol Et</button>
+          <button type="button" class="btn" id="wClearAll">Cevapları Temizle</button>
+        </div>
+        <div id="wList"></div>`;
+
+      bindTabs();
+
+      const wList = box.querySelector('#wList');
+      wList.innerHTML = WQ.map((q, i) => {
+        const val = writtenAnswers[i] || '';
+        const isChecked = !!writtenChecked[i];
+        const showModel = isChecked || !!writtenShowModel[i];
+        let fbHtml = '';
+        if (isChecked || showModel) {
+          const ev = isChecked ? evalWritten(q, val) : null;
+          fbHtml = `<div class="w-feedback">
+            ${ev ? `<div class="w-score-row">Anahtar kavram eşleşmesi: ${ev.hit} / ${ev.total} (%${ev.pct})${ev.pct >= 75 ? ' — Güçlü cevap' : ev.pct >= 50 ? ' — İyi, eksikleri tamamla' : ' — Örnek çözümü inceleyip tekrar dene'}</div>
+              <div class="w-checks">${ev.results.map((r) => `<span class="w-chip ${r.ok ? 'ok' : 'miss'}">${r.ok ? '✓' : '·'} ${escHtml(r.label)}</span>`).join('')}</div>` : ''}
+            ${showModel ? `<div class="w-model"><b>Örnek Çözüm</b>${q.code ? `<pre><code>${escHtml(q.sample)}</code></pre>` : `<div>${escHtml(q.sample).replace(/\n/g, '<br>')}</div>`}</div>` : ''}
+          </div>`;
+        }
+        return `<div class="q" data-wi="${i}">
+          <div class="qt"><span class="num">${String(i + 1).padStart(2, '0')}</span><span class="tag">${escHtml(q.t)}</span>${escHtml(q.q)}</div>
+          ${q.ctx ? `<div class="q-ctx">${q.ctx}</div>` : ''}
+          <textarea class="w-input ${q.code ? 'is-code' : ''}" rows="${q.rows || 3}" data-wi="${i}" placeholder="${escHtml(q.placeholder || 'Cevabını buraya yaz...')}" ${q.code ? 'spellcheck="false"' : ''}>${escHtml(val)}</textarea>
+          <div class="w-actions">
+            <button type="button" class="btn primary" data-wcheck="${i}">Kontrol Et</button>
+            <button type="button" class="btn" data-wmodel="${i}">${writtenShowModel[i] && !isChecked ? 'Örnek Cevabı Gizle' : 'Örnek Cevabı Göster'}</button>
+          </div>
+          ${fbHtml}
+        </div>`;
+      }).join('');
+
+      wList.querySelectorAll('textarea[data-wi]').forEach((ta) => {
+        ta.addEventListener('input', () => {
+          const i = +ta.dataset.wi;
+          writtenAnswers[i] = ta.value;
+          saveWritten();
+          const f = WQ.filter((_, k) => (writtenAnswers[k] || '').trim().length > 0).length;
+          const sp = box.querySelector('.quiz-stats b');
+          if (sp) sp.textContent = `${f} / ${WQ.length}`;
+          const bi = box.querySelector('.quiz-bar i');
+          if (bi) bi.style.width = Math.round((f / WQ.length) * 100) + '%';
+        });
+      });
+
+      wList.querySelectorAll('[data-wcheck]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = +b.dataset.wcheck;
+          writtenChecked[i] = true;
+          renderWritten();
+          box.querySelector(`.q[data-wi="${i}"] .w-feedback`)?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+        });
+      });
+
+      wList.querySelectorAll('[data-wmodel]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const i = +b.dataset.wmodel;
+          if (writtenChecked[i]) writtenChecked[i] = false;
+          writtenShowModel[i] = !writtenShowModel[i];
+          renderWritten();
+        });
+      });
+
+      box.querySelector('#wCheckAll').addEventListener('click', () => {
+        WQ.forEach((_, i) => { writtenChecked[i] = true; });
+        renderWritten();
+      });
+      box.querySelector('#wClearAll').addEventListener('click', () => {
+        writtenAnswers = {};
+        writtenChecked = {};
+        writtenShowModel = {};
+        saveWritten();
+        renderWritten();
+      });
     }
 
     function buildTopicPills(items, getAnswer) {
@@ -951,6 +1083,7 @@
     function render() {
       if (quizMode === 'exam') renderExam();
       else if (quizMode === 'slide') renderBank(true);
+      else if (quizMode === 'written') renderWritten();
       else renderBank(false);
     }
 
